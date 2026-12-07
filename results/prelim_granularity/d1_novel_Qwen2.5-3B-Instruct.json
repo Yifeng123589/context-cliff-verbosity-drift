@@ -1,0 +1,3709 @@
+{
+  "dataset": "D1_novel_16q",
+  "model": "Qwen2.5-3B-Instruct",
+  "budget_tok": 1700,
+  "novel_tokens": 47831,
+  "peak_vram_gb": 7.35,
+  "elapsed_s": 125.0,
+  "summary": {
+    "C3_NoContext": {
+      "ok": 1,
+      "n": 16,
+      "acc": 0.0625,
+      "ch_rec": 0.0,
+      "all_hit": 0,
+      "ans_in_ctx": 0,
+      "ans_in_ctx_rate": 0.0,
+      "rcr": 0.0,
+      "avg_prompt_tokens": 81.7,
+      "compression_ratio": 585.54,
+      "elapsed_s": 6.5
+    },
+    "G1_SentUnzip": {
+      "ok": 10,
+      "n": 16,
+      "acc": 0.625,
+      "ch_rec": 0.9844,
+      "all_hit": 15,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.8333,
+      "avg_prompt_tokens": 1248.8,
+      "compression_ratio": 38.3,
+      "elapsed_s": 7.8
+    },
+    "G2_Fixed160": {
+      "ok": 10,
+      "n": 16,
+      "acc": 0.625,
+      "ch_rec": 0.901,
+      "all_hit": 12,
+      "ans_in_ctx": 11,
+      "ans_in_ctx_rate": 0.6875,
+      "rcr": 0.8182,
+      "avg_prompt_tokens": 1685.9,
+      "compression_ratio": 28.37,
+      "elapsed_s": 8.0
+    },
+    "G3_Fixed480": {
+      "ok": 9,
+      "n": 16,
+      "acc": 0.5625,
+      "ch_rec": 0.7135,
+      "all_hit": 8,
+      "ans_in_ctx": 11,
+      "ans_in_ctx_rate": 0.6875,
+      "rcr": 0.7273,
+      "avg_prompt_tokens": 1641.1,
+      "compression_ratio": 29.15,
+      "elapsed_s": 8.0
+    },
+    "G4_NaturalPara": {
+      "ok": 9,
+      "n": 16,
+      "acc": 0.5625,
+      "ch_rec": 0.7448,
+      "all_hit": 8,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.6667,
+      "avg_prompt_tokens": 1789.4,
+      "compression_ratio": 26.73,
+      "elapsed_s": 7.4
+    },
+    "G4_NaturalPara_NoAnchor": {
+      "ok": 9,
+      "n": 16,
+      "acc": 0.5625,
+      "ch_rec": 0.8385,
+      "all_hit": 11,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.6667,
+      "avg_prompt_tokens": 1730.4,
+      "compression_ratio": 27.64,
+      "elapsed_s": 7.6
+    },
+    "G5_Coarse1200": {
+      "ok": 5,
+      "n": 16,
+      "acc": 0.3125,
+      "ch_rec": 0.3542,
+      "all_hit": 4,
+      "ans_in_ctx": 9,
+      "ans_in_ctx_rate": 0.5625,
+      "rcr": 0.4444,
+      "avg_prompt_tokens": 1472.7,
+      "compression_ratio": 32.48,
+      "elapsed_s": 7.3
+    },
+    "G6_Long3400": {
+      "ok": 11,
+      "n": 16,
+      "acc": 0.6875,
+      "ch_rec": 0.9219,
+      "all_hit": 13,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.8333,
+      "avg_prompt_tokens": 3475.2,
+      "compression_ratio": 13.76,
+      "elapsed_s": 9.8
+    },
+    "G4_Order_ByScore": {
+      "ok": 10,
+      "n": 16,
+      "acc": 0.625,
+      "ch_rec": 0.7448,
+      "all_hit": 8,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.75,
+      "avg_prompt_tokens": 1789.4,
+      "compression_ratio": 26.73,
+      "elapsed_s": 7.2
+    },
+    "G4_Order_Shuffled": {
+      "ok": 11,
+      "n": 16,
+      "acc": 0.6875,
+      "ch_rec": 0.7448,
+      "all_hit": 8,
+      "ans_in_ctx": 12,
+      "ans_in_ctx_rate": 0.75,
+      "rcr": 0.9167,
+      "avg_prompt_tokens": 1789.4,
+      "compression_ratio": 26.73,
+      "elapsed_s": 8.1
+    },
+    "G3_Order_ByScore": {
+      "ok": 9,
+      "n": 16,
+      "acc": 0.5625,
+      "ch_rec": 0.7135,
+      "all_hit": 8,
+      "ans_in_ctx": 11,
+      "ans_in_ctx_rate": 0.6875,
+      "rcr": 0.7273,
+      "avg_prompt_tokens": 1641.1,
+      "compression_ratio": 29.15,
+      "elapsed_s": 7.9
+    },
+    "G3_Order_Shuffled": {
+      "ok": 9,
+      "n": 16,
+      "acc": 0.5625,
+      "ch_rec": 0.7135,
+      "all_hit": 8,
+      "ans_in_ctx": 11,
+      "ans_in_ctx_rate": 0.6875,
+      "rcr": 0.7273,
+      "avg_prompt_tokens": 1641.1,
+      "compression_ratio": 29.15,
+      "elapsed_s": 7.7
+    },
+    "C1_Oracle_Chapters": {
+      "ok": 8,
+      "n": 16,
+      "acc": 0.5,
+      "ch_rec": 1.0,
+      "all_hit": 16,
+      "ans_in_ctx": 14,
+      "ans_in_ctx_rate": 0.875,
+      "rcr": 0.5,
+      "avg_prompt_tokens": 4829.2,
+      "compression_ratio": 9.9,
+      "elapsed_s": 7.8
+    }
+  },
+  "rows": [
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q1",
+      "raw": "答案：无法确定",
+      "answer": "无法确定",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 75,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q2",
+      "raw": "答案：签名或字迹",
+      "answer": "签名或字迹",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 74,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q3",
+      "raw": "无法确定",
+      "answer": "无法确定",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 73,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q4",
+      "raw": "董事会违规决议生效",
+      "answer": "董事会违规决议生效",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 77,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q5",
+      "raw": "答案：账目核对",
+      "answer": "账目核对",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 78,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q6",
+      "raw": "答案：无法确定",
+      "answer": "无法确定",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 69,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q7",
+      "raw": "答案：债务人",
+      "answer": "债务人",
+      "gold": "密约连带人",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 80,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 76,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q9",
+      "raw": "答案：火漆印",
+      "answer": "火漆印",
+      "gold": "三块月牌和一块裂牌",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 82,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q10",
+      "raw": "同源",
+      "answer": "同源",
+      "gold": "阅讫",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 89,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q11",
+      "raw": "答案：蹄子",
+      "answer": "蹄子",
+      "gold": "右后蹄底",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 94,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q12",
+      "raw": "答案：墨汁",
+      "answer": "墨汁",
+      "gold": "黑醋",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 84,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q13",
+      "raw": "答案：停职处分",
+      "answer": "停职处分",
+      "gold": "自劾",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 91,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q14",
+      "raw": "答案：1500格",
+      "answer": "1500格",
+      "gold": "二十三格",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 93,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q15",
+      "raw": "无法确定",
+      "answer": "无法确定",
+      "gold": "盐一撮",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 79,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "C3_NoContext",
+      "qid": "Q16",
+      "raw": "答案：一侧",
+      "answer": "一侧",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 93,
+      "hit_chapters": [],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q1",
+      "raw": "库房",
+      "answer": "库房",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1258,
+      "hit_chapters": [
+        2,
+        3,
+        5,
+        7,
+        14,
+        16,
+        19,
+        21,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1229,
+      "hit_chapters": [
+        8,
+        13,
+        16,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q3",
+      "raw": "缺口的两边都发亮",
+      "answer": "缺口的两边都发亮",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1239,
+      "hit_chapters": [
+        4,
+        11,
+        15,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q4",
+      "raw": "一链接一环",
+      "answer": "一链接一环",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1272,
+      "hit_chapters": [
+        3,
+        8,
+        9,
+        16,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q5",
+      "raw": "验印",
+      "answer": "验印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1249,
+      "hit_chapters": [
+        2,
+        4,
+        7,
+        14,
+        16,
+        19,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q6",
+      "raw": "机构名: 膳房",
+      "answer": "机构名: 膳房",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1252,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        17,
+        18,
+        24
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q7",
+      "raw": "连带人",
+      "answer": "连带人",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1255,
+      "hit_chapters": [
+        1,
+        10,
+        12,
+        17,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1198,
+      "hit_chapters": [
+        1,
+        2,
+        5,
+        7,
+        14,
+        19,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1172,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        13,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1293,
+      "hit_chapters": [
+        5,
+        9,
+        10,
+        14,
+        16,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q11",
+      "raw": "骡子后蹄",
+      "answer": "骡子后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1292,
+      "hit_chapters": [
+        1,
+        2,
+        7,
+        14,
+        18,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1241,
+      "hit_chapters": [
+        4,
+        7,
+        14,
+        15,
+        16,
+        17,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1271,
+      "hit_chapters": [
+        1,
+        10,
+        17,
+        19,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1275,
+      "hit_chapters": [
+        8,
+        10,
+        16,
+        19,
+        22,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1260,
+      "hit_chapters": [
+        1,
+        7,
+        10,
+        13,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G1_SentUnzip",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1225,
+      "hit_chapters": [
+        4,
+        11,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q1",
+      "raw": "墙下",
+      "answer": "墙下",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1696,
+      "hit_chapters": [
+        2,
+        5,
+        7,
+        14,
+        21,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1631,
+      "hit_chapters": [
+        8,
+        13,
+        16,
+        21,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q3",
+      "raw": "左侧缺口更大",
+      "answer": "左侧缺口更大",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1675,
+      "hit_chapters": [
+        11,
+        15
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q4",
+      "raw": "安全返航",
+      "answer": "安全返航",
+      "gold": "约期内未沉没",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1658,
+      "hit_chapters": [
+        3,
+        8,
+        9,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q5",
+      "raw": "验印",
+      "answer": "验印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1672,
+      "hit_chapters": [
+        4,
+        14,
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q6",
+      "raw": "作坊",
+      "answer": "作坊",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1668,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        17,
+        18
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q7",
+      "raw": "连带",
+      "answer": "连带",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1635,
+      "hit_chapters": [
+        1,
+        9,
+        10,
+        17,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1654,
+      "hit_chapters": [
+        2,
+        5,
+        7,
+        14,
+        19,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1659,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1648,
+      "hit_chapters": [
+        4,
+        5,
+        14,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q11",
+      "raw": "骡子右后蹄边",
+      "answer": "骡子右后蹄边",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1731,
+      "hit_chapters": [
+        1,
+        2,
+        6,
+        7,
+        14,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1709,
+      "hit_chapters": [
+        4,
+        7,
+        14,
+        15,
+        16,
+        17,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1747,
+      "hit_chapters": [
+        1,
+        10,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1757,
+      "hit_chapters": [
+        8,
+        16,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q15",
+      "raw": "俸一格",
+      "answer": "俸一格",
+      "gold": "盐一撮",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1697,
+      "hit_chapters": [
+        1,
+        6,
+        7,
+        11,
+        14,
+        21,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G2_Fixed160",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1738,
+      "hit_chapters": [
+        4,
+        15,
+        19,
+        20,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q1",
+      "raw": "答案：台心",
+      "answer": "台心",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        2,
+        7,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q2",
+      "raw": "答案：指印",
+      "answer": "指印",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        8,
+        13
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q3",
+      "raw": "左边缺口发亮",
+      "answer": "左边缺口发亮",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1664,
+      "hit_chapters": [
+        14,
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1662,
+      "hit_chapters": [
+        3,
+        8
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q5",
+      "raw": "放行文书上的字",
+      "answer": "放行文书上的字",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1658,
+      "hit_chapters": [
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q6",
+      "raw": "答案：公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        6,
+        10
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q7",
+      "raw": "连带",
+      "answer": "连带",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1640,
+      "hit_chapters": [
+        9,
+        21,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1611,
+      "hit_chapters": [
+        5,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1652,
+      "hit_chapters": [
+        11,
+        12
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1625,
+      "hit_chapters": [
+        4,
+        5
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        6,
+        7
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        14,
+        16,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1585,
+      "hit_chapters": [
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1586,
+      "hit_chapters": [
+        8,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1661,
+      "hit_chapters": [
+        6,
+        14,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Fixed480",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1644,
+      "hit_chapters": [
+        4,
+        19,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q1",
+      "raw": "坛口",
+      "answer": "坛口",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1946,
+      "hit_chapters": [
+        2,
+        7,
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1762,
+      "hit_chapters": [
+        13,
+        22
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q3",
+      "raw": "左边缺口发亮",
+      "answer": "左边缺口发亮",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1711,
+      "hit_chapters": [
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q4",
+      "raw": "船不沉",
+      "answer": "船不沉",
+      "gold": "约期内未沉没",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1688,
+      "hit_chapters": [
+        3,
+        9
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q5",
+      "raw": "答案：按指印",
+      "answer": "按指印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        2,
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q6",
+      "raw": "公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1641,
+      "hit_chapters": [
+        6,
+        11
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q7",
+      "raw": "保人",
+      "answer": "保人",
+      "gold": "密约连带人",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1869,
+      "hit_chapters": [
+        10,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        5,
+        7,
+        8,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1827,
+      "hit_chapters": [
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1922,
+      "hit_chapters": [
+        5,
+        15
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        7,
+        14
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        16
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q13",
+      "raw": "暂自",
+      "answer": "暂自",
+      "gold": "自劾",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1733,
+      "hit_chapters": [
+        1,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1774,
+      "hit_chapters": [
+        6,
+        8,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q15",
+      "raw": "答案：盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1846,
+      "hit_chapters": [
+        4,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q1",
+      "raw": "台面铺蓝布",
+      "answer": "台面铺蓝布",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1685,
+      "hit_chapters": [
+        2,
+        7,
+        14,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1658,
+      "hit_chapters": [
+        8,
+        13,
+        22
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q3",
+      "raw": "左边缺口",
+      "answer": "左边缺口",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1662,
+      "hit_chapters": [
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1747,
+      "hit_chapters": [
+        3,
+        9
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q5",
+      "raw": "最后一件可核对的事是按捺自己的拇指印。",
+      "answer": "最后一件可核对的事是按捺自己的拇指印。",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1774,
+      "hit_chapters": [
+        14,
+        16,
+        18,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q6",
+      "raw": "答案：公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1699,
+      "hit_chapters": [
+        6,
+        11,
+        18
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q7",
+      "raw": "密约连带人",
+      "answer": "密约连带人",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1713,
+      "hit_chapters": [
+        10,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1668,
+      "hit_chapters": [
+        5,
+        7,
+        14,
+        19
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1736,
+      "hit_chapters": [
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1766,
+      "hit_chapters": [
+        3,
+        5
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1722,
+      "hit_chapters": [
+        1,
+        2,
+        7,
+        14
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1794,
+      "hit_chapters": [
+        7,
+        12,
+        14,
+        16
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q13",
+      "raw": "暂自",
+      "answer": "暂自",
+      "gold": "自劾",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        1,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1730,
+      "hit_chapters": [
+        8,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1718,
+      "hit_chapters": [
+        1,
+        7,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_NaturalPara_NoAnchor",
+      "qid": "Q16",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1822,
+      "hit_chapters": [
+        4,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q1",
+      "raw": "盐地上",
+      "answer": "盐地上",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1469,
+      "hit_chapters": [
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q2",
+      "raw": "指印一，可辨",
+      "answer": "指印一，可辨",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1429,
+      "hit_chapters": [
+        22,
+        24
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q3",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1506,
+      "hit_chapters": [
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1460,
+      "hit_chapters": [
+        3,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q5",
+      "raw": "末格的圆印",
+      "answer": "末格的圆印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1425,
+      "hit_chapters": [
+        23,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q6",
+      "raw": "掌簿",
+      "answer": "掌簿",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1483,
+      "hit_chapters": [
+        6,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q7",
+      "raw": "一格",
+      "answer": "一格",
+      "gold": "密约连带人",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1460,
+      "hit_chapters": [
+        23,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1470,
+      "hit_chapters": [
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q9",
+      "raw": "掌簿",
+      "answer": "掌簿",
+      "gold": "三块月牌和一块裂牌",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1483,
+      "hit_chapters": [
+        11,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q10",
+      "raw": "回声",
+      "answer": "回声",
+      "gold": "阅讫",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1480,
+      "hit_chapters": [
+        4,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q11",
+      "raw": "盐霜的右后蹄",
+      "answer": "盐霜的右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1520,
+      "hit_chapters": [
+        7,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1472,
+      "hit_chapters": [
+        14,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q13",
+      "raw": "停俸一格",
+      "answer": "停俸一格",
+      "gold": "自劾",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1471,
+      "hit_chapters": [
+        16,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1473,
+      "hit_chapters": [
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q15",
+      "raw": "答案：盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1459,
+      "hit_chapters": [
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G5_Coarse1200",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1503,
+      "hit_chapters": [
+        19,
+        24
+      ],
+      "oracle_ch_recall": 0.0,
+      "all_hit": false
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q1",
+      "raw": "盐仓北墙",
+      "answer": "盐仓北墙",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 3731,
+      "hit_chapters": [
+        2,
+        5,
+        7,
+        14,
+        19,
+        21,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3591,
+      "hit_chapters": [
+        8,
+        13,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q3",
+      "raw": "左右两个缺口不对齐",
+      "answer": "左右两个缺口不对齐",
+      "gold": "左右双缺口",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3378,
+      "hit_chapters": [
+        11,
+        15
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3533,
+      "hit_chapters": [
+        3,
+        8,
+        9,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q5",
+      "raw": "最后一件可核对的事是按捺白蜡上的回声坛口圆印",
+      "answer": "最后一件可核对的事是按捺白蜡上的回声坛口圆印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 3530,
+      "hit_chapters": [
+        4,
+        7,
+        14,
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q6",
+      "raw": "机构名：公证室",
+      "answer": "机构名：公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 3460,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        17,
+        18
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q7",
+      "raw": "密约连带人",
+      "answer": "密约连带人",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3411,
+      "hit_chapters": [
+        1,
+        10,
+        17,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 3471,
+      "hit_chapters": [
+        2,
+        5,
+        7,
+        14,
+        19,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3377,
+      "hit_chapters": [
+        6,
+        11,
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3482,
+      "hit_chapters": [
+        5,
+        9,
+        14,
+        16,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q11",
+      "raw": "盐霜的蹄底",
+      "answer": "盐霜的蹄底",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3467,
+      "hit_chapters": [
+        1,
+        2,
+        7,
+        14,
+        18,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3298,
+      "hit_chapters": [
+        7,
+        14,
+        16,
+        17,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3370,
+      "hit_chapters": [
+        1,
+        10,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3500,
+      "hit_chapters": [
+        8,
+        16,
+        19,
+        22,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3596,
+      "hit_chapters": [
+        1,
+        7,
+        10,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G6_Long3400",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3408,
+      "hit_chapters": [
+        4,
+        11,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q1",
+      "raw": "地窖",
+      "answer": "地窖",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1946,
+      "hit_chapters": [
+        2,
+        7,
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1762,
+      "hit_chapters": [
+        13,
+        22
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q3",
+      "raw": "缺口的边发亮。",
+      "answer": "缺口的边发亮。",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1711,
+      "hit_chapters": [
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q4",
+      "raw": "船不沉",
+      "answer": "船不沉",
+      "gold": "约期内未沉没",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1688,
+      "hit_chapters": [
+        3,
+        9
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q5",
+      "raw": "字还没落",
+      "answer": "字还没落",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        2,
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q6",
+      "raw": "公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1641,
+      "hit_chapters": [
+        6,
+        11
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q7",
+      "raw": "连带追索人",
+      "answer": "连带追索人",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1869,
+      "hit_chapters": [
+        10,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        5,
+        7,
+        8,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q9",
+      "raw": "赎凭原牌",
+      "answer": "赎凭原牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1827,
+      "hit_chapters": [
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1922,
+      "hit_chapters": [
+        5,
+        15
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        7,
+        14
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        16
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1733,
+      "hit_chapters": [
+        1,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1774,
+      "hit_chapters": [
+        6,
+        8,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q15",
+      "raw": "答案：盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_ByScore",
+      "qid": "Q16",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1846,
+      "hit_chapters": [
+        4,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q1",
+      "raw": "盐窖",
+      "answer": "盐窖",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1946,
+      "hit_chapters": [
+        2,
+        7,
+        14,
+        24
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q2",
+      "raw": "拇指印",
+      "answer": "拇指印",
+      "gold": "背面左手指印",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1762,
+      "hit_chapters": [
+        13,
+        22
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q3",
+      "raw": "右边一个豁口，左边一个豁口，两个豁口对得不齐。",
+      "answer": "右边一个豁口，左边一个豁口，两个豁口对得不齐。",
+      "gold": "左右双缺口",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1711,
+      "hit_chapters": [
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q4",
+      "raw": "船不沉",
+      "answer": "船不沉",
+      "gold": "约期内未沉没",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1688,
+      "hit_chapters": [
+        3,
+        9
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q5",
+      "raw": "按印",
+      "answer": "按印",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        2,
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q6",
+      "raw": "核销吏",
+      "answer": "核销吏",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1641,
+      "hit_chapters": [
+        6,
+        11
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q7",
+      "raw": "连带追索人",
+      "answer": "连带追索人",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1869,
+      "hit_chapters": [
+        10,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 0.5,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q8",
+      "raw": "能",
+      "answer": "能",
+      "gold": "不能",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1813,
+      "hit_chapters": [
+        5,
+        7,
+        8,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1827,
+      "hit_chapters": [
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1922,
+      "hit_chapters": [
+        5,
+        15
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        7,
+        14
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        16
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1733,
+      "hit_chapters": [
+        1,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1774,
+      "hit_chapters": [
+        6,
+        8,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q15",
+      "raw": "答案：盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1793,
+      "hit_chapters": [
+        7,
+        14,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G4_Order_Shuffled",
+      "qid": "Q16",
+      "raw": "右边",
+      "answer": "右边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1846,
+      "hit_chapters": [
+        4,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q1",
+      "raw": "答案：台心",
+      "answer": "台心",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        2,
+        7,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q2",
+      "raw": "蓝指印",
+      "answer": "蓝指印",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        8,
+        13
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q3",
+      "raw": "缺口的边发亮",
+      "answer": "缺口的边发亮",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1664,
+      "hit_chapters": [
+        14,
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q4",
+      "raw": "股东缴不上，追认购册上的保人。",
+      "answer": "股东缴不上，追认购册上的保人。",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1662,
+      "hit_chapters": [
+        3,
+        8
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q5",
+      "raw": "追索房",
+      "answer": "追索房",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1658,
+      "hit_chapters": [
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q6",
+      "raw": "公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        6,
+        10
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q7",
+      "raw": "连带",
+      "answer": "连带",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1640,
+      "hit_chapters": [
+        9,
+        21,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1611,
+      "hit_chapters": [
+        5,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1652,
+      "hit_chapters": [
+        11,
+        12
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1625,
+      "hit_chapters": [
+        4,
+        5
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        6,
+        7
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        14,
+        16,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q13",
+      "raw": "自劾 自格",
+      "answer": "自劾 自格",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1585,
+      "hit_chapters": [
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1586,
+      "hit_chapters": [
+        8,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1661,
+      "hit_chapters": [
+        6,
+        14,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_ByScore",
+      "qid": "Q16",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1644,
+      "hit_chapters": [
+        4,
+        19,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q1",
+      "raw": "券凭证，第九号。",
+      "answer": "券凭证，第九号。",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        2,
+        7,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.75,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q2",
+      "raw": "蓝",
+      "answer": "蓝",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1634,
+      "hit_chapters": [
+        8,
+        13
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q3",
+      "raw": "缺口的边发亮",
+      "answer": "缺口的边发亮",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1664,
+      "hit_chapters": [
+        14,
+        15
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1662,
+      "hit_chapters": [
+        3,
+        8
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q5",
+      "raw": "追索",
+      "answer": "追索",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1658,
+      "hit_chapters": [
+        16,
+        21,
+        23
+      ],
+      "oracle_ch_recall": 0.333,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q6",
+      "raw": "答案：公证室",
+      "answer": "公证室",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        6,
+        10
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q7",
+      "raw": "连带",
+      "answer": "连带",
+      "gold": "密约连带人",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1640,
+      "hit_chapters": [
+        9,
+        21,
+        24
+      ],
+      "oracle_ch_recall": 0.25,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 1611,
+      "hit_chapters": [
+        5,
+        13,
+        14
+      ],
+      "oracle_ch_recall": 0.667,
+      "all_hit": false
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1652,
+      "hit_chapters": [
+        11,
+        12
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1625,
+      "hit_chapters": [
+        4,
+        5
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1700,
+      "hit_chapters": [
+        2,
+        6,
+        7
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1651,
+      "hit_chapters": [
+        14,
+        16,
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q13",
+      "raw": "自劾 自格",
+      "answer": "自劾 自格",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1585,
+      "hit_chapters": [
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1586,
+      "hit_chapters": [
+        8,
+        22,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q15",
+      "raw": "盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1661,
+      "hit_chapters": [
+        6,
+        14,
+        23,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "G3_Order_Shuffled",
+      "qid": "Q16",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1644,
+      "hit_chapters": [
+        4,
+        19,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q1",
+      "raw": "盐窖",
+      "answer": "盐窖",
+      "gold": "外港押铺货架",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 7992,
+      "hit_chapters": [
+        2,
+        7,
+        14,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q2",
+      "raw": "布条上的黑点",
+      "answer": "布条上的黑点",
+      "gold": "背面左手指印",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 5420,
+      "hit_chapters": [
+        8,
+        13,
+        22
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q3",
+      "raw": "左边深，右边浅",
+      "answer": "左边深，右边浅",
+      "gold": "左右双缺口",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 8148,
+      "hit_chapters": [
+        4,
+        11,
+        15,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q4",
+      "raw": "按期沉没",
+      "answer": "按期沉没",
+      "gold": "约期内未沉没",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 8808,
+      "hit_chapters": [
+        3,
+        9,
+        16,
+        23
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q5",
+      "raw": "验看白蜡",
+      "answer": "验看白蜡",
+      "gold": "醉酒典当",
+      "correct": false,
+      "ans_in_ctx": false,
+      "prompt_tokens": 6373,
+      "hit_chapters": [
+        7,
+        14,
+        21
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q6",
+      "raw": "机构名：核销",
+      "answer": "机构名：核销",
+      "gold": "仿蜡作坊",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 7682,
+      "hit_chapters": [
+        5,
+        6,
+        12,
+        18
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q7",
+      "raw": "欠",
+      "answer": "欠",
+      "gold": "密约连带人",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 8192,
+      "hit_chapters": [
+        1,
+        10,
+        17,
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q8",
+      "raw": "不能",
+      "answer": "不能",
+      "gold": "不能",
+      "correct": true,
+      "ans_in_ctx": false,
+      "prompt_tokens": 6221,
+      "hit_chapters": [
+        5,
+        14,
+        19
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q9",
+      "raw": "月牌",
+      "answer": "月牌",
+      "gold": "三块月牌和一块裂牌",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1881,
+      "hit_chapters": [
+        12
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q10",
+      "raw": "阅讫",
+      "answer": "阅讫",
+      "gold": "阅讫",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1903,
+      "hit_chapters": [
+        5
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q11",
+      "raw": "骡子右后蹄",
+      "answer": "骡子右后蹄",
+      "gold": "右后蹄底",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 1835,
+      "hit_chapters": [
+        7
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q12",
+      "raw": "黑醋",
+      "answer": "黑醋",
+      "gold": "黑醋",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 2329,
+      "hit_chapters": [
+        14
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q13",
+      "raw": "自劾",
+      "answer": "自劾",
+      "gold": "自劾",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 2359,
+      "hit_chapters": [
+        17
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q14",
+      "raw": "二十三格",
+      "answer": "二十三格",
+      "gold": "二十三格",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 2162,
+      "hit_chapters": [
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q15",
+      "raw": "答案：盐一撮",
+      "answer": "盐一撮",
+      "gold": "盐一撮",
+      "correct": true,
+      "ans_in_ctx": true,
+      "prompt_tokens": 2148,
+      "hit_chapters": [
+        24
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    },
+    {
+      "arm": "C1_Oracle_Chapters",
+      "qid": "Q16",
+      "raw": "左边",
+      "answer": "左边",
+      "gold": "刮平左边，只留右边",
+      "correct": false,
+      "ans_in_ctx": true,
+      "prompt_tokens": 3815,
+      "hit_chapters": [
+        4,
+        20
+      ],
+      "oracle_ch_recall": 1.0,
+      "all_hit": true
+    }
+  ]
+}

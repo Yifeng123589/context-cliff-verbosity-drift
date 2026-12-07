@@ -1,0 +1,62 @@
+% Auto-generated from verified_numbers.json
+\begin{tikzpicture}
+\begin{axis}[
+    name=leftplot,
+    width=0.49\textwidth, height=5.5cm,
+    xmode=log, log basis x=10,
+    xmin=450, xmax=35000,
+    xtick={512,1024,2500,5000,11000,16000,30000},
+    xticklabels={512,1k,2.5k,5k,11k,16k,30k},
+    ymin=22, ymax=112,
+    ytick={25,40,60,80,100},
+    xlabel={Context Budget $B$ (tokens)},
+    ylabel={Retention vs.\ Short-Window Peak (\%)},
+    title={(a) 7B D2 Metric Decomposition ($N{=}100$)},
+    title style={font=\small\bfseries},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    grid=major, grid style={gray!20},
+    legend pos=south west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw=gray!40, cells={anchor=west}},
+]
+\fill[cred!8] (axis cs:7500,22) rectangle (axis cs:35000,112);
+\addplot[color=cgrn, very thick, mark=*, mark size=1.7pt] coordinates {(512,93.90) (1024,98.50) (1700,100.00) (2500,96.20) (3500,95.60) (5000,100.10) (7500,100.70) (11000,103.40) (16000,102.40) (24000,95.60) (30000,93.80)};
+\addlegendentry{Token Recall (93.8\% @30k)}
+\addplot[color=camb, thick, dashed, mark=square*, mark size=1.5pt] coordinates {(512,86.30) (1024,98.00) (1700,100.00) (2500,94.10) (3500,94.10) (5000,102.00) (7500,100.00) (11000,94.10) (16000,92.20) (24000,78.40) (30000,86.30)};
+\addlegendentry{Substring Hit (86.3\% @30k)}
+\addplot[color=cred, very thick, mark=triangle*, mark size=1.8pt] coordinates {(512,95.30) (1024,96.80) (1700,100.00) (2500,95.60) (3500,96.50) (5000,94.20) (7500,87.50) (11000,66.10) (16000,49.90) (24000,40.10) (30000,36.00)};
+\addlegendentry{Official F1 (36.0\% @30k)}
+\addplot[color=c05, thick, dotted, mark=o, mark size=1.4pt] coordinates {(512,96.20) (1024,97.00) (1700,100.00) (2500,95.90) (3500,98.40) (5000,92.80) (7500,85.50) (11000,57.90) (16000,40.10) (24000,32.30) (30000,28.40)};
+\addlegendentry{Token Precision (28.4\% @30k)}
+\addplot[color=gray!70, dotted, thick] coordinates {(450,80) (35000,80)};
+\end{axis}
+
+\begin{axis}[
+    at={(leftplot.east)}, anchor=west, xshift=1.25cm,
+    width=0.49\textwidth, height=5.5cm,
+    xmode=log, log basis x=10,
+    xmin=450, xmax=35000,
+    xtick={512,1024,2500,5000,11000,16000,30000},
+    xticklabels={512,1k,2.5k,5k,11k,16k,30k},
+    ymin=0, ymax=46,
+    ytick={0,10,20,30,40},
+    xlabel={Context Budget $B$ (tokens)},
+    ylabel={Mean Output Length (chars)},
+    title={(b) Output Length Drift Across Tasks \& Scales},
+    title style={font=\small\bfseries},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    grid=major, grid style={gray!20},
+    legend pos=north west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw=gray!40, cells={anchor=west}},
+]
+\addplot[color=c7b, very thick, mark=diamond*, mark size=1.9pt] coordinates {(512,16.80) (1024,17.50) (1700,16.80) (2500,16.10) (3500,15.40) (5000,16.90) (7500,19.80) (11000,28.50) (16000,34.50) (24000,39.50) (30000,39.90)};
+\addlegendentry{7B D2 (prose conciseness)}
+\addplot[color=c05, thick, dashed, mark=*, mark size=1.4pt] coordinates {(512,17.40) (1024,23.00) (1700,25.40) (2500,25.10) (3500,26.00) (5000,25.50) (7500,29.10) (11000,31.50)};
+\addlegendentry{0.5B D2 (prose conciseness)}
+\addplot[color=c3b, very thick, mark=triangle*, mark size=1.8pt] coordinates {(512,11.90) (1024,13.10) (1700,12.10) (2500,11.90) (3500,12.90) (5000,10.80) (7500,9.90) (11000,12.80) (16000,11.90) (24000,10.50) (30000,12.20)};
+\addlegendentry{3B D2 (prose conciseness)}
+\addplot[color=c15, thick, dashdotted, mark=square*, mark size=1.5pt] coordinates {(512,2.90) (1024,3.20) (1700,3.50) (2500,3.20) (3500,3.30) (5000,3.80) (7500,3.40) (11000,3.30) (16000,4.40) (24000,5.60) (30000,4.20)};
+\addlegendentry{7B D1 (fill-in-blank schema)}
+\end{axis}
+\end{tikzpicture}

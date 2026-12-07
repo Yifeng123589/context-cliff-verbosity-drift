@@ -1,0 +1,210 @@
+{
+  "dataset": "narrativeqa",
+  "lang": "en",
+  "model": "Qwen2.5-3B-Instruct",
+  "budget_tok": 1700,
+  "n_samples": 100,
+  "n_antiprior": 99,
+  "summary": {
+    "C3_NoContext": {
+      "n_all": 100,
+      "f1_all": 0.0049,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.0013,
+      "ans_in_ctx_rate": 0.0,
+      "rcr_all": 0.0,
+      "rcr_antiprior": 0.0,
+      "avg_prompt_tokens": 46.3
+    },
+    "G1_SentUnzip": {
+      "n_all": 100,
+      "f1_all": 0.1875,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.1866,
+      "ans_in_ctx_rate": 0.26,
+      "rcr_all": 0.3225,
+      "rcr_antiprior": 0.3225,
+      "avg_prompt_tokens": 1371.5
+    },
+    "G2_Fixed160": {
+      "n_all": 100,
+      "f1_all": 0.161,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.1576,
+      "ans_in_ctx_rate": 0.26,
+      "rcr_all": 0.3166,
+      "rcr_antiprior": 0.3166,
+      "avg_prompt_tokens": 1708.9
+    },
+    "G3_Fixed480": {
+      "n_all": 100,
+      "f1_all": 0.1562,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.1548,
+      "ans_in_ctx_rate": 0.24,
+      "rcr_all": 0.3296,
+      "rcr_antiprior": 0.3296,
+      "avg_prompt_tokens": 1678.4
+    },
+    "G4_NaturalPara": {
+      "n_all": 100,
+      "f1_all": 0.1601,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.159,
+      "ans_in_ctx_rate": 0.26,
+      "rcr_all": 0.319,
+      "rcr_antiprior": 0.319,
+      "avg_prompt_tokens": 1684.0
+    },
+    "G5_Coarse1200": {
+      "n_all": 100,
+      "f1_all": 0.1156,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.1131,
+      "ans_in_ctx_rate": 0.24,
+      "rcr_all": 0.2045,
+      "rcr_antiprior": 0.2045,
+      "avg_prompt_tokens": 1462.9
+    },
+    "G6_Long3400": {
+      "n_all": 100,
+      "f1_all": 0.2003,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.1975,
+      "ans_in_ctx_rate": 0.43,
+      "rcr_all": 0.2963,
+      "rcr_antiprior": 0.2963,
+      "avg_prompt_tokens": 3372.6
+    },
+    "G4_Order_ByScore": {
+      "n_all": 100,
+      "f1_all": 0.1769,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.176,
+      "ans_in_ctx_rate": 0.26,
+      "rcr_all": 0.3751,
+      "rcr_antiprior": 0.3751,
+      "avg_prompt_tokens": 1684.0
+    },
+    "G4_Order_Shuffled": {
+      "n_all": 100,
+      "f1_all": 0.1482,
+      "n_antiprior": 99,
+      "f1_antiprior": 0.147,
+      "ans_in_ctx_rate": 0.26,
+      "rcr_all": 0.3296,
+      "rcr_antiprior": 0.3296,
+      "avg_prompt_tokens": 1684.0
+    }
+  },
+  "bootstrap": {
+    "G4_NaturalPara_vs_G1_SentUnzip": {
+      "all": {
+        "delta": -0.0274,
+        "ci95": [
+          -0.0627,
+          0.0086
+        ],
+        "p_value": 0.131
+      },
+      "antiprior": {
+        "delta": -0.0276,
+        "ci95": [
+          -0.0632,
+          0.0083
+        ],
+        "p_value": 0.1298
+      }
+    },
+    "G4_NaturalPara_vs_G2_Fixed160": {
+      "all": {
+        "delta": -0.001,
+        "ci95": [
+          -0.0375,
+          0.0379
+        ],
+        "p_value": 0.9572
+      },
+      "antiprior": {
+        "delta": 0.0014,
+        "ci95": [
+          -0.0346,
+          0.041
+        ],
+        "p_value": 0.9392
+      }
+    },
+    "G4_NaturalPara_vs_G3_Fixed480": {
+      "all": {
+        "delta": 0.0038,
+        "ci95": [
+          -0.0422,
+          0.0528
+        ],
+        "p_value": 0.9054
+      },
+      "antiprior": {
+        "delta": 0.0042,
+        "ci95": [
+          -0.0411,
+          0.0542
+        ],
+        "p_value": 0.881
+      }
+    },
+    "G4_NaturalPara_vs_G5_Coarse1200": {
+      "all": {
+        "delta": 0.0445,
+        "ci95": [
+          0.0023,
+          0.0912
+        ],
+        "p_value": 0.0376
+      },
+      "antiprior": {
+        "delta": 0.0459,
+        "ci95": [
+          0.0038,
+          0.0951
+        ],
+        "p_value": 0.033
+      }
+    },
+    "G4_NaturalPara_vs_G4_Order_ByScore": {
+      "all": {
+        "delta": -0.0168,
+        "ci95": [
+          -0.0498,
+          0.0185
+        ],
+        "p_value": 0.332
+      },
+      "antiprior": {
+        "delta": -0.017,
+        "ci95": [
+          -0.0509,
+          0.019
+        ],
+        "p_value": 0.34
+      }
+    },
+    "G4_NaturalPara_vs_G4_Order_Shuffled": {
+      "all": {
+        "delta": 0.0119,
+        "ci95": [
+          -0.0336,
+          0.0599
+        ],
+        "p_value": 0.6318
+      },
+      "antiprior": {
+        "delta": 0.012,
+        "ci95": [
+          -0.0336,
+          0.0607
+        ],
+        "p_value": 0.6256
+      }
+    }
+  }
+}

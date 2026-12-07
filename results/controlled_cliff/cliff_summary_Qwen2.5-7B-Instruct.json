@@ -1,0 +1,323 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "budgets": [
+    512,
+    1024,
+    1700,
+    2500,
+    3500,
+    5000,
+    7500,
+    11000,
+    16000,
+    24000,
+    30000
+  ],
+  "peak_vram_gb": 21.025,
+  "elapsed_s": 9297.4,
+  "summary": {
+    "D1_novel": {
+      "512": {
+        "budget": 512,
+        "avg_prompt_tokens": 690.1,
+        "score_mean": 0.75,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.8,
+        "n": 16
+      },
+      "1024": {
+        "budget": 1024,
+        "avg_prompt_tokens": 1047.6,
+        "score_mean": 0.75,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.8,
+        "n": 16
+      },
+      "1700": {
+        "budget": 1700,
+        "avg_prompt_tokens": 1714.2,
+        "score_mean": 0.75,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.8,
+        "n": 16
+      },
+      "2500": {
+        "budget": 2500,
+        "avg_prompt_tokens": 2494.6,
+        "score_mean": 0.8125,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.6,
+        "high_I_mean": 0.8,
+        "n": 16
+      },
+      "3500": {
+        "budget": 3500,
+        "avg_prompt_tokens": 3475.6,
+        "score_mean": 0.6875,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "5000": {
+        "budget": 5000,
+        "avg_prompt_tokens": 4909.1,
+        "score_mean": 0.6875,
+        "low_I_mean": 1.0,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "7500": {
+        "budget": 7500,
+        "avg_prompt_tokens": 7318.1,
+        "score_mean": 0.6875,
+        "low_I_mean": 0.8333,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.8,
+        "n": 16
+      },
+      "11000": {
+        "budget": 11000,
+        "avg_prompt_tokens": 10617.2,
+        "score_mean": 0.5625,
+        "low_I_mean": 0.6667,
+        "mid_I_mean": 0.4,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "16000": {
+        "budget": 16000,
+        "avg_prompt_tokens": 15344.6,
+        "score_mean": 0.6875,
+        "low_I_mean": 0.8333,
+        "mid_I_mean": 0.6,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22930.8,
+        "score_mean": 0.625,
+        "low_I_mean": 0.6667,
+        "mid_I_mean": 0.6,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28577.7,
+        "score_mean": 0.625,
+        "low_I_mean": 0.6667,
+        "mid_I_mean": 0.6,
+        "high_I_mean": 0.6,
+        "n": 16
+      }
+    },
+    "D2_multifieldqa_zh": {
+      "512": {
+        "budget": 512,
+        "avg_prompt_tokens": 513.7,
+        "score_mean": 0.6536,
+        "low_I_mean": 0.7738,
+        "mid_I_mean": 0.5911,
+        "high_I_mean": 0.5924,
+        "n": 100
+      },
+      "1024": {
+        "budget": 1024,
+        "avg_prompt_tokens": 1012.6,
+        "score_mean": 0.6639,
+        "low_I_mean": 0.7056,
+        "mid_I_mean": 0.7017,
+        "high_I_mean": 0.5831,
+        "n": 100
+      },
+      "1700": {
+        "budget": 1700,
+        "avg_prompt_tokens": 1673.8,
+        "score_mean": 0.6856,
+        "low_I_mean": 0.7339,
+        "mid_I_mean": 0.7171,
+        "high_I_mean": 0.6043,
+        "n": 100
+      },
+      "2500": {
+        "budget": 2500,
+        "avg_prompt_tokens": 2455.1,
+        "score_mean": 0.6557,
+        "low_I_mean": 0.7158,
+        "mid_I_mean": 0.6643,
+        "high_I_mean": 0.585,
+        "n": 100
+      },
+      "3500": {
+        "budget": 3500,
+        "avg_prompt_tokens": 3429.7,
+        "score_mean": 0.6619,
+        "low_I_mean": 0.7263,
+        "mid_I_mean": 0.6777,
+        "high_I_mean": 0.5796,
+        "n": 100
+      },
+      "5000": {
+        "budget": 5000,
+        "avg_prompt_tokens": 4860.5,
+        "score_mean": 0.6455,
+        "low_I_mean": 0.6762,
+        "mid_I_mean": 0.7037,
+        "high_I_mean": 0.5556,
+        "n": 100
+      },
+      "7500": {
+        "budget": 7500,
+        "avg_prompt_tokens": 7254.6,
+        "score_mean": 0.6,
+        "low_I_mean": 0.6844,
+        "mid_I_mean": 0.63,
+        "high_I_mean": 0.4831,
+        "n": 100
+      },
+      "11000": {
+        "budget": 11000,
+        "avg_prompt_tokens": 10572.6,
+        "score_mean": 0.4532,
+        "low_I_mean": 0.5053,
+        "mid_I_mean": 0.4345,
+        "high_I_mean": 0.4183,
+        "n": 100
+      },
+      "16000": {
+        "budget": 16000,
+        "avg_prompt_tokens": 15277.5,
+        "score_mean": 0.3424,
+        "low_I_mean": 0.3507,
+        "mid_I_mean": 0.3564,
+        "high_I_mean": 0.3198,
+        "n": 100
+      },
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22790.8,
+        "score_mean": 0.2746,
+        "low_I_mean": 0.2559,
+        "mid_I_mean": 0.2987,
+        "high_I_mean": 0.2698,
+        "n": 100
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28442.2,
+        "score_mean": 0.2471,
+        "low_I_mean": 0.2384,
+        "mid_I_mean": 0.2948,
+        "high_I_mean": 0.2084,
+        "n": 100
+      }
+    },
+    "D3_narrativeqa": {
+      "512": {
+        "budget": 512,
+        "avg_prompt_tokens": 472.4,
+        "score_mean": 0.3174,
+        "low_I_mean": 0.2988,
+        "mid_I_mean": 0.3584,
+        "high_I_mean": 0.294,
+        "n": 80
+      },
+      "1024": {
+        "budget": 1024,
+        "avg_prompt_tokens": 972.9,
+        "score_mean": 0.2497,
+        "low_I_mean": 0.2086,
+        "mid_I_mean": 0.3159,
+        "high_I_mean": 0.2236,
+        "n": 80
+      },
+      "1700": {
+        "budget": 1700,
+        "avg_prompt_tokens": 1627.4,
+        "score_mean": 0.2791,
+        "low_I_mean": 0.2797,
+        "mid_I_mean": 0.3035,
+        "high_I_mean": 0.2533,
+        "n": 80
+      },
+      "2500": {
+        "budget": 2500,
+        "avg_prompt_tokens": 2416.5,
+        "score_mean": 0.2787,
+        "low_I_mean": 0.2636,
+        "mid_I_mean": 0.3087,
+        "high_I_mean": 0.2634,
+        "n": 80
+      },
+      "3500": {
+        "budget": 3500,
+        "avg_prompt_tokens": 3414.1,
+        "score_mean": 0.2969,
+        "low_I_mean": 0.3151,
+        "mid_I_mean": 0.3004,
+        "high_I_mean": 0.2743,
+        "n": 80
+      },
+      "5000": {
+        "budget": 5000,
+        "avg_prompt_tokens": 4877.3,
+        "score_mean": 0.2918,
+        "low_I_mean": 0.3316,
+        "mid_I_mean": 0.2821,
+        "high_I_mean": 0.2605,
+        "n": 80
+      },
+      "7500": {
+        "budget": 7500,
+        "avg_prompt_tokens": 7298.6,
+        "score_mean": 0.3404,
+        "low_I_mean": 0.4485,
+        "mid_I_mean": 0.3165,
+        "high_I_mean": 0.2531,
+        "n": 80
+      },
+      "11000": {
+        "budget": 11000,
+        "avg_prompt_tokens": 10643.7,
+        "score_mean": 0.2781,
+        "low_I_mean": 0.2975,
+        "mid_I_mean": 0.2732,
+        "high_I_mean": 0.263,
+        "n": 80
+      },
+      "16000": {
+        "budget": 16000,
+        "avg_prompt_tokens": 15379.3,
+        "score_mean": 0.2516,
+        "low_I_mean": 0.2798,
+        "mid_I_mean": 0.2456,
+        "high_I_mean": 0.2286,
+        "n": 80
+      },
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22943.5,
+        "score_mean": 0.1661,
+        "low_I_mean": 0.177,
+        "mid_I_mean": 0.15,
+        "high_I_mean": 0.1715,
+        "n": 80
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28617.8,
+        "score_mean": 0.1613,
+        "low_I_mean": 0.1559,
+        "mid_I_mean": 0.1729,
+        "high_I_mean": 0.155,
+        "n": 80
+      }
+    }
+  }
+}

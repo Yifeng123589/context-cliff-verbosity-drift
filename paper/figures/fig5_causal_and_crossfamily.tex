@@ -1,0 +1,62 @@
+% Auto-generated from verified E4 causal & cross-family results
+\begin{tikzpicture}
+\begin{axis}[
+    name=leftplot,
+    ybar,
+    bar width=7.5pt,
+    width=0.49\textwidth, height=5.5cm,
+    ymin=0, ymax=76,
+    ytick={0,15,30,45,60,75},
+    ylabel={Official Token-F1 at 30k (\%)},
+    symbolic x coords={Base,cap256,SysSch,TailRep,TailSch},
+    xticklabels={Base,cap256,SysSch,TailRep,TailSch},
+    xtick=data,
+    x tick label style={font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    title={(a) 7B 2$\times$2 Causal Ablation \& cap256 (@30k)},
+    title style={font=\small\bfseries},
+    grid=major, grid style={gray!20},
+    enlarge x limits=0.14,
+    legend pos=north west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw=gray!40, cells={anchor=west}},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=0, anchor=south, yshift=0.5pt},
+]
+\addplot[fill=c7b!80, draw=c7b] coordinates {(Base,24.7) (cap256,23.9) (SysSch,53.1) (TailRep,56.4) (TailSch,64.4)};
+\addlegendentry{D2\_zh ($N{=}100$)}
+\addplot[fill=c3b!75, draw=c3b] coordinates {(Base,16.1) (cap256,14.2) (SysSch,21.9) (TailRep,26.9) (TailSch,36.1)};
+\addlegendentry{D3\_en ($N{=}80$)}
+\end{axis}
+
+\begin{axis}[
+    at={(leftplot.east)}, anchor=west, xshift=1.25cm,
+    ybar,
+    bar width=7.0pt,
+    width=0.49\textwidth, height=5.5cm,
+    ymin=0, ymax=122,
+    ytick={0,20,40,60,80,100},
+    ylabel={Score on D2\_zh at 30k (\%)},
+    symbolic x coords={Q-3B,Q-7B,Q-14B,L3.1-8B},
+    xticklabels={Q-3B,Q-7B,Q-14B,L3.1-8B},
+    xtick=data,
+    x tick label style={font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    title={(b) 30k Ranking Inversion (Multi-Scale \& Family)},
+    title style={font=\small\bfseries},
+    grid=major, grid style={gray!20},
+    enlarge x limits=0.17,
+    legend pos=north west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw=gray!40, cells={anchor=west}},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=0, anchor=south, yshift=0.5pt},
+]
+\addplot[fill=cred!75, draw=cred] coordinates {(Q-3B,52.3) (Q-7B,24.7) (Q-14B,39.0) (L3.1-8B,60.5)};
+\addlegendentry{Naive Baseline F1}
+\addplot[fill=c7b!80, draw=c7b] coordinates {(Q-7B,64.4) (Q-14B,62.8) (L3.1-8B,62.5)};
+\addlegendentry{Tail-Schema F1}
+\addplot[fill=cgrn!70, draw=cgrn] coordinates {(Q-3B,55.5) (Q-7B,90.1) (Q-14B,81.3) (L3.1-8B,75.7)};
+\addlegendentry{Full Recall (cap256*)}
+\end{axis}
+\end{tikzpicture}

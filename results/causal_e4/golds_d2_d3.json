@@ -1,0 +1,1266 @@
+{
+  "D2_multifieldqa_zh": {
+    "36bb21a3d48300f6b781991afb4ce2ae1bec990c4686ac17": {
+      "lang": "zh",
+      "question": "韩庚哪一年在哪个音乐颁奖礼上获得了全球最佳艺人奖？",
+      "golds": [
+        "韩庚于2012年在MTV欧洲音乐奖获得了全球最佳艺人奖。"
+      ]
+    },
+    "0d334e5ea5df28b76fdd6c5ae46f7a7a8748d2de72f2dc60": {
+      "lang": "zh",
+      "question": "许茂忠是在什么时间将此案诉至法院的？",
+      "golds": [
+        "2014年1月23日。"
+      ]
+    },
+    "b557ab306855605f6dd6fb632e59781110e866c1755eda22": {
+      "lang": "zh",
+      "question": "2018年青岛市的城镇登记失业率是多少？",
+      "golds": [
+        "2.94%。"
+      ]
+    },
+    "9d2576657011dd8e755c9839af967b132274559e1f8744d9": {
+      "lang": "zh",
+      "question": "玉溪市的旅游总收入增长了多少？",
+      "golds": [
+        "35.1%。"
+      ]
+    },
+    "476d0156589a5f5e3a576f4569ae1d6b3ea9069ae2b2ea8b": {
+      "lang": "zh",
+      "question": "2011年全市农业发展有哪些成果？",
+      "golds": [
+        "农业总产值达90亿元。粮食实现增产，甘蔗套种技术在全区推广。防城金花茶被评为国家地理标志保护产品，华石镇火龙果基地列入全国第七批农业标准化示范区等，农业产业化重点龙头企业达13家。"
+      ]
+    },
+    "d982b054f226d4ed1ccc41c2e42df05e1c62449d1b85e726": {
+      "lang": "zh",
+      "question": "2020年浙江省的生产总值增长了多少？",
+      "golds": [
+        "3.6%。"
+      ]
+    },
+    "d629526ca57cedd97bf583c643ba3ae7f1ec858c832f7321": {
+      "lang": "zh",
+      "question": "MBLAQ在韩国和日本分别以哪首作品出道？",
+      "golds": [
+        "MBLAQ在韩国以作品《Oh Yeah》正式出道，在日本以作品《Your Luv》正式出道。"
+      ]
+    },
+    "8c37b868ddd737ad08a0ac7665a62f2770e4fbd718b3f1f0": {
+      "lang": "zh",
+      "question": "西北农林科技大学图书馆何时开始使用计算机流通管理系统？",
+      "golds": [
+        "1994年4月。"
+      ]
+    },
+    "741f37778b75805b150988026cf24e53885d61d47a64bd05": {
+      "lang": "zh",
+      "question": "如何清洁打印盒？",
+      "golds": [
+        "关闭扫描仪，取出打印盒，使用无尘干布轻轻擦去喷嘴金属板上过量的油墨，重装打印盒。"
+      ]
+    },
+    "77e804f9c8315c30f9113d42ffe96cfd657aad69d515e00d": {
+      "lang": "zh",
+      "question": "事故发生在什么时候？",
+      "golds": [
+        "2011年8月2日15时许。"
+      ]
+    },
+    "f0fa2996c6ff008c6436ab91028d6ba8c46a80733cb47460": {
+      "lang": "zh",
+      "question": "今年我市的农村常住居民人均可支配收入增长目标是多少？",
+      "golds": [
+        "10%。"
+      ]
+    },
+    "9476cb78b666b5603bf6e69669889a6d599e42572a5b4616": {
+      "lang": "zh",
+      "question": "富兰克林·罗斯福是怎么患残疾的？",
+      "golds": [
+        "富兰克林·罗斯福在扑灭了一场林火后，因跳进了冰冷的海水，而患上了脊髓灰质炎症。"
+      ]
+    },
+    "c0965efc3a3198cc3cb782ba195cb037e3ea6846aad9066a": {
+      "lang": "zh",
+      "question": "黃智海居士的解釋方法有哪兩種？",
+      "golds": [
+        "一種是直接解釋，是照了經的字句，簡簡單單解釋；一種是用來根解釋，要把來根大略說幾句。"
+      ]
+    },
+    "a2aa7b42d5142b80a8418a9d58a310065002adf9a0b4af2a": {
+      "lang": "zh",
+      "question": "2005年全市新增了多少个农产品获得绿色食品标志使用权？",
+      "golds": [
+        "2005年全市新增了3个农产品获得绿色食品标志使用权。"
+      ]
+    },
+    "244f6f1271e2f0e51d359c5aba993a075344bfd3664a0efe": {
+      "lang": "zh",
+      "question": "梧州市环城高速公路的工程复杂性如何？",
+      "golds": [
+        "桥梁、隧道在工程中所占比例较高，工程复杂。"
+      ]
+    },
+    "ab232381202b5616f6d30abde4950fb649b32b0a36527b18": {
+      "lang": "zh",
+      "question": "产品的总行程是多少？",
+      "golds": [
+        "10mm。"
+      ]
+    },
+    "1a0baf25d7431f32becd0a34034a2b88927fa168bcccf698": {
+      "lang": "zh",
+      "question": "奇力锅炉公司支付了多少预付款？",
+      "golds": [
+        "10万元。"
+      ]
+    },
+    "dce93db1e7ea75371e336432495a6204b634e2721f633963": {
+      "lang": "zh",
+      "question": "2018年全市民生投入增长了多少？",
+      "golds": [
+        "5.4%。"
+      ]
+    },
+    "ef415a65d666203c6325a5c30b694b0bb2562192aa01e7d9": {
+      "lang": "zh",
+      "question": "钢铁项目的设备订购进展如何？",
+      "golds": [
+        "钢铁项目的设备订购正在加快进行。"
+      ]
+    },
+    "7b881944ef167a57f2ef7c39784bfff3b1f36f0b1bb4f64c": {
+      "lang": "zh",
+      "question": "郑永涛购买的房屋位于哪个小区？",
+      "golds": [
+        "漳平市菁××××东路（香樟美地）小区。"
+      ]
+    },
+    "6d1a795afe9ef21c1e7f3be42d318f556c9533ed868483b3": {
+      "lang": "zh",
+      "question": "极地区文件命名中的标准图号是什么字符？",
+      "golds": [
+        "南北半球均为\"W\"。"
+      ]
+    },
+    "00c86b6ec7a4d92a2524cf61234296271b11bce5f43dcad3": {
+      "lang": "zh",
+      "question": "文婧是谁的女儿？",
+      "golds": [
+        "文婧是文太极与佰夷族族长女儿的独生女。"
+      ]
+    },
+    "a2c470a1bd0e6f85c72262b6e0a8545ead051cbb6847ffc5": {
+      "lang": "zh",
+      "question": "什么时候成立了中国科学院水利部水土保持研究所情报期刊研究室？",
+      "golds": [
+        "1979年。"
+      ]
+    },
+    "d6cd321f9e0839cf266beb5f795aabb59561c9767e96f90e": {
+      "lang": "zh",
+      "question": "使用什么墨盒可以取得最佳效果？",
+      "golds": [
+        "原装Brother墨盒。"
+      ]
+    },
+    "fbb98ceda2b927fba0dd0c1495f3d69378198cf4dd79acdd": {
+      "lang": "zh",
+      "question": "产品应放置在什么样的环境中？",
+      "golds": [
+        "温度10°C至35°C，湿度20%至80%。"
+      ]
+    },
+    "8ecffa3d29ff37c657c4e15c22ead5286cf205bc75aa3003": {
+      "lang": "zh",
+      "question": "样本指印提取方式有哪些？",
+      "golds": [
+        "有滚动捺印、平面捺印和局部捺印三种。"
+      ]
+    },
+    "37da0ac732ae2e9541209a62eca96e5153d4d1389470e4dc": {
+      "lang": "zh",
+      "question": "如何清洁本产品？",
+      "golds": [
+        "使用柔软的无绒干抹布。"
+      ]
+    },
+    "21bb51e4ed632a1193f029610939118b6c3ed1e8b312f838": {
+      "lang": "zh",
+      "question": "2018年税收收入增长了多少？",
+      "golds": [
+        "11.3%。"
+      ]
+    },
+    "53579c829595bc116a5ec28cc670ebbad29cb829fc976fed": {
+      "lang": "zh",
+      "question": "被上诉人的误工费金额是多少？",
+      "golds": [
+        "34413.33元。"
+      ]
+    },
+    "3ffd770618500268d97a2a6b829fc9c4df122a893d26c98c": {
+      "lang": "zh",
+      "question": "成人应该如何服用阿诺新？",
+      "golds": [
+        "每日一次，每次一片，建议餐后服用。"
+      ]
+    },
+    "58fb54927d4416aabbbe68479eae60d25cac42c9cc7ce869": {
+      "lang": "zh",
+      "question": "电子版说明书应该从哪个网站获取？",
+      "golds": [
+        "http://www.95105369.com。"
+      ]
+    },
+    "82d345bd6a45ebd3e89d163d00ec6b371fc50ede32dab6e7": {
+      "lang": "zh",
+      "question": "Sun公司与TI公司合作开发了哪款RISC微处理器？",
+      "golds": [
+        "SPARC。"
+      ]
+    },
+    "789a44498ad1e9d50a71c67a9765e834ba0bb364c383446d": {
+      "lang": "zh",
+      "question": "在巴基斯坦，协定中所说的国家银行是哪家银行？",
+      "golds": [
+        "巴基斯坦国家银行。"
+      ]
+    },
+    "af03df7ee9efd693d849c0e9229bc2c42200e81ae9fce955": {
+      "lang": "zh",
+      "question": "2013年全市新增城镇就业人数是多少？",
+      "golds": [
+        "3.2万人。"
+      ]
+    },
+    "5b1b8e937b83c3ff9b75ac386fae9c4575c4b9f26a4fbdad": {
+      "lang": "zh",
+      "question": "全国美国文学研究会的第十八届年会在哪所大学举办的？",
+      "golds": [
+        "厦门大学。"
+      ]
+    },
+    "4d8bb8fce941b44e0c37bd84b4062d68ba6928e3d74c9839": {
+      "lang": "zh",
+      "question": "湛江总面积多少平方公里？",
+      "golds": [
+        "12471平方公里。"
+      ]
+    },
+    "095b5947f7eb707ef2ef32effe0929486330d093b557bf89": {
+      "lang": "zh",
+      "question": "原告向本院提出了什么诉讼请求？",
+      "golds": [
+        "被告偿还借款及利息，享有抵押权，连带清偿责任，承担诉讼费。"
+      ]
+    },
+    "8eb3fa7637dfb03b1818c9f95b1be44f70ae82e159e13f89": {
+      "lang": "zh",
+      "question": "被告华安财险河南分公司赔偿原告的责任比例是多少？",
+      "golds": [
+        "60%。"
+      ]
+    },
+    "a80e647a31295b2e23785719101e4cdbbf8d5952d05e46bb": {
+      "lang": "zh",
+      "question": "本案中原告许茂忠住院了多少天？",
+      "golds": [
+        "27天。"
+      ]
+    },
+    "e9e89c5faa8e5d8d702ff66c48e1f267b86ad447b9914e0c": {
+      "lang": "zh",
+      "question": "贵州省的基础设施建设有哪些重大突破？",
+      "golds": [
+        "开展交通建设，推进水利、能源基础设施建设，并推进新基建。"
+      ]
+    },
+    "eef916bafedc4d3103c387b476675b6d465f906b82af644c": {
+      "lang": "zh",
+      "question": "今年我市的农民人均纯收入增长多少？",
+      "golds": [
+        "13%。"
+      ]
+    },
+    "c9f0f312ab94c788ac03b29bfa5dac8fcd754f9cc9ec613c": {
+      "lang": "zh",
+      "question": "父亲在浙江临时省委任职期间有哪些具体工作？",
+      "golds": [
+        "成立统战部，推动与国民党浙江省政府合作。"
+      ]
+    },
+    "bcedff0a6829ca68f2c33247af3bea6f5fa81c8d2d940fa2": {
+      "lang": "zh",
+      "question": "这份技术规范的实施日期是什么？",
+      "golds": [
+        "2020-08-27。"
+      ]
+    },
+    "4cbd1a7cc8c9577b9c6c7e174f9aa6000b1ac26d0443bc27": {
+      "lang": "zh",
+      "question": "公共职业介绍服务的内容包括什么？",
+      "golds": [
+        "包括日常服务、招聘会服务、信息服务。"
+      ]
+    },
+    "a025ab6d9403746045e93b42813feb0a3af5b79c73614731": {
+      "lang": "zh",
+      "question": "城市悉尼在澳大利亚的经济地位如何？",
+      "golds": [
+        "悉尼是澳大利亚第一大城市，也是商业、贸易、金融、旅游和教育中心，悉尼在澳大利亚国民经济中的地位举足轻重。"
+      ]
+    },
+    "8c4a8e3223f3574c918e36d25e241f254fed0f7db5586e7a": {
+      "lang": "zh",
+      "question": "作者的父亲刘英在中共浙江临时省委以及浙江正式省委任职期间有哪些具体工作？",
+      "golds": [
+        "父亲担任省委书记，统一领导浙江党的工作，贯彻党的统一战线政策，组织领导开展抗日斗争；大张旗鼓地发动群众开展抗日救亡运动，成立统战部，亲自兼任统战部长，推动与国民党浙江省政府合作，推动颁布了以中共《抗日救国十大纲领》为基础制定的《浙江省战时政治纲领》，促进了抗日进步力量的发展。"
+      ]
+    },
+    "2291b8e2aa2cdd2dde54693039d39d89aa9b22cf09f0f01c": {
+      "lang": "zh",
+      "question": "2009年铜川市的旅游综合收入增长了多少？",
+      "golds": [
+        "25%。"
+      ]
+    },
+    "72cff3ad556f0563b9e4ee417118f0154de21b0b5ff2179c": {
+      "lang": "zh",
+      "question": "如何进行讲义学习？",
+      "golds": [
+        "讲义学习可以在线阅读，或下载到本地阅读。"
+      ]
+    },
+    "87121067a48cb26bef61d022077239fa38f9545060d3f7e6": {
+      "lang": "zh",
+      "question": "被告向原告支付了多少保证金？",
+      "golds": [
+        "50万元。"
+      ]
+    },
+    "49a02ee5f39f4eb423975301ff21bf813da7a197f9ef1bfb": {
+      "lang": "zh",
+      "question": "奇力锅炉公司未按合同约定支付的是什么款项？",
+      "golds": [
+        "货款17万元及逾期利息。"
+      ]
+    },
+    "5fa83d91b2b29cd45e7a15baad6c087765c1a4575e7560df": {
+      "lang": "zh",
+      "question": "青岛市2018年第二产业增加值增长了多少？",
+      "golds": [
+        "7.7%左右。"
+      ]
+    },
+    "c9d98e3c86f1a4709342c8cc8e08681c3bf2180136c81634": {
+      "lang": "zh",
+      "question": "主人公身边陆续出现了什么样的人物？",
+      "golds": [
+        "主人公身边陆续出现了众多美女，有邻家可人的大姐姐，冷艳高贵的女总裁，妩媚动人的交际花，还有火爆热辣的女警花。"
+      ]
+    },
+    "b7241a7b766b444f8c8d20fb8151ad49bc1b342885d8c007": {
+      "lang": "zh",
+      "question": "2018年韶关居民人均可支配收入增长了多少？",
+      "golds": [
+        "8%。"
+      ]
+    },
+    "f7688c5f9d7058d07841438e44793bef0fe89901391a6fbb": {
+      "lang": "zh",
+      "question": "市的“双百工程”有多少个项目正在建设中？",
+      "golds": [
+        "市的“双百工程”有246个项目正在建设中。"
+      ]
+    },
+    "68f488e4502c62d3d7c3ba1ac609691bbb31c91b68064223": {
+      "lang": "zh",
+      "question": "教师如何申报“双师双能型”教师资格认定？",
+      "golds": [
+        "在每年4月向所在二级学院提出书面申请，填写《浙江科技学院“双师双能型”教师资格认定申请表》，并提交相关证明材料。"
+      ]
+    },
+    "f7ebcac2d92642481141f7e156bda7410277ae4288f20369": {
+      "lang": "zh",
+      "question": "有哪些常见的错误消息？",
+      "golds": [
+        "常见的错误消息包括卡纸、无打印盒、背书器错误等。"
+      ]
+    },
+    "61ada6c035b9191b469868778691b149f7ee8cb55c7aec0c": {
+      "lang": "zh",
+      "question": "万小霞提供的第二组证据证明了什么？",
+      "golds": [
+        "证明了王年方等三人与隆泉公司为挂靠关系。"
+      ]
+    },
+    "08dc41dedac7634bd95275dc7862d72dee032e3bb0e60269": {
+      "lang": "zh",
+      "question": "麦克斯韦建立了哪个实验室？",
+      "golds": [
+        "卡文迪许实验室。"
+      ]
+    },
+    "a2e2006cb814e7dc3d535e0524597c0de46e0ef9f07d7824": {
+      "lang": "zh",
+      "question": "镇原县在元时叫什么？",
+      "golds": [
+        "镇原直隶州。"
+      ]
+    },
+    "bfa2b3ff8abc528170ad16068ab21de02fc3525c462a8510": {
+      "lang": "zh",
+      "question": "龙门石窟有哪些景点？",
+      "golds": [
+        "龙门石窟包括西山石窟、东山石窟、香山寺和白园等景点。"
+      ]
+    },
+    "29665452f5ceb1467ef13ef3e330148d6e27996b071f9edc": {
+      "lang": "zh",
+      "question": "Osmo Mobile 6支持哪些拍摄模式？",
+      "golds": [
+        "包括运动延时、延时摄影、动态变焦、慢动作、视频、照片、全景拍摄和Story模式。"
+      ]
+    },
+    "25a2d0bc8c62a59753aea23a7c5ee1469201d3781d3558e5": {
+      "lang": "zh",
+      "question": "2018年韶关市的重点工作有哪些？",
+      "golds": [
+        "三大主题工作、三大重点民生和三大基础工程。"
+      ]
+    },
+    "248582e11779596380816518d427b6f74e6bf8971137f6c8": {
+      "lang": "zh",
+      "question": "巴斯夫是由哪个公司生产的？",
+      "golds": [
+        "巴斯夫(中国)有限公司中国。"
+      ]
+    },
+    "5242dc58061836c3ac87de93b2a86f6f4909a73fd56000fb": {
+      "lang": "zh",
+      "question": "被告是否同意原告的诉讼请求？",
+      "golds": [
+        "是的，被告王某1、刘某同意原告建行鄂尔多斯分行的诉讼请求，对起诉状中的事实和理由无异议。"
+      ]
+    },
+    "f4717221b7fd38ad210dc530d831fbf2ed029610a3a974a0": {
+      "lang": "zh",
+      "question": "使用前需要注意什么？",
+      "golds": [
+        "推荐用户使用360极速浏览器或谷歌浏览器。"
+      ]
+    },
+    "0a9d7cb6975f2ea2a07edb28b418c1efeb3413849f29b37b": {
+      "lang": "zh",
+      "question": "鄂尔多斯市建成了多大的生态自然恢复区？",
+      "golds": [
+        "2.13万平方公里。"
+      ]
+    },
+    "8a39a9ba5708412747dd4e2f5c23183db601405f06cd1a2b": {
+      "lang": "zh",
+      "question": "青岛市2018年举办了哪个重大会议？",
+      "golds": [
+        "上海合作组织成员国元首理事会第十八次会议。"
+      ]
+    },
+    "750ed6eaf7bdac0fbe0cc3273c7d0397f0c4e06cdfdd8959": {
+      "lang": "zh",
+      "question": "博丽灵梦的职业是什么？",
+      "golds": [
+        "幻想乡境内博丽神社的的巫女，负责解决在幻想乡中发生的各种异变。"
+      ]
+    },
+    "97bc495066b026bd616ee1b802c833ab82db4157d0c73d46": {
+      "lang": "zh",
+      "question": "在过去五年中，市民收入增长多少？",
+      "golds": [
+        "城镇居民人均可支配收入、农民人均纯收入年均分别增长15.9%和16.6%。"
+      ]
+    },
+    "7c968370909be9f48cc99186f365e940de6928fcc4926ebd": {
+      "lang": "zh",
+      "question": "正常情况下该除草剂可以保存多久？",
+      "golds": [
+        "60个月。"
+      ]
+    },
+    "0d98a41303990b80eef67a5857cf2748109da304137a55c6": {
+      "lang": "zh",
+      "question": "什么机构批准了该标准？",
+      "golds": [
+        "国家环境保护总局。"
+      ]
+    },
+    "cd2b025da473ee639d63a744484431562aed2e6d46a0cf39": {
+      "lang": "zh",
+      "question": "\"十一五\"时期我市的港口货物吞吐量增长了多少倍？",
+      "golds": [
+        "2.2倍。"
+      ]
+    },
+    "17d8486a42a897571df2ce7d53c8b810b257408ec479da64": {
+      "lang": "zh",
+      "question": "如何购买耗材或清洁材料？",
+      "golds": [
+        "访问网站：https://imagescanner.fujitsu.com/r/ctl/21。"
+      ]
+    },
+    "70b977394f382bfbf272b90da86e4abb33d264f140398ce6": {
+      "lang": "zh",
+      "question": "报废机动车拆解、破碎企业的建设地点应该避开哪些地方？",
+      "golds": [
+        "城市居民区、商业区及其他环境敏感区。"
+      ]
+    },
+    "0ff6f47407e376cd3868364ae0b260e70bd41e1b6d416de8": {
+      "lang": "zh",
+      "question": "徽州在哪一年被降为徽县？",
+      "golds": [
+        "1377年。"
+      ]
+    },
+    "9b7f93ecaa562151af66fb632acf0fe59600a727c5573728": {
+      "lang": "zh",
+      "question": "根据这个标准，监测飞灰处理过程中废水的频次应为多久一次？",
+      "golds": [
+        "至少每个季度1次。"
+      ]
+    },
+    "7c1f7faaa594745757654e934c028f3f4f4910ebef8b2be3": {
+      "lang": "zh",
+      "question": "《孔子世家谱》的编修工作历时多久？",
+      "golds": [
+        "7年。"
+      ]
+    },
+    "ecab017b3641c8111921c51f510dea9932ed70bb0a083183": {
+      "lang": "zh",
+      "question": "2007年金华市的失业率是多少？",
+      "golds": [
+        "2.9%。"
+      ]
+    },
+    "fa23209b013f89ff105432563be11bca7b6007d1d54e128a": {
+      "lang": "zh",
+      "question": "清明上河园的门票价格是多少？",
+      "golds": [
+        "100元。"
+      ]
+    },
+    "90f51f024326d4e6304535021eb8f6836616a881e2b36ff5": {
+      "lang": "zh",
+      "question": "“营改增”改革取得了哪些具体成果？",
+      "golds": [
+        "全年为企业减少地方税费180亿元。"
+      ]
+    },
+    "d0f71889df9e30e798986b675ac723e1bf73ddff28a5e147": {
+      "lang": "zh",
+      "question": "全市\"十二五\"时期累计解决或改善多少户中低收入家庭的住房困难？",
+      "golds": [
+        "4.6万户。"
+      ]
+    },
+    "1a6c19fed6361cbfbfd0df3fb7ca1e01f2a2ffa0da9903bc": {
+      "lang": "zh",
+      "question": "在基于立体卫星影像的DSM生产作业中，影像星下点的分辨率应该满足什么要求？",
+      "golds": [
+        "分辨率优于5m。"
+      ]
+    },
+    "0341918eb6c15fb6a643be6f6e80c9b1d537ba54aa365485": {
+      "lang": "zh",
+      "question": "新风光公司向奇力锅炉公司销售了什么产品？",
+      "golds": [
+        "高压变频器。"
+      ]
+    },
+    "adfaef239253068f10640814010584910a652989d98072e1": {
+      "lang": "zh",
+      "question": "2013年新增绿色食品基地的面积有多大？",
+      "golds": [
+        "2013年新增绿色食品基地的面积达到30万亩。"
+      ]
+    },
+    "6e2f25796d05295949913c53d44dc6e19a8169190f804043": {
+      "lang": "zh",
+      "question": "曹方的首张个人音乐专辑是？",
+      "golds": [
+        "黑色香水。"
+      ]
+    },
+    "f1e6fe5057f6b384e4f7346d73f9b61b29ad252d8733c6fb": {
+      "lang": "zh",
+      "question": "该产品如何帮助企业掌握档案动态？",
+      "golds": [
+        "提供总览企业档案管理概况、掌握企业档案借阅流向等功能。"
+      ]
+    },
+    "8050d14c49310d4a924b2e3379ee0e09899ccc6959dc6c66": {
+      "lang": "zh",
+      "question": "漳平市的气候如何？",
+      "golds": [
+        "漳平市属亚热带季风气候，中部河谷地带为南亚热带气候。漳平市气候具有具有温热湿润，雨水充足，冬短无严寒，夏长无酷暑，垂直气候显著，干湿季节分明，灾害性天气时有发生等特点。"
+      ]
+    },
+    "b64dda3ae7cb3848b80cea3961a2f52320e11b19045931f9": {
+      "lang": "zh",
+      "question": "阿诺新的主要成分是什么？",
+      "golds": [
+        "1.4-二烯-3，17-二酮-6-甲基雄烷。"
+      ]
+    },
+    "ed9a897fc2d815fbcc5c42381626ba84ca822b9852864a50": {
+      "lang": "zh",
+      "question": "墨子的基本價值取向是什麼？",
+      "golds": [
+        "平等兼愛、力行和節約。"
+      ]
+    },
+    "335b5773fc15d4867c245804d85f3e97e77233f0692f8a12": {
+      "lang": "zh",
+      "question": "原告的起诉请求是什么？",
+      "golds": [
+        "要求被告赔偿各项损失共计48543元。"
+      ]
+    },
+    "4d2b8aaf0836b00cdac1b2793bb8b875a1095340e2ff21df": {
+      "lang": "zh",
+      "question": "国内销售的工业产品必须提供哪种语言的使用说明书？",
+      "golds": [
+        "中文。"
+      ]
+    },
+    "24079a282dc772a3b4d375b81e5ce704b3c894a97c179194": {
+      "lang": "zh",
+      "question": "交通事故中谁负主要责任？",
+      "golds": [
+        "谢震宏。"
+      ]
+    },
+    "f6ef328ce76573341223c0c5a000c8a420f2079d5fbcc5ee": {
+      "lang": "zh",
+      "question": "报废机动车在进行拆解作业之前可以侧放或倒放吗？",
+      "golds": [
+        "不可以。"
+      ]
+    },
+    "48f23f54bd866fcde12c8ca93adafee1ddc2103758280280": {
+      "lang": "zh",
+      "question": "云台山的门票价格是多少？",
+      "golds": [
+        "旺季门票价格150元/人，淡季门票60元/人。"
+      ]
+    },
+    "d23aec43c9275762ee0200f94f10b408b48337336beaf13a": {
+      "lang": "zh",
+      "question": "威宁彝族回族苗族自治县的气候特点是什么？",
+      "golds": [
+        "威宁彝族回族苗族自治县属亚热带季风性湿润气候，年日照时数1812小时，年温差小，日温差大，冬暖夏凉，年降雨量较多。"
+      ]
+    },
+    "063b7d6c23bc70fcd2d7114f86b790c88ab91fef00615f83": {
+      "lang": "zh",
+      "question": "万小霞提供的第二组证据证明了什么？",
+      "golds": [
+        "证明了王年方等三人与隆泉公司为挂靠关系。"
+      ]
+    },
+    "faf9ec42032aa97dd44dfc578d377565d20ac456b3d89e0d": {
+      "lang": "zh",
+      "question": "《画江湖之杯莫停》的第一季有多少集？",
+      "golds": [
+        "动画的第一季共有40集。"
+      ]
+    },
+    "464f89d5c7bce539575f56018a404625af0a69fb44dd02cf": {
+      "lang": "zh",
+      "question": "《银河铁道999》是谁创作的作品？",
+      "golds": [
+        "《银河铁道999》是由松本零士创作的作品。"
+      ]
+    },
+    "6fef30d338736292fec59c01b40b973a55b8e68b2162ec53": {
+      "lang": "zh",
+      "question": "鲁明公司成立多久了？",
+      "golds": [
+        "鲁明公司成立了15年。"
+      ]
+    },
+    "18a34cee09c942c9b68e04f91bce2c3c35f6c1398a93592e": {
+      "lang": "zh",
+      "question": "\"10\"在格网大小中代表什么意思？",
+      "golds": [
+        "10m格网。"
+      ]
+    }
+  },
+  "D3_narrativeqa": {
+    "d844057a13c2cc7018e8328dfe10767938b3e28689e359ff": {
+      "lang": "en",
+      "question": "Rogers destroyed what gang's airship?",
+      "golds": [
+        "The Han gang."
+      ]
+    },
+    "077293776804b7d32e78db5ef172d5c960716006e8b446da": {
+      "lang": "en",
+      "question": "Who discovered the Tregennis siblings the morning after the tragedy?",
+      "golds": [
+        "The housekeeper"
+      ]
+    },
+    "e4763b2d20ad1b86e79d853759b3c68636b69b8fc58c9a5e": {
+      "lang": "en",
+      "question": "What is the name of Mortimer Treginnis' sister?",
+      "golds": [
+        "Brenda."
+      ]
+    },
+    "43867169c16323f8898535ee903c8541238c249da965d6f8": {
+      "lang": "en",
+      "question": "Who does Clarence marry?",
+      "golds": [
+        "Alabama Whitman"
+      ]
+    },
+    "41d2d4a499eabd3034b061845ae3c279f5befd0fce60f757": {
+      "lang": "en",
+      "question": "Which remarkable habit did Enoch Soames demonstrate with regard to choice of clothing?",
+      "golds": [
+        "always wore a grey waterproof cape and a soft black hat"
+      ]
+    },
+    "38169ee3afb1356b30f468b13f180aa30364be96506f31ba": {
+      "lang": "en",
+      "question": "Who kills the farmer with a screwdriver?",
+      "golds": [
+        "Bill"
+      ]
+    },
+    "31a2673d857b4ae705288436804dd94343b7f7d9bfdd1298": {
+      "lang": "en",
+      "question": "How does the slime get into Dana's apartment?",
+      "golds": [
+        "The slime gets into Dana's apartment from the bathtub."
+      ]
+    },
+    "1cf24ba18f6900bb1f182594f614a8da725a8467d6255e08": {
+      "lang": "en",
+      "question": "What nationality is Ruth Anvoy?",
+      "golds": [
+        "American"
+      ]
+    },
+    "0bf1995158cbf08134d5dc15475c27f38b3ab5441c422419": {
+      "lang": "en",
+      "question": "How long had Mortimer Trefinnis' sister been dead when the doctor examined the body?",
+      "golds": [
+        "Six hours."
+      ]
+    },
+    "627d4b1bf8c78ab08d4da01abc81be9e724d1e8bcb2d2e6b": {
+      "lang": "en",
+      "question": "Why are Holmes and Dr. Watson in Cornwall?",
+      "golds": [
+        "For Holmes' health."
+      ]
+    },
+    "9b7e93c37eda3b907a9caa5eba250f8b25484613a10f8d95": {
+      "lang": "en",
+      "question": "What was Alabama's profession?",
+      "golds": [
+        "Alabama was a call girl."
+      ]
+    },
+    "aab61294906308c2c4f4410552bfe47885450370839736ad": {
+      "lang": "en",
+      "question": "How many days do viewers of the tape have to live after they watch it?",
+      "golds": [
+        "7 days"
+      ]
+    },
+    "52c910fb919a865d201b4d6a723f624290e2c663d282315a": {
+      "lang": "en",
+      "question": "Who died in this story?",
+      "golds": [
+        "Brenda Tregennis"
+      ]
+    },
+    "08eb5808e99ec50b74a3b2779c65c533fec812a1e70f5ed3": {
+      "lang": "en",
+      "question": "Who does not see death in the end?",
+      "golds": [
+        "all but Jof and the Juggler"
+      ]
+    },
+    "379ccfa193f4938199579c116c1faa1fa5a90c370c02c280": {
+      "lang": "en",
+      "question": "Why does Baron Henry attack Castle Drachenhausen?",
+      "golds": [
+        "Baron Conrad killed his uncle, Baron Frederick."
+      ]
+    },
+    "67933dc11fce5ce5b80acc04541f0442117aca5eccc06b6f": {
+      "lang": "en",
+      "question": "Why do the bosses of Wilma's gang believe that Anthony Rogers will be useful to them in the current conflict?",
+      "golds": [
+        "Because he fought in the first world war."
+      ]
+    },
+    "33a9901ae9f88659b67c4f203e1a37b1c346d54c42b5b507": {
+      "lang": "en",
+      "question": "In what war did Rogers learn his battle knowledge?",
+      "golds": [
+        "World War 1, or The Great War"
+      ]
+    },
+    "19ec182d75e69f6f85cc7a4fa8f9ca22b124800bc8736b1d": {
+      "lang": "en",
+      "question": "What was the description of the teens faces when they died?",
+      "golds": [
+        "Their faces twisted in fear."
+      ]
+    },
+    "3cef32e4b61eee93ced7c533804485d3c49ee09560b72120": {
+      "lang": "en",
+      "question": "What is death disguised as?",
+      "golds": [
+        "a priest"
+      ]
+    },
+    "16cbcc8b763a701d2c65eb13cb180e3195868e65de706ea5": {
+      "lang": "en",
+      "question": "Who traveled to Britain to visit her aunt?",
+      "golds": [
+        "Ruth Anvoy"
+      ]
+    },
+    "de0f895b76472481f0f37ea6b4a386d3f6cde97ae64e0516": {
+      "lang": "en",
+      "question": "What is Mary taught after her brother dies?",
+      "golds": [
+        "accomplishments"
+      ]
+    },
+    "cb76250ae8598592d1baa7ca35e914646a3d5dcbf8220896": {
+      "lang": "en",
+      "question": "What does Death ask Antonius?",
+      "golds": [
+        "If Antonius has succeeded in his \"one meaningful deed.\""
+      ]
+    },
+    "887b45fe14ce901239d9ec0eee625ec5f02c410b1eb426b4": {
+      "lang": "en",
+      "question": "How did Shizuko Yamamura die?",
+      "golds": [
+        "She committed suicide."
+      ]
+    },
+    "70b284b8df3a6b792b62c91b56a951f6ec946b73a14e8250": {
+      "lang": "en",
+      "question": "What song does the crowd outside sing that weakens Vigo?",
+      "golds": [
+        "Auld Lang Syne"
+      ]
+    },
+    "d660c82758a6d8d265d8214e779593755f968c1f75acfb87": {
+      "lang": "en",
+      "question": "What was Rodgers exposed to while investigating?",
+      "golds": [
+        "Radioactive gas"
+      ]
+    },
+    "d298b30eedffe37aa3082a45a8be4cc7dfe4f2b9cba5dc96": {
+      "lang": "en",
+      "question": "What does Eliza, on her death bed, request of her daughter Mary?",
+      "golds": [
+        "That she marry Charles"
+      ]
+    },
+    "414ea192da69d6665e5ad41f59b34c6e1a8b5a59fa0703e5": {
+      "lang": "en",
+      "question": "What ghost emerged from a painting at Dana's workplace?",
+      "golds": [
+        "Vigo"
+      ]
+    },
+    "32e116c58a3c59fc170aa5f4e1dde414c8f3881872889826": {
+      "lang": "en",
+      "question": "Who does the wealthy farmer marry?",
+      "golds": [
+        "Abby"
+      ]
+    },
+    "1f4e0b8679c63575a052299e5d266741fe47c6eb672ece9e": {
+      "lang": "en",
+      "question": "Prior to her brother's death, how did Mary spend most of her time outside of the home? ",
+      "golds": [
+        "With her charity"
+      ]
+    },
+    "640cd8b132ca6e7906758f1b7401c6f0512e5350af0ecbbe": {
+      "lang": "en",
+      "question": "What is the setting of the story?",
+      "golds": [
+        "Germany"
+      ]
+    },
+    "45662812b248370fa585a5422dfbf7866258845c93e7819f": {
+      "lang": "en",
+      "question": "What job does the mayor want to have?",
+      "golds": [
+        "Governor"
+      ]
+    },
+    "f4e1da583a42af305bdf0bca385229d260cc7b93af90a426": {
+      "lang": "en",
+      "question": "Who killed Jacob?",
+      "golds": [
+        "One of his fellow soldiers."
+      ]
+    },
+    "a5e44b1e2b98f80aabab5f1b8296d0fe66d53b31c1f3e332": {
+      "lang": "en",
+      "question": "Who did Baron Conrad kill?",
+      "golds": [
+        "Baron Frederick"
+      ]
+    },
+    "9b448b0d8f056d1ddebb9503e4560a913dc529309759b358": {
+      "lang": "en",
+      "question": "Who encourages the farmer to marry the girl he falls in love with?",
+      "golds": [
+        "Bill"
+      ]
+    },
+    "13bff0d53a16f0e4ea96e342a517d30aab0357d624ee1ceb": {
+      "lang": "en",
+      "question": "When Mary was younger, how did her mother fill her free time?",
+      "golds": [
+        "she was obsessed with novels."
+      ]
+    },
+    "15ff32c8af396eaac6495b631f649886830d897c008bdc84": {
+      "lang": "en",
+      "question": "Where were Jim and Dave from?",
+      "golds": [
+        "Eatonville"
+      ]
+    },
+    "e3828e0aa23a133903295abea7fdf8d449ce1edf2f202593": {
+      "lang": "en",
+      "question": "Who does Falder believe could be murdered by her husband?",
+      "golds": [
+        "Ruth Honeywill"
+      ]
+    },
+    "1c4fffbc6acfb659de69246ce9d1e1a47a7e0df4f07c467e": {
+      "lang": "en",
+      "question": "According to the deal Soames made, how would he find out whether his poetic talent would have been recognized in the future? ",
+      "golds": [
+        "By selling his soul to the devil."
+      ]
+    },
+    "5eaa334fa7a1d55b36d65745662a6d44a0b13c32a8a773a8": {
+      "lang": "en",
+      "question": "What is death disguised as?",
+      "golds": [
+        "A monk."
+      ]
+    },
+    "880269c856197f51942d2649c32e0c37955409d7fdb3f369": {
+      "lang": "en",
+      "question": "How is Drexl killed?",
+      "golds": [
+        "he is shot"
+      ]
+    },
+    "76ebc13c929fa3fb7b51d0c58d1d1f86214b096b53f8351b": {
+      "lang": "en",
+      "question": "When does Reiko realize the curse is still unbroken?",
+      "golds": [
+        "After her husband calls her"
+      ]
+    },
+    "a4ec8d17e607318bd203d7bf1dd2b9230d7d97641cf1d9c2": {
+      "lang": "en",
+      "question": "Who represents Jim in the trial?",
+      "golds": [
+        "Elder Simms"
+      ]
+    },
+    "36232c9c63d19d282643657b3da5b688cb14e3b44009c494": {
+      "lang": "en",
+      "question": "Why didn't Baron Henry just kill Otto instead of cutting his hand off?",
+      "golds": [
+        "Otto was so young."
+      ]
+    },
+    "562b8f8423dfb1c0fe308445710a9018f3d4e7508ef87e52": {
+      "lang": "en",
+      "question": "What was the description of the teens faces when they died?",
+      "golds": [
+        "Twisted in fear"
+      ]
+    },
+    "fa81b8a2b6a29cc83f00088ce2bca908175658075648bad2": {
+      "lang": "en",
+      "question": "Why did the police come back for Falder after he left prison?",
+      "golds": [
+        "He failed to report"
+      ]
+    },
+    "cb33b635d4a123fa9708b209bbfa323f19af169d0b71bb2f": {
+      "lang": "en",
+      "question": "Who is Eliza's favorite?",
+      "golds": [
+        "Her son"
+      ]
+    },
+    "287326088a17e7eb46973099e2a58e3374d50280f6cb1e27": {
+      "lang": "en",
+      "question": "What does Louis tell Jacob that hell burns away?",
+      "golds": [
+        "Your memories and attachments."
+      ]
+    },
+    "a3bfcf39ca219cf1af8a91c3f3e30bdcf3f16f7f8f0f1adb": {
+      "lang": "en",
+      "question": "Who does not see death in the end?",
+      "golds": [
+        "Everyone except for Jof"
+      ]
+    },
+    "478201dd5ae2b46b44caacaa387140a11bf5437332820d41": {
+      "lang": "en",
+      "question": "What attratcs men to Anderson?",
+      "golds": [
+        "HER BEAUTY"
+      ]
+    },
+    "d99cd0d28d5737d137c97f32cd4f4938884b389d7a382687": {
+      "lang": "en",
+      "question": "In what year did Rogers awaken from his deep slumber?",
+      "golds": [
+        "2419"
+      ]
+    },
+    "5fdcf93eab07256e5d12a724f77d59505203dda0a1b89a0a": {
+      "lang": "en",
+      "question": "Where in Pennsylvania was Buck Rodgers investigating reports of phenomena?",
+      "golds": [
+        "Wyoming Valley"
+      ]
+    },
+    "6207b43d3369505e941b78f47a230efea8edde3b68bf50f4": {
+      "lang": "en",
+      "question": "Who argues on behalf of Dave?",
+      "golds": [
+        "Elder Childers"
+      ]
+    },
+    "b92c3f3f94368153267f267845b8140ccac30015795b574d": {
+      "lang": "en",
+      "question": "What year is it when Anthony Rogers finally disembarks from the coal mine?",
+      "golds": [
+        "2419."
+      ]
+    },
+    "971da5c683ec66c727895dbbab133b42bd4aff3e75c8eda5": {
+      "lang": "en",
+      "question": "What is Mary's mother's name?",
+      "golds": [
+        "Eliza"
+      ]
+    },
+    "89fa29fe98311bcd10f72a7d965065e2527f282e89594c37": {
+      "lang": "en",
+      "question": "To whom does Miranda write her letters?",
+      "golds": [
+        "Her mother."
+      ]
+    },
+    "86d2cd2994feadad471854df8ce765545fe6bab1cee02259": {
+      "lang": "en",
+      "question": "Who was the final raid in the story on?",
+      "golds": [
+        "The Sinsings"
+      ]
+    },
+    "7b71f8fab58b267e1a174412725a0d0df25f260d596d9c70": {
+      "lang": "en",
+      "question": "What gang did Rodgers and the other humans fight while he was at the camp?",
+      "golds": [
+        "The Hans"
+      ]
+    },
+    "ba016e084e6954d21521889759d81e159d1977cbf2b3354a": {
+      "lang": "en",
+      "question": "Who does Vane write about in her letter?",
+      "golds": [
+        "Louis Leverett"
+      ]
+    },
+    "e1514d530becf70246cb43e50b44a1c615cbbded416ccb15": {
+      "lang": "en",
+      "question": "How is Oscar related to Dana?",
+      "golds": [
+        "It's her son"
+      ]
+    },
+    "3aeebc5be470ddd2eafefee76cf25d8e6b08cbd669adc9e4": {
+      "lang": "en",
+      "question": "What is the name of the character who is from New York?",
+      "golds": [
+        "Violet Ray."
+      ]
+    },
+    "b097807317fd6df3e69b46d4332b558f2d6c7f1f893770a6": {
+      "lang": "en",
+      "question": "Which descriptions of the future world does Soames provide upon his return?",
+      "golds": [
+        "ones that are vague"
+      ]
+    },
+    "add987fbf4b13d64b945bf44fb0b7cc5a9284a6a5b75d71c": {
+      "lang": "en",
+      "question": "What is Soames unhappy about?",
+      "golds": [
+        "the his works are not recognized"
+      ]
+    },
+    "ac44a02780985754f0c439cdc0fa9b0ed3a9f80e76da0304": {
+      "lang": "en",
+      "question": "Where does Alabama meet Clarence for the first time? ",
+      "golds": [
+        "At a Detroit theater. "
+      ]
+    },
+    "60cacef36b194be88d2a8a4fa816324ffcb672f336197584": {
+      "lang": "en",
+      "question": "What relation to Ruth Anvoy is Lady Coxon?",
+      "golds": [
+        "Lady Coxon is Ruth's aunt."
+      ]
+    },
+    "a8c929d6037b84d914b05d984865cbd3651b578544f0e3bf": {
+      "lang": "en",
+      "question": "Which boarder realizes that none of the boarders like each other?",
+      "golds": [
+        "the German professor"
+      ]
+    },
+    "effb0e0c603a8569abcfe4078c09c8c63f3c6f57e85df43c": {
+      "lang": "en",
+      "question": "Who acts as Falder's lawyer?",
+      "golds": [
+        "Frome"
+      ]
+    },
+    "e76cb4d216f09e3bab6d769ae770429fe10498e6a2ca9aad": {
+      "lang": "en",
+      "question": "Where does Virgil die?",
+      "golds": [
+        "In the hotel."
+      ]
+    },
+    "507378fadb4447d3f857ab09512a7bf0cae2c34083e449c6": {
+      "lang": "en",
+      "question": "How is Mary initially educated?",
+      "golds": [
+        "Nature and books"
+      ]
+    },
+    "0db2f34454b48e055fc1f54e54f6f19c4e2bd41c2e52795f": {
+      "lang": "en",
+      "question": "Who asks the Ghostbusters for help?",
+      "golds": [
+        "Dana"
+      ]
+    },
+    "86ee167f1c1b90775808f5d595a56d8c0fe1b2ff3cc46197": {
+      "lang": "en",
+      "question": "After escaping from Baron Henry, where does Otto take refuge?",
+      "golds": [
+        "The monastery where he grew up."
+      ]
+    },
+    "73705494f8a477420b27dee08ab2c02f30cad6025cd3e388": {
+      "lang": "en",
+      "question": "Where does the slime attack Dana and Oscar?",
+      "golds": [
+        "museum"
+      ]
+    },
+    "e944eedcb7ca073f4325399091571bdfc54a9492d964fe25": {
+      "lang": "en",
+      "question": "What happens shortly after Otto returns to his father's castle?",
+      "golds": [
+        "The nephew of Baron Frederick storms the castle and kidnaps Otto"
+      ]
+    },
+    "f3f4f8f810afa5e12cd332360f52d4f4fe63919cb3fe7b26": {
+      "lang": "en",
+      "question": "How much was the check that was issued by Robert Cokeson forged for?",
+      "golds": [
+        "Ninety pounds"
+      ]
+    },
+    "9faec974fe4711c5b929ebc90f89336aeafe4ad8c5801872": {
+      "lang": "en",
+      "question": "What are the names of the two teenagers of this story? ",
+      "golds": [
+        "Masami and Tomoko"
+      ]
+    },
+    "230ec746dd2dce443e9338acc52ffc45c3b79b6708ae7c0e": {
+      "lang": "en",
+      "question": "What kind of business was Anthony Rogers working for in 1927?",
+      "golds": [
+        "Radioactive gas"
+      ]
+    },
+    "b4fc3cd3603720687018d2b4ec677a948aa3555ed8b218f9": {
+      "lang": "en",
+      "question": "What was Gravener urging Anvoy to do?",
+      "golds": [
+        "Keep the money."
+      ]
+    },
+    "1e06ea4077ecabcd5cc72281c2a3e843f0c17dccd8af3183": {
+      "lang": "en",
+      "question": "What gift did the mayor give to the Ghostbusters?",
+      "golds": [
+        "key to the city"
+      ]
+    },
+    "973ac7fc4eb400348ec30dae56ba4d177d0ade45a3529d3e": {
+      "lang": "en",
+      "question": "What do the Ghostbusters do to stop an argument between Ray and Winston?",
+      "golds": [
+        "Take their clothes off"
+      ]
+    },
+    "f9cfda8abcc78f9e2f492d4f58ee4996430e9a8911e29726": {
+      "lang": "en",
+      "question": "Who is the first person that falls under Vigo's spell?",
+      "golds": [
+        "Dr. Janosz Poha"
+      ]
+    },
+    "58b8a46c20c05540367b90490846c4f9808db630026b28d4": {
+      "lang": "en",
+      "question": "What nationality is Ruth Anvoy?",
+      "golds": [
+        "She is an American."
+      ]
+    }
+  }
+}

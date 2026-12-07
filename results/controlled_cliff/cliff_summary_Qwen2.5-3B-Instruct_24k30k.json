@@ -1,0 +1,71 @@
+{
+  "model": "Qwen2.5-3B-Instruct",
+  "budgets": [
+    24000,
+    30000
+  ],
+  "peak_vram_gb": 9.643,
+  "elapsed_s": 2353.9,
+  "summary": {
+    "D1_novel": {
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22930.8,
+        "score_mean": 0.5625,
+        "low_I_mean": 0.8333,
+        "mid_I_mean": 0.2,
+        "high_I_mean": 0.6,
+        "n": 16
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28577.7,
+        "score_mean": 0.5,
+        "low_I_mean": 0.6667,
+        "mid_I_mean": 0.2,
+        "high_I_mean": 0.6,
+        "n": 16
+      }
+    },
+    "D2_multifieldqa_zh": {
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22790.8,
+        "score_mean": 0.5558,
+        "low_I_mean": 0.5584,
+        "mid_I_mean": 0.6559,
+        "high_I_mean": 0.4532,
+        "n": 100
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28442.2,
+        "score_mean": 0.5226,
+        "low_I_mean": 0.5793,
+        "mid_I_mean": 0.5871,
+        "high_I_mean": 0.3996,
+        "n": 100
+      }
+    },
+    "D3_narrativeqa": {
+      "24000": {
+        "budget": 24000,
+        "avg_prompt_tokens": 22943.5,
+        "score_mean": 0.2796,
+        "low_I_mean": 0.3046,
+        "mid_I_mean": 0.2636,
+        "high_I_mean": 0.2704,
+        "n": 80
+      },
+      "30000": {
+        "budget": 30000,
+        "avg_prompt_tokens": 28617.8,
+        "score_mean": 0.2963,
+        "low_I_mean": 0.2687,
+        "mid_I_mean": 0.337,
+        "high_I_mean": 0.2827,
+        "n": 80
+      }
+    }
+  }
+}
