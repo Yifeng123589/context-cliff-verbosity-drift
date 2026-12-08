@@ -1,6 +1,6 @@
 # Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias
 
-**Author:** Xicheng Wu (Nantong University, `2630110125@stmail.ntu.edu.cn`)
+**Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
 This repository contains the complete experimental code, Google Colab notebooks, prompt templates, anti-prior narrative benchmark (`D1_novel`), raw per-item JSONL checkpoints (`10,568` controlled BF16 greedy inferences + `N=269` preliminary granularity audit), and LaTeX preprint source for our empirical and causal study of long-context QA degradation across **five scales of Qwen2.5-Instruct (`0.5B`, `1.5B`, `3B`, `7B`, `14B`)** and a **cross-family control (`Meta-Llama-3.1-8B-Instruct`)**.
 
@@ -41,7 +41,7 @@ All evaluations use deterministic greedy decoding (`do_sample=False`), fixed see
 
 ## Acknowledgments
 
-We are deeply grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*, which provided foundational inspiration for this work; to the Qwen Team, Meta AI, and LongBench / MultiFieldQA / NarrativeQA authors for open-source models and benchmarks; to Google Colab; and to **Associate Professor Lei Ma** of Nantong University for guidance and GPU compute support. Coding scripts and English manuscript polishing were assisted by AI tools: Google (Gemini 4 Neon), StepFun (Step 5), and MiniMax (MiniMax M4).
+We are deeply grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*, which provided foundational inspiration for this work; to the Qwen Team, Meta AI, and LongBench / MultiFieldQA / NarrativeQA authors for open-source models and benchmarks; and to Google Colab and Nantong University for GPU compute resources. Coding scripts and English manuscript polishing were assisted by AI tools: Google (Gemini 4 Neon), StepFun (Step 5), and MiniMax (MiniMax M4).
 
 ---
 
@@ -50,7 +50,7 @@ We are deeply grateful to Ashish Vaswani et al. (2017) for *Attention Is All You
 ```bibtex
 @misc{wu2026disentangling,
   title  = {Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias},
-  author = {Xicheng Wu},
+  author = {Xicheng Wu and Lei Ma},
   year   = {2026},
   note   = {Preprint, Nantong University},
   url    = {https://github.com/Yifeng123589/context-cliff-verbosity-drift}

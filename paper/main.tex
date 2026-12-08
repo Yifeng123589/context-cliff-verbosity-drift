@@ -28,9 +28,9 @@
 \title{\textbf{Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias}}
 
 \author{
-  Xicheng Wu \\
+  Xicheng Wu \qquad Lei Ma\thanks{Corresponding author: \texttt{malei@ntu.edu.cn}.} \\
   Nantong University \\
-  \texttt{2630110125@stmail.ntu.edu.cn}
+  \texttt{2630110125@stmail.ntu.edu.cn}, \quad \texttt{malei@ntu.edu.cn}
 }
 
 \date{}
@@ -417,7 +417,7 @@ Through $10{,}568$ controlled greedy BF16 inferences across five \texttt{Qwen2.5
 
 % ==============================================================================
 \section*{Acknowledgments}
-We are deeply grateful to Ashish Vaswani et al.\ \citep{vaswani2017attention} for \emph{Attention Is All You Need}, which provided foundational inspiration for the core questions and analytical framing of this work. We thank the Qwen Team for open-sourcing \texttt{Qwen2.5-\{0.5B, 1.5B, 3B, 7B, 14B\}-Instruct}, Meta AI for \texttt{Meta-Llama-3.1-8B-Instruct}, and the authors of LongBench, MultiFieldQA, and NarrativeQA for publicly releasing their evaluation benchmarks. We thank Google Colab for providing GPU compute resources. We are deeply grateful to Associate Professor Lei Ma of Nantong University for his guidance and GPU compute support. The experimental design, core hypotheses, data analysis, and conclusions were led by the author; coding scripts and English manuscript polishing were assisted by AI tools, specifically Google (Gemini 4 Neon), StepFun (Step 5), and MiniMax (MiniMax M4), with all experiments and statistical verifications independently executed and audited on real hardware by the author. Code and evaluation artifacts are released at \url{https://github.com/Yifeng123589/context-cliff-verbosity-drift}.
+We are deeply grateful to Ashish Vaswani et al.\ \citep{vaswani2017attention} for \emph{Attention Is All You Need}, which provided foundational inspiration for the core questions and analytical framing of this work. We thank the Qwen Team for open-sourcing \texttt{Qwen2.5-\{0.5B, 1.5B, 3B, 7B, 14B\}-Instruct}, Meta AI for \texttt{Meta-Llama-3.1-8B-Instruct}, and the authors of LongBench, MultiFieldQA, and NarrativeQA for publicly releasing their evaluation benchmarks. We thank Google Colab and Nantong University for providing GPU compute resources. The experimental design, core hypotheses, data analysis, and conclusions were led by the authors; coding scripts and English manuscript polishing were assisted by AI tools, specifically Google (Gemini 4 Neon), StepFun (Step 5), and MiniMax (MiniMax M4), with all experiments and statistical verifications independently executed and audited on real hardware by the authors. Code and evaluation artifacts are released at \url{https://github.com/Yifeng123589/context-cliff-verbosity-drift}.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

@@ -1,7 +1,7 @@
 # Preprint Changelog: v2 → v3 (Causal Disentanglement, Five-Scale 14B, Cross-Family Control & Public Release)
 
 **Manuscript:** *Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias*  
-**Author:** Xicheng Wu (Nantong University, `2630110125@stmail.ntu.edu.cn`)  
+**Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)  
 **Repository:** https://github.com/Yifeng123589/context-cliff-verbosity-drift
 
 ---
@@ -42,4 +42,5 @@
   - Added Meta AI / **Dubey et al. (2024), *The Llama 3 Herd of Models*** (`dubey2024llama3`, arXiv:2407.21783) (total: **31** verified BibTeX references, 31/31 cited).
   - Added live GitHub link (`https://github.com/Yifeng123589/context-cliff-verbosity-drift`).
 - **Appendix A:** Documented exact prompt templates for all four E4 intervention arms (`cap256`, `sys_schema`, `tail_repeat`, `tail_schema`).
+- **Authorship Update:** Added **Lei Ma** (Nantong University) as **Corresponding Author** (`Xicheng Wu, Lei Ma*`) and updated Acknowledgments & BibTeX accordingly (removing redundant self-acknowledgment of a co-author and updating singular `"the author"` to plural `"the authors"`).
 - **PDF & Layout Fixes (from v2 review):** Fixed full-width CSS fraction bars (`align-items: stretch`), synced `fig3_dual_cliff.tex` `30k` Precision retention coordinate (`28.40`), and regenerated the full A4 PDF and `arxiv_upload_bundle.zip`.
