@@ -1,55 +1,55 @@
-# Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias
+# After Attention Dilutes: Disentangling Long-Context Cliffs, Late-MLP Residual-Stream Takeover, and First-Principles Log-Logistic Scaling in Large Language Models
 
 **Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
-This repository contains the complete experimental code, Google Colab notebooks, prompt templates, anti-prior narrative benchmark (`D1_novel`), raw per-item JSONL checkpoints (`10,568` controlled BF16 greedy inferences + `N=269` preliminary granularity audit), and LaTeX preprint source for our empirical and causal study of long-context QA degradation across **five scales of Qwen2.5-Instruct (`0.5B`, `1.5B`, `3B`, `7B`, `14B`)** and a **cross-family control (`Meta-Llama-3.1-8B-Instruct`)**.
+This repository contains the unified two-column LaTeX preprint (`paper/Wu_2026_After_Attention_Dilutes_Preprint.pdf` / `paper/main.pdf`), publication figures (`paper/figures/fig1..fig6.{pdf,png}`), figure-generation script (`paper/generate_unified_figures.py`), complete white-box & causal-steering source code (`scripts/tet/`), benchmark builders (`scripts/`), Colab notebooks (`notebooks/`), anti-prior narrative benchmark (`data/`), and archived results spanning **20,822 controlled greedy BF16 inferences** (plus an `N=269` preliminary granularity audit) across **seven models from three independent families** (`Qwen2.5-{0.5B, 1.5B, 3B, 7B, 14B}-Instruct`, `Meta-Llama-3.1-8B-Instruct`, and `Gemma-2-9B-it`).
 
 ---
 
-## Key Empirical & Causal Findings (30,000-Token Native Context)
+## Four-Act Unified Findings
 
-1. **Truncation Decoupling (`cap256`):** Lifting `max_new_tokens` from `36` to `256` shows that `77.0%` of `Qwen2.5-7B-Instruct` `D2@30k` outputs and `63.8%` of `D3@30k` outputs reach `>= 36` tokens. Uncapped full-text Recall reaches **`90.1%`** (exact substring hit **`52.0%`**) on `D2@30k` and **`52.4%`** on `D3@30k` (`80/80` gold-aligned), while official Token-F1 drops even lower (`24.7% -> 23.9%` on `D2`; `16.1% -> 14.2%` on `D3`).
-2. **2x2 Factorial Causal Ablation (`Schema x Tail Placement`):** On `Qwen2.5-7B-Instruct`, both an explicit single-line output schema in the system prompt (`sys_schema`: `+28.4pt` on `D2@30k`, `p < 0.001`) and repeating the original prose conciseness rule at the user prompt tail (`tail_repeat`: `+31.7pt` on `D2@30k`, `+10.8pt` on `D3@30k`, `p < 0.001`) independently recover F1; combining both (`tail_schema`) eliminates the verbosity cliff on both **`D2@30k` (`64.4%`, `+39.7pt`, `p < 0.001`)** and **`D3@30k` (`36.1%`, `+20.0pt`, `p < 0.001`)**.
-3. **Five-Scale (`14B`) & Cross-Family (`Llama-3.1-8B`) 30k Ranking Inversion:**
-
-| Model (`D2_multifieldqa_zh`, `N=100`, `B=30k`) | Naive Baseline F1 | Uncapped Full Recall (`cap256`) | `tail_schema` F1 | Gain (`p`) |
-| :--- | :---: | :---: | :---: | :---: |
-| `Qwen2.5-3B-Instruct` | 52.3% | 55.5%* | — | — |
-| `Qwen2.5-7B-Instruct` | **24.7%** | **90.1%** | **64.4%** | **+39.7pt** (`<0.001`) |
-| `Qwen2.5-14B-Instruct` | **39.0%** | **81.3%** | **62.8%** | **+23.9pt** (`<0.001`) |
-| `Meta-Llama-3.1-8B-Instruct` | **60.5%** | 75.7% | **62.5%** | +2.0pt (`0.578`) |
-
-*\*`3B` exhibits no verbosity drift under `cap=36` (mean length `12.2` chars). On `Qwen2.5-14B@16k`, `tail_schema` also reduces wall-clock inference latency by 24% (`433.6s -> 329.9s`).*
+1. **Act I — Behavioral Disentanglement & Leaderboard Inversion (`10,568` inferences):**
+   - Lifting `max_new_tokens` from `36` to `256` reveals intact gold-fact Recall (`90.1%` on `Qwen2.5-7B D2@30k`, `SubHit 52.0%`; `52.4%` on `D3@30k`) masked by unprompted boilerplate verbosity drift (`80.1` tok mean).
+   - A `2x2`-style prompt ablation (`tail_schema`) restores F1 on both **`D2@30k` (`64.4%`, `+39.7pt`, `p < 0.001`)**, **`14B D2@30k` (`62.8%`, `+23.9pt`, `p < 0.001`)**, and **`D3@30k` (`36.1%`, `+20.0pt`, `p < 0.001`)**, reversing the naive cross-family ranking inversion against `3B` (`52.3%`) and `Llama-3.1-8B` (`60.5%`). On drift-free `D1_novel`, `7B` preserves a `+16.7pt` reading lead (`p = 0.025`).
+2. **Act II — Track-Every-Token (TET v2.0) & Three Residual Regimes:**
+   - Frozen-RMSNorm Contrastive DLA (`<= 0.143` logit closure error across 361 decode steps) refutes *"attention dilution => drift"*: **`Meta-Llama-3.1-8B`** dilutes system attention *fastest* (`32%` retained at 16k; slope `-0.393`; `0.61%` at 30k) yet sustains `0.0%` boilerplate via U-shaped late-layer self-healing (`resid_cos: 0.783 -> 0.924`, `mlp_cos -> 0.936`).
+   - Models stratify into **Regime I** (`Qwen2.5-3B`: mid-layer zero-dilution anchor), **Regime II** (`Meta-Llama-3.1-8B`: diluted attention + late self-healing), and **Regime III** (`Qwen2.5-7B/14B/0.5B`, `Gemma-2-9B-it`: **Late-MLP Takeover**, `+7.83` logits on `7B`, `+12.18` on `Gemma-2`).
+3. **Act III — First-Principles Log-Logistic Theory & Partition Stress Tests (`780` white-box traces + `960` sparse probes):**
+   - Retaining the exact Softmax partition constant `Z_0` alongside state-dependent MLP takeover gain `kappa_mlp` derives the unapproximated log-odds law `z(L) = c_0 - beta_eff * ln(1 + (L/L_c)^gamma)`, fitting across 5 models / 3 families (`R^2 = 0.924–0.984`) and predicting black-box concise rates with **zero fitted black-box parameters** (`R^2 = 0.912` on both `Qwen2.5-7B` and `Gemma-2-9B-it`).
+   - Inference-time sparse-attention probes (Top-`K` and micro-block QSA, `K in {512, 2048}`) demonstrate **Gumbel extreme-value invariance** (`98.2%` key pruning changes `ln Z` by only `0.22` and reproduces the dense cliff at LSE `R^2 = 0.9992`), while system-token eviction (`topk_evict_sys@1.7k`) causally triggers `+8.27` logits of Late-MLP Takeover---mirrored natively by `Gemma-2-9B-it`'s `W=4,096` sliding window.
+4. **Act IV — Bidirectional Zero-Prompt Steering & Scale/Regime Boundaries (`8,010` steering inferences):**
+   - Subtracting a rank-1 held-out `L19–L25` MLP drift vector on `Qwen2.5-7B@16k` (`N=80`) Pareto-dominates `tail_schema` (`+13.43pt`, `-20.43t`, `p < 0.001` under `cap=256`; `+12.54pt` under `cap=36`), resolves into a 4-layer cascade (`L19–L22`), reverse-injects an `81%–83%` cliff at `512` tokens (`N=80` ZH / `N=40` EN), double-dissociates late Attention (language-agnostic length valve) from late MLP (language-specific boilerplate prior), produces a **strict bidirectional null on Regime-II `Meta-Llama-3.1-8B`** (`N=80`, `1,520` inferences, `Boil=0.0%` through `2x` dose), and characterizes the rank-1 steering boundary on pre-registered `Qwen2.5-14B@30k` (`N=80`: length compression `-2.69t`, `p=0.003`; F1 null `+1.17pt`, `p=0.695`).
 
 ---
 
 ## Repository Layout
 
-- `paper/` — Complete LaTeX preprint (`main.tex`, `references.bib`, vector `figures/fig1..fig5.tex`), rendered preview PDF (`Wu_2026_Qwen25_Context_Cliff_Preprint.pdf`), `verified_numbers.json`, and `CHANGELOG_V2_TO_V3.md`.
-- `scripts/` — All Python scripts for preliminary granularity auditing (`p3_run_*.py`), controlled-evidence benchmark construction & sweeps (`e1_*.py`, `e2_*.py`), and causal / cross-family ablations (`e4_*.py`).
-- `notebooks/` — Self-contained Google Colab notebooks (`Colab_E1_E3_Context_Cliff.ipynb`, `Colab_E3_7B_14B_A100.ipynb`, `Colab_E4_Causal_L4.ipynb`) for L4 (24 GB) and A100 (40/80 GB).
+- `paper/` — Two-column LaTeX source (`main.tex`, `references.bib`), figure generator (`generate_unified_figures.py`), vector/PNG figures (`figures/fig1..fig6.{pdf,png}`), compiled preprint (`Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `main.pdf`), and verification JSON (`verified_numbers.json`).
+- `docs/` — Master unified draft (`UNIFIED_PAPER_DRAFT.md`) and TET synthesis notes (`TET_RESEARCH_SYNTHESIS.md`, `CROSS_MODEL_TAKEOVER_FINDINGS.md`, `TET_05B_FINDINGS.md`).
+- `scripts/` — Granularity audit (`p3_run_*.py`), controlled-evidence & causal sweeps (`e1_*.py`, `e2_*.py`, `e4_*.py`), expanded benchmark builder (`build_d2_expanded_bench.py`), and complete **TET v2.0 / sparse-probe / theory-fit / bidirectional-steering suite** (`scripts/tet/`).
+- `notebooks/` — Google Colab notebooks for L4 (24 GB) and A100 (40/80 GB) sweeps.
 - `data/` — Original anti-prior 24-chapter Chinese fictional novel (`novel_full.md`, 59,280 chars), `chapter_spans.json`, and 16 fill-in-the-blank QA items (`gold_fill_v4.json`).
-- `results/` — Raw per-item JSONL checkpoints and summaries for all three phases (`prelim_granularity/`, `controlled_cliff/`, `causal_e4/`).
+- `results/` — Raw JSONL checkpoints and summaries for all phases (`prelim_granularity/`, `controlled_cliff/`, `causal_e4/`, `tet_and_steering/` including 5-model theory report, `960`-run sparse probes, `0.5B` compressed full-tensor archive, `7B`/`14B`/`Llama` bidirectional steering summaries, and confirmatory `N=80` archives).
 
 ---
 
 ## Reproducibility & Nondeterminism Note
 
-All evaluations use deterministic greedy decoding (`do_sample=False`), fixed seeds (`seed=42`), and native `bfloat16` precision without quantization. However, exact bit-for-bit reproduction of individual model outputs and trailing decimal digits cannot be guaranteed across different GPU architectures (e.g., NVIDIA L4 vs. A100), CUDA/SDPA kernel implementations, PyTorch/`transformers` releases, and floating-point non-associativity in large-model BF16 inference. Independent replications should expect minor decimal-level variation while preserving the macroscopic directional effects (`+20` to `+40` F1 points) and cross-family ranking patterns.
+All evaluations use deterministic greedy decoding (`do_sample=False`), fixed seeds (`seed=42`), and native `bfloat16` precision without quantization. Exact bit-for-bit reproduction of trailing decimals can vary across GPU architectures (e.g., NVIDIA L4 vs. A100 vs. local RTX GPUs), CUDA/SDPA kernels, and PyTorch/`transformers` releases due to BF16 non-associativity, while identical-hardware runs are bit-identical and all macroscopic conclusions rest on bootstrap-verified (`B=2,000`) large effects.
 
 ---
 
 ## Acknowledgments
 
-We are deeply grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*, which provided foundational inspiration for this work; to the Qwen Team, Meta AI, and LongBench / MultiFieldQA / NarrativeQA authors for open-source models and benchmarks; and to Google Colab and Nantong University for GPU compute resources. Coding scripts and English manuscript polishing were assisted by AI tools: Google (Gemini 4 Neon), StepFun (Step 5), and MiniMax (MiniMax M4).
+We are grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*, whose attention formulation directly inspired our investigation of Softmax dilution and residual-stream dynamics; to the Qwen Team, Meta AI, Google DeepMind, and the LongBench / MultiFieldQA / NarrativeQA authors for open-source models and benchmarks; and to Nantong University and Google Colab for GPU compute resources. Scripts and English polishing were assisted by AI tools (Google Gemini, StepFun, MiniMax), with all experiments and statistical audits independently executed and verified by the authors.
 
 ---
 
 ## Citation
 
 ```bibtex
-@misc{wu2026disentangling,
-  title  = {Disentangling Long-Context Degradation: Controlled Reading Cliffs, Causal Output Verbosity Drift, and Cross-Family Evaluation Bias},
+@misc{wu2026afterattention,
+  title  = {After Attention Dilutes: Disentangling Long-Context Cliffs, Late-MLP Residual-Stream Takeover, and First-Principles Log-Logistic Scaling in Large Language Models},
   author = {Xicheng Wu and Lei Ma},
   year   = {2026},
   note   = {Preprint, Nantong University},
