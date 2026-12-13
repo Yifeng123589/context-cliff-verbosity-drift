@@ -1,4 +1,4 @@
-# After Attention Dilutes: Disentangling Long-Context Cliffs, Late-MLP Residual-Stream Takeover, and First-Principles Log-Logistic Scaling in Large Language Models
+# After Attention Dilutes: Late-MLP Residual-Stream Takeover Explains and Controls Long-Context QA Cliffs
 
 **Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
@@ -14,11 +14,11 @@ This repository contains the unified two-column LaTeX preprint (`paper/Wu_2026_A
 2. **Act II — Track-Every-Token (TET v2.0) & Three Residual Regimes:**
    - Frozen-RMSNorm Contrastive DLA (`<= 0.143` logit closure error across 361 decode steps) refutes *"attention dilution => drift"*: **`Meta-Llama-3.1-8B`** dilutes system attention *fastest* (`32%` retained at 16k; slope `-0.393`; `0.61%` at 30k) yet sustains `0.0%` boilerplate via U-shaped late-layer self-healing (`resid_cos: 0.783 -> 0.924`, `mlp_cos -> 0.936`).
    - Models stratify into **Regime I** (`Qwen2.5-3B`: mid-layer zero-dilution anchor), **Regime II** (`Meta-Llama-3.1-8B`: diluted attention + late self-healing), and **Regime III** (`Qwen2.5-7B/14B/0.5B`, `Gemma-2-9B-it`: **Late-MLP Takeover**, `+7.83` logits on `7B`, `+12.18` on `Gemma-2`).
-3. **Act III — First-Principles Log-Logistic Theory & Partition Stress Tests (`780` white-box traces + `960` sparse probes):**
-   - Retaining the exact Softmax partition constant `Z_0` alongside state-dependent MLP takeover gain `kappa_mlp` derives the unapproximated log-odds law `z(L) = c_0 - beta_eff * ln(1 + (L/L_c)^gamma)`, fitting across 5 models / 3 families (`R^2 = 0.924–0.984`) and predicting black-box concise rates with **zero fitted black-box parameters** (`R^2 = 0.912` on both `Qwen2.5-7B` and `Gemma-2-9B-it`).
+3. **Act III — Mechanism-Derived Log-Logistic Scaling & Partition Stress Tests (`780` white-box traces + `960` sparse probes):**
+   - Retaining the exact Softmax partition constant `Z_0` alongside state-dependent MLP takeover gain `kappa_mlp` derives the unapproximated log-odds law `z(L) = c_0 - beta_eff * ln(1 + (L/L_c)^gamma)`, fitting across all 5 models / 3 families (`R^2 = 0.881–0.978` on `z_exact`; `0.924–0.978` on the four non-anchored models) and predicting black-box concise rates with **zero fitted black-box parameters** (`R^2 = 0.912` on both `Qwen2.5-7B` and `Gemma-2-9B-it`). Tables 5 & 14 and Figure 3 use the exact LSE (`gamma=2`) pipeline stored in `lse_gamma2_fits` and `lse_zero_param_eval` inside `theory_verification_report_5models.json` (reproduced identically by `paper/generate_unified_figures.py`).
    - Inference-time sparse-attention probes (Top-`K` and micro-block QSA, `K in {512, 2048}`) demonstrate **Gumbel extreme-value invariance** (`98.2%` key pruning changes `ln Z` by only `0.22` and reproduces the dense cliff at LSE `R^2 = 0.9992`), while system-token eviction (`topk_evict_sys@1.7k`) causally triggers `+8.27` logits of Late-MLP Takeover---mirrored natively by `Gemma-2-9B-it`'s `W=4,096` sliding window.
 4. **Act IV — Bidirectional Zero-Prompt Steering & Scale/Regime Boundaries (`8,010` steering inferences):**
-   - Subtracting a rank-1 held-out `L19–L25` MLP drift vector on `Qwen2.5-7B@16k` (`N=80`) Pareto-dominates `tail_schema` (`+13.43pt`, `-20.43t`, `p < 0.001` under `cap=256`; `+12.54pt` under `cap=36`), resolves into a 4-layer cascade (`L19–L22`), reverse-injects an `81%–83%` cliff at `512` tokens (`N=80` ZH / `N=40` EN), double-dissociates late Attention (language-agnostic length valve) from late MLP (language-specific boilerplate prior), produces a **strict bidirectional null on Regime-II `Meta-Llama-3.1-8B`** (`N=80`, `1,520` inferences, `Boil=0.0%` through `2x` dose), and characterizes the rank-1 steering boundary on pre-registered `Qwen2.5-14B@30k` (`N=80`: length compression `-2.69t`, `p=0.003`; F1 null `+1.17pt`, `p=0.695`).
+   - Subtracting a rank-1 held-out `L19–L25` MLP drift vector on `Qwen2.5-7B@16k` (`N=80`) offers a zero-prompt, Recall-preserving trade-off relative to `tail_schema` (`+13.43pt`, `-20.43t`, Full Recall `85.2% -> 86.1%`, `p < 0.001` under `cap=256`; `+12.54pt` under `cap=36`), resolves into a 4-layer cascade (`L19–L22`), reverse-injects an `81%–83%` cliff at `512` tokens (`N=80` ZH / `N=40` EN), double-dissociates late Attention (language-agnostic length valve) from late MLP (language-specific boilerplate prior), produces a **strict bidirectional null on Regime-II `Meta-Llama-3.1-8B`** (`N=80`, `1,520` inferences, `Boil=0.0%` through `2x` dose), and characterizes the rank-1 steering boundary on pre-registered `Qwen2.5-14B@30k` (`N=80`: length compression `-2.69t`, `p=0.003`; F1 null `+1.17pt`, `p=0.695`).
 
 ---
 
@@ -49,7 +49,7 @@ We are grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*,
 
 ```bibtex
 @misc{wu2026afterattention,
-  title  = {After Attention Dilutes: Disentangling Long-Context Cliffs, Late-MLP Residual-Stream Takeover, and First-Principles Log-Logistic Scaling in Large Language Models},
+  title  = {After Attention Dilutes: Late-MLP Residual-Stream Takeover Explains and Controls Long-Context QA Cliffs},
   author = {Xicheng Wu and Lei Ma},
   year   = {2026},
   note   = {Preprint, Nantong University},
