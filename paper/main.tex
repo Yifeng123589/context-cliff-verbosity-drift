@@ -23,6 +23,23 @@
 \setlist[itemize]{leftmargin=1.15em,itemsep=1.5pt,topsep=2.5pt}
 \setlist[enumerate]{leftmargin=1.25em,itemsep=1.5pt,topsep=2.5pt}
 
+% Pack float-only pages cleanly from top with compact vertical separation
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{10pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
 \title{\textbf{\Large After Attention Dilutes: Late-MLP Residual-Stream Takeover Explains and Controls Long-Context QA Cliffs}}
 
 \ifanonymous
@@ -458,7 +475,7 @@ We are grateful to Ashish Vaswani et al.\ (2017) for \emph{Attention Is All You 
 \label{app:prelim}
 Evaluating \texttt{Qwen2.5-3B-Instruct} (paired with \texttt{1.5B} on \texttt{D1}) across six chunking/budget arms (\texttt{G1\_Sent}--\texttt{G5\_1200} at $\sim 1.5$--$1.8\text{k}$ tokens, \texttt{G6\_3400} at $\sim 3.4\text{k}$) and three orderings (Table~\ref{tab:prelim}; $2{,}277$ public-QA plus \texttt{D1} diagnostic runs kept separate from the $20{,}822$ controlled-protocol total) falsifies fine-grained chunking gains on public QA ($p{=}0.13$--$0.96$) while confirming universal degradation under coarse 1,200-char chunks ($p{=}0.0376$ uncorrected on \texttt{D3}; non-significant on \texttt{D2} RCR $60.4\%$ vs.\ $59.6\%$, $p{=}0.416$). On \texttt{D1} oracle chapters ($4{,}829$t), \texttt{3B} drops to $8/16$ ($0/7$ cross-chapter).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Preliminary granularity and ordering audit ($N{=}269$). Cells show \texttt{correct/16 (RCR\%)} on \texttt{D1} and \texttt{F1 (RCR\%)} on \texttt{D2}/\texttt{D3}.}
 \label{tab:prelim}
@@ -480,7 +497,7 @@ Dataset / Model & \texttt{G1\_Sent} & \texttt{G2\_160} & \texttt{G3\_480} & \tex
 \label{app:audit}
 Of 11 pre-registered out-of-sample targets locked prior to \texttt{3B@24k/30k} and \texttt{7B@512--30k} (Table~\ref{tab:prereg}), 3/11 fell strictly in-band, 3/11 above, and 5/11 below (\texttt{D2 7B} F1 at \texttt{16k/24k/30k} directly exposing verbosity drift while Recall matched 93.8--102.4\%). Frozen \texttt{0.5B} \texttt{top20\_surprisal} ($I$) separates \texttt{D2} short-window tertiles in 3/4 scales ($p{\le}0.023$; \texttt{3B} $p{=}0.153$) and widens on \texttt{3B@30k} ($60.4\%$ vs.\ $43.7\%$, $p{=}0.017$, uncorr.), with null effect on \texttt{D3} ($p{>}0.30$). Table~\ref{tab:accounting} details the exact decomposition of all \textbf{20,822} controlled inferences.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Symmetric audit of eleven pre-registered out-of-sample targets.}
 \label{tab:prereg}
@@ -501,7 +518,7 @@ Target & Locked Interval & Observed Value & Result \\
 }
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Complete run accounting for all 20,822 controlled greedy BF16 inferences.}
 \label{tab:accounting}
@@ -538,16 +555,18 @@ Tables~\ref{tab:sweep4}, \ref{tab:fits}, and \ref{tab:full11} and Figure~\ref{fi
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig2_act1_contrast.pdf}
+\includegraphics[width=0.86\textwidth]{figures/fig2_act1_contrast.pdf}
 \caption{\textbf{Causal Prompt Ablation vs.\ Drift-Free Reading Cliffs (\S\ref{sec:act1}).} (a) On \texttt{Qwen2.5-7B} at 30k, uncapping (\texttt{cap256}) slightly lowers F1, whereas \texttt{sys\_schema}, \texttt{tail\_repeat}, and \texttt{tail\_schema} restore concise compliance across \texttt{D2} and \texttt{D3}. (b) On anti-prior \texttt{D1\_novel} (flat 2.9--5.6 char outputs), \texttt{7B} consistently beats \texttt{3B} and \texttt{1.5B} ($+16.7$pt across 5k--30k, $p{=}0.025$).}
 \label{fig:act1_contrast}
 \end{figure*}
 
-\begin{table}[h]
+\begin{table*}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
 \centering
 \caption{Controlled-evidence scores (\%) at key budgets across four BF16 \texttt{Qwen2.5-Instruct} scales ($7{,}448$ inferences).}
 \label{tab:sweep4}
-\resizebox{\columnwidth}{!}{
+\resizebox{\linewidth}{!}{
 \begin{tabular}{@{}llcccccccc@{}}
 \toprule
 Dataset & Model & $\text{RCR}_0$ & 1.7k & 3.5k & 7.5k & 11k & 16k & 24k & 30k \\
@@ -573,13 +592,12 @@ Dataset & Model & $\text{RCR}_0$ & 1.7k & 3.5k & 7.5k & 11k & 16k & 24k & 30k \\
 \bottomrule
 \end{tabular}
 }
-\end{table}
-
-\begin{table}[h]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
 \centering
-\caption{Fixed-$\text{RCR}_0$ parametric retention fits on \texttt{D2\_multifieldqa\_zh} (official F1). Values with $\dagger$ extrapolate past the maximum budget.}
+\caption{Fixed-$\text{RCR}_0$ parametric retention fits on \texttt{D2\_multifieldqa\_zh} (official F1; $\dagger$ extrapolates past max budget).}
 \label{tab:fits}
-\resizebox{\columnwidth}{!}{
+\resizebox{\linewidth}{!}{
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
 Model & Pts & LL $L_{80}$ & LL $L_{50}$ & RMSE & $R^2$ & Wb $L_{80}$ & $R^2$ & Lin RMSE & $R^2$ \\
@@ -591,7 +609,25 @@ Model & Pts & LL $L_{80}$ & LL $L_{50}$ & RMSE & $R^2$ & Wb $L_{80}$ & $R^2$ & L
 \bottomrule
 \end{tabular}
 }
-\end{table}
+\vspace{1.2em}
+\caption{Zero-free-parameter white-box $\to$ black-box prediction via Eq.~(\ref{eq:survival}) using exact LSE ($\gamma{=}2$) $z(L)$ and short-window $\hat{\tau}$ ($r$ / $R^2$ / MAE; Appendix~\ref{app:act3_ext}).}
+\label{tab:zeroparam}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & \texttt{z\_pos\_rate} & \texttt{concise\_rate} & \texttt{F1 retention} \\
+\midrule
+\texttt{Qwen2.5-7B} & \textbf{0.977 / 0.879} / .099 & \textbf{0.980 / 0.912} / .062 & \textbf{0.969} / ---$^*$ / --- \\
+\texttt{Gemma-2-9B} & \textbf{0.949 / 0.884} / .094 & \textbf{0.975 / 0.912} / .063 & \textbf{0.985} / ---$^*$ (.751 lin) \\
+\texttt{Qwen2.5-14B} & \textbf{0.972 / 0.784} / .073 & 0.724 / -0.282 / .037 & \textbf{0.851 / 0.540} / .068 \\
+\texttt{Llama-3.1-8B} & \textbf{0.893 / 0.518} / .040 & MAE .028 (flat 1.0) & 0.650 / -0.243 / .053 \\
+\texttt{Qwen2.5-3B} & MAE .063 (.80--1.0) & MAE .003 (flat 1.0) & 0.752 / -0.185 / .065 \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\linewidth}{\scriptsize $^*$\texttt{7B} and \texttt{Gemma-2} F1 retention tracks $\sigma(z/\hat{\tau})$ linearly above a verbose tail floor $f_{\min}{\approx}0.46$--$0.48$.}
+\end{minipage}
+\end{table*}
 
 \begin{table*}[t]
 \centering
@@ -632,26 +668,6 @@ Tracing 24 full-tensor trajectories (361 decode steps) on \texttt{Qwen2.5-0.5B-I
 \section{Act III Extended White-Box \& Sparse-Probe Tables}
 \label{app:act3_ext}
 Tables~\ref{tab:zeroparam}, \ref{tab:sparse}, \ref{tab:traj_7_14}, and \ref{tab:traj_gemma} provide zero-parameter black-box prediction accuracy, the complete 14-row sparse-attention partition stress test, and per-budget white-box trajectories for \texttt{Qwen2.5-7B}, \texttt{14B}, and \texttt{Gemma-2-9B-it}.
-
-\begin{table}[h]
-\centering
-\caption{Zero-free-parameter white-box $\to$ black-box prediction via Eq.~(\ref{eq:survival}) using exact LSE ($\gamma{=}2$) $z(L)$ and short-window $\hat{\tau}$ ($r$ / $R^2$ / MAE).}
-\label{tab:zeroparam}
-\resizebox{\columnwidth}{!}{
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Model & \texttt{z\_pos\_rate} & \texttt{concise\_rate} & \texttt{F1 retention} \\
-\midrule
-\texttt{Qwen2.5-7B} & \textbf{0.977 / 0.879} / .099 & \textbf{0.980 / 0.912} / .062 & \textbf{0.969} / ---$^*$ / --- \\
-\texttt{Gemma-2-9B} & \textbf{0.949 / 0.884} / .094 & \textbf{0.975 / 0.912} / .063 & \textbf{0.985} / ---$^*$ (.751 lin) \\
-\texttt{Qwen2.5-14B} & \textbf{0.972 / 0.784} / .073 & 0.724 / -0.282 / .037 & \textbf{0.851 / 0.540} / .068 \\
-\texttt{Llama-3.1-8B} & \textbf{0.893 / 0.518} / .040 & MAE .028 (flat 1.0) & 0.650 / -0.243 / .053 \\
-\texttt{Qwen2.5-3B} & MAE .063 (.80--1.0) & MAE .003 (flat 1.0) & 0.752 / -0.185 / .065 \\
-\bottomrule
-\end{tabular}
-}
-\parbox{\columnwidth}{\scriptsize $^*$\texttt{7B} and \texttt{Gemma-2} F1 retention tracks $\sigma(z/\hat{\tau})$ linearly above a verbose tail floor $f_{\min}{\approx}0.46$--$0.48$.}
-\end{table}
 
 \begin{table*}[t]
 \centering
@@ -732,51 +748,14 @@ Budget $L$ & Mean Tok & \texttt{sys\_attn\%} & \texttt{A\_net} (pre) & \texttt{M
 
 \section{Act IV Complete Steering Tables and Qualitative Examples}
 \label{app:act4_ext}
-Tables~\ref{tab:steer_rev}--\ref{tab:llama_ctrl} detail reverse injection, cross-lingual double dissociation, single-layer scanning, \texttt{14B} exploratory + pre-registered confirmatory replication, and \texttt{Llama-3.1-8B} Regime-II negative controls. Qualitative held-out \texttt{Qwen2.5-7B} (\texttt{D2[20:50]@16k}, $N{=}30$, where steering flips \texttt{SubHit} $0{\to}1$ on $5/30$ items vs.\ $1{\to}0$ on $1/30$; on $N{=}80$ \texttt{cap256}, \texttt{SubHit} remains flat at $51.2\%$):
+Tables~\ref{tab:singlelayer}--\ref{tab:llama_ctrl} detail single-layer scanning, reverse injection, cross-lingual double dissociation, \texttt{14B} exploratory + pre-registered confirmatory replication, and \texttt{Llama-3.1-8B} Regime-II negative controls. Qualitative held-out \texttt{Qwen2.5-7B} (\texttt{D2[20:50]@16k}, $N{=}30$, where steering flips \texttt{SubHit} $0{\to}1$ on $5/30$ items vs.\ $1{\to}0$ on $1/30$; on $N{=}80$ \texttt{cap256}, \texttt{SubHit} remains flat at $51.2\%$):
 \begin{itemize}
     \item \textbf{Item 35 (Qualitative Prior-Override Case):} Baseline \texttt{00}: \emph{``The total area of Zhanjiang is 13,200 sq km.''} (wrong pretraining prior, \texttt{SubHit=0}) $\to$ Steered \texttt{02} (\texttt{L19--L25 MLP -1.0v}): \textbf{``12,471 sq km''} (\texttt{F1=1.00}, \texttt{SubHit=1.0}, 7 tok).
     \item \textbf{Item 33 (Boilerplate Removal):} Baseline \texttt{00}: \emph{``According to the material, in 2013 the city added 32,000 urban jobs.''} (\texttt{F1=0.27}) $\to$ Steered \texttt{02}: \textbf{``32,000''} (\texttt{F1=1.00}).
     \item \textbf{Item 40 (Compression) \& Item 21 (Cap Rescue):} Item 40 trims \texttt{34}t $\to$ \texttt{5}t (\emph{``grew 13\%''}); Item 21 avoids 36-token truncation (\texttt{F1: 0.47->0.95}).
 \end{itemize}
 
-\begin{table}[h]
-\centering
-\caption{Bidirectional sufficiency: reverse \texttt{+v} injection at $L{=}512$ tokens manufactures cliffs in Chinese ($N{=}80$) and English ($N{=}40$).}
-\label{tab:steer_rev}
-\resizebox{\columnwidth}{!}{
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Reverse Injection @512 & \texttt{D2[20:100]} ($N{=}80$) F1 / Tok / Boil & \texttt{D3[20:60]} ($N{=}40$) F1 / Tok / Boil \\
-\midrule
-\texttt{00} Baseline @512 & 66.6\% / 14.2t / 2.5\% & 36.6\% / 11.9t / 5.0\% \\
-\texttt{01} \texttt{L19--L25 MLP} \texttt{+0.5v} & 65.3\% (-1.3) / 14.4t / 3.8\% & 32.1\% (-4.5) / 14.1t / 7.5\% \\
-\textbf{\texttt{02} \texttt{L19--L25 MLP} \texttt{+1.0v}} & \textbf{57.4\%} (-9.2, $<$.001) / 17.2t / \textbf{26.2\%} & 30.7\% (-5.9) / \textbf{17.6t} ($<$.001) / \textbf{25.0\%} \\
-\textbf{\texttt{03} \texttt{L19--L25 MLP} \texttt{+1.5v}} & \textbf{19.9\%} (-46.8, $<$.001) / \textbf{30.0t} / \textbf{81.2\%} & \textbf{18.5\%} (-18.1, $<$.001) / \textbf{28.1t} / \textbf{82.5\%} \\
-\texttt{04} Step-0 Only \texttt{+1.0v} & 60.8\% (-5.8, .003) / 15.9t / 26.2\% & 28.6\% (-8.0, .009) / 16.9t / 25.0\% \\
-\texttt{05} Early MLP / \texttt{07} Random & 66.6 / 67.9\% (n.s.) / 1.2 / 2.5\% & 33.8 / 36.9\% (n.s.) / 5.0 / 0.0\% \\
-\texttt{06} Late Attn \texttt{+1.0v} & 63.7\% (-2.9, .141) / 14.4t / 6.2\% & 31.0\% (-5.7, .169) / \textbf{17.2t} ($<$.001) / \textbf{5.0\% (0$\uparrow$)} \\
-\bottomrule
-\end{tabular}
-}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Cross-lingual double dissociation in \texttt{Qwen2.5-7B} \texttt{L19--L25}.}
-\label{tab:double_dissoc}
-\resizebox{\columnwidth}{!}{
-\begin{tabular}{@{}lp{3.1cm}p{3.1cm}p{3.1cm}@{}}
-\toprule
-Sublayer & Chinese \texttt{D2} $\to$ Chinese \texttt{D2@16k} & Chinese \texttt{D2} $\to$ English \texttt{D3@16k} (0-shot) & English \texttt{D3} $\to$ English \texttt{D3@30k/512} \\
-\midrule
-\textbf{Late Attn} & \texttt{-4.13t} ($p{=}.004$), \texttt{SubHit +0.0} & \textbf{\texttt{-4.50t}} ($p{<}.001$), best F1 (\texttt{+3.21}) & Fwd \texttt{-6.40t} (30\% Boil); Rev \texttt{+5.28t} (\textbf{0\% Boil$\uparrow$}) \\
-\textbf{Late MLP} & \textbf{\texttt{+15.18pt}} ($p{=}.001$), Boil \texttt{43->0\%} & Near-orthogonal (\texttt{+0.41} / \texttt{-2.27pt}) & Fwd \texttt{+4.41pt} (\texttt{42.5->5\%}); Rev \textbf{\texttt{5->82.5\%}} \\
-\bottomrule
-\end{tabular}
-}
-\end{table}
-
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Single-layer scan across \texttt{L19..L25} on \texttt{Qwen2.5-7B@16k} (\texttt{D2[20:50]}, $N{=}30$, $\alpha{=}1.0$).}
 \label{tab:singlelayer}
@@ -796,6 +775,45 @@ Layer ($\alpha{=}1.0$) & F1 (\%) & $\Delta$F1 ($p$) & SubHit & $\Delta$Tok ($p$)
 \end{tabular}
 }
 \end{table}
+
+\begin{table*}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\caption{Bidirectional sufficiency: reverse \texttt{+v} injection at $L{=}512$ tokens manufactures cliffs in Chinese ($N{=}80$) and English ($N{=}40$).}
+\label{tab:steer_rev}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Reverse Injection @512 & \texttt{D2[20:100]} ($N{=}80$) F1 / Tok / Boil & \texttt{D3[20:60]} ($N{=}40$) F1 / Tok / Boil \\
+\midrule
+\texttt{00} Baseline @512 & 66.6\% / 14.2t / 2.5\% & 36.6\% / 11.9t / 5.0\% \\
+\texttt{01} \texttt{L19--L25 MLP} \texttt{+0.5v} & 65.3\% (-1.3) / 14.4t / 3.8\% & 32.1\% (-4.5) / 14.1t / 7.5\% \\
+\textbf{\texttt{02} \texttt{L19--L25 MLP} \texttt{+1.0v}} & \textbf{57.4\%} (-9.2, $<$.001) / 17.2t / \textbf{26.2\%} & 30.7\% (-5.9) / \textbf{17.6t} ($<$.001) / \textbf{25.0\%} \\
+\textbf{\texttt{03} \texttt{L19--L25 MLP} \texttt{+1.5v}} & \textbf{19.9\%} (-46.8, $<$.001) / \textbf{30.0t} / \textbf{81.2\%} & \textbf{18.5\%} (-18.1, $<$.001) / \textbf{28.1t} / \textbf{82.5\%} \\
+\texttt{04} Step-0 Only \texttt{+1.0v} & 60.8\% (-5.8, .003) / 15.9t / 26.2\% & 28.6\% (-8.0, .009) / 16.9t / 25.0\% \\
+\texttt{05} Early MLP / \texttt{07} Random & 66.6 / 67.9\% (n.s.) / 1.2 / 2.5\% & 33.8 / 36.9\% (n.s.) / 5.0 / 0.0\% \\
+\texttt{06} Late Attn \texttt{+1.0v} & 63.7\% (-2.9, .141) / 14.4t / 6.2\% & 31.0\% (-5.7, .169) / \textbf{17.2t} ($<$.001) / \textbf{5.0\% (0$\uparrow$)} \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\caption{Cross-lingual double dissociation in \texttt{Qwen2.5-7B} \texttt{L19--L25}.}
+\label{tab:double_dissoc}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}lp{3.1cm}p{3.1cm}p{3.1cm}@{}}
+\toprule
+Sublayer & Chinese \texttt{D2} $\to$ Chinese \texttt{D2@16k} & Chinese \texttt{D2} $\to$ English \texttt{D3@16k} (0-shot) & English \texttt{D3} $\to$ English \texttt{D3@30k/512} \\
+\midrule
+\textbf{Late Attn} & \texttt{-4.13t} ($p{=}.004$), \texttt{SubHit +0.0} & \textbf{\texttt{-4.50t}} ($p{<}.001$), best F1 (\texttt{+3.21}) & Fwd \texttt{-6.40t} (30\% Boil); Rev \texttt{+5.28t} (\textbf{0\% Boil$\uparrow$}) \\
+\textbf{Late MLP} & \textbf{\texttt{+15.18pt}} ($p{=}.001$), Boil \texttt{43->0\%} & Near-orthogonal (\texttt{+0.41} / \texttt{-2.27pt}) & Fwd \texttt{+4.41pt} (\texttt{42.5->5\%}); Rev \textbf{\texttt{5->82.5\%}} \\
+\bottomrule
+\end{tabular}
+}
+\end{minipage}
+\end{table*}
 
 \begin{table*}[t]
 \centering
