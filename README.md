@@ -1,4 +1,4 @@
-# After Attention Dilutes: Late-MLP Takeover and Context-vs-Prior Phase Transitions in Long-Context LLMs
+# After Attention Dilutes: MLP Takeover and Context-vs-Prior Phase Transitions in Long-Context LLMs
 
 **Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
@@ -50,7 +50,7 @@ We are grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*,
 
 ```bibtex
 @misc{wu2026afterattention,
-  title  = {After Attention Dilutes: Late-MLP Takeover and Context-vs-Prior Phase Transitions in Long-Context LLMs},
+  title  = {After Attention Dilutes: MLP Takeover and Context-vs-Prior Phase Transitions in Long-Context LLMs},
   author = {Xicheng Wu and Lei Ma},
   year   = {2026},
   note   = {Preprint, Nantong University},

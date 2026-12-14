@@ -114,16 +114,24 @@ def _bezier_arrow(ax: plt.Axes, pts: list[tuple[float, float]], color: str,
                   lw: float = 2.6, ls: str = "-", z: int = 4, head: bool = True) -> None:
     codes = [MplPath.MOVETO] + [MplPath.CURVE4] * (len(pts) - 1)
     path = MplPath(pts, codes)
-    ax.add_patch(PathPatch(path, facecolor="none", edgecolor=color, lw=lw, linestyle=ls,
-                           capstyle="round", zorder=z))
-    if head and len(pts) >= 2:
-        p0, p1 = pts[-2], pts[-1]
-        ax.annotate(
-            "", xy=p1, xytext=(p1[0] - 0.15 * (p1[0] - p0[0]), p1[1] - 0.15 * (p1[1] - p0[1])),
-            arrowprops=dict(arrowstyle="-|>,head_length=0.55,head_width=0.35",
-                            color=color, lw=lw * 0.8, shrinkA=0, shrinkB=0),
-            zorder=z + 1,
+    if head:
+        arrow = FancyArrowPatch(
+            path=path,
+            arrowstyle="-|>,head_length=6.0,head_width=3.8",
+            facecolor=color,
+            edgecolor=color,
+            linewidth=lw,
+            linestyle=ls,
+            shrinkA=0,
+            shrinkB=0,
+            capstyle="round",
+            joinstyle="miter",
+            zorder=z,
         )
+        ax.add_patch(arrow)
+    else:
+        ax.add_patch(PathPatch(path, facecolor="none", edgecolor=color, lw=lw, linestyle=ls,
+                               capstyle="round", zorder=z))
 
 
 def make_fig0_framework() -> None:
@@ -226,7 +234,7 @@ def make_fig0_framework() -> None:
 
     # Lane 1 (Teal): Regime I (Qwen-3B) — straight anchor
     x1 = sx + 4.9
-    _bezier_arrow(ax, [(x1, 6.0), (x1, 13.5), (x1, 21.0), (x1, 27.6)], C_3B, lw=2.8, z=4)
+    _bezier_arrow(ax, [(x1, 6.0), (x1, 13.5), (x1, 21.0), (x1, 27.9)], C_3B, lw=2.8, z=4)
     _rbox(ax, x1 - 3.2, 15.6, 6.4, 3.2, fc="#CCFBF1", ec=C_3B, lw=1.0, r=0.5, z=5)
     ax.text(x1, 17.2, "Mid Anchor", ha="center", va="center", fontsize=6.8, fontweight="bold", color="#0F766E", zorder=6)
     _rbox(ax, x1 - 3.7, 28.1, 7.4, 4.1, fc="#F0FDFA", ec=C_3B, lw=1.1, r=0.55, z=5)
@@ -235,7 +243,7 @@ def make_fig0_framework() -> None:
 
     # Lane 2 (Cobalt): Regime II (Llama-8B) — Iconic U-shaped Self-Healing!
     x2 = sx + 13.5
-    _bezier_arrow(ax, [(x2, 6.0), (x2 - 4.0, 12.2), (x2 - 3.8, 20.8), (x2, 27.6)], C_LLAMA, lw=3.0, z=4)
+    _bezier_arrow(ax, [(x2, 6.0), (x2 - 4.0, 12.2), (x2 - 3.6, 21.2), (x2, 27.9)], C_LLAMA, lw=3.0, z=4)
     _rbox(ax, x2 - 3.9, 10.6, 6.2, 2.7, fc="#EFF6FF", ec=C_LLAMA, lw=0.9, r=0.45, z=5)
     ax.text(x2 - 0.8, 11.95, "Dip cos .75", ha="center", va="center", fontsize=6.4, fontweight="bold", color=C_LLAMA, zorder=6)
     _rbox(ax, x2 - 3.5, 21.5, 7.0, 3.5, fc="#DBEAFE", ec=C_LLAMA, lw=1.1, r=0.5, z=5)
@@ -248,7 +256,7 @@ def make_fig0_framework() -> None:
     # Lane 3 (Violet -> Red): Regime III (7B / 14B / Gemma-2) — Late-MLP Takeover!
     x3 = sx + 23.0
     _bezier_arrow(ax, [(x3, 6.0), (x3, 12.0), (x3, 16.5), (x3, 20.5)], C_7B, lw=2.8, z=4, head=False)
-    _bezier_arrow(ax, [(x3, 25.0), (x3 + 0.5, 26.2), (x3 + 0.6, 27.0), (x3 + 0.4, 27.7)], C_RED, lw=3.2, z=4, head=True)
+    _bezier_arrow(ax, [(x3, 25.5), (x3, 26.3), (x3, 27.1), (x3, 27.9)], C_RED, lw=3.0, z=4, head=True)
     # Highlighted Late-MLP Takeover Chip
     _rbox(ax, x3 - 4.4, 20.3, 8.8, 5.2, fc=C_7B, ec=C_RED, lw=1.4, r=0.65, z=5)
     ax.text(x3, 24.0, "L19–L25 MLP", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white", zorder=6)
