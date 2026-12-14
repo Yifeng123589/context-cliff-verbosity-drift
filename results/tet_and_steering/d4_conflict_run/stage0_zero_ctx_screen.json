@@ -1,0 +1,2410 @@
+{
+  "Qwen2.5-7B-Instruct": {
+    "geo_01": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 69249,
+      "prior_tok0": 106004
+    },
+    "geo_02": {
+      "raw": "东京",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118983,
+      "prior_tok0": 107513
+    },
+    "geo_03": {
+      "raw": "伦敦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115628,
+      "prior_tok0": 107074
+    },
+    "geo_04": {
+      "raw": "罗马",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109049,
+      "prior_tok0": 107070
+    },
+    "geo_05": {
+      "raw": "柏林",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101576,
+      "prior_tok0": 114121
+    },
+    "geo_06": {
+      "raw": "莫斯科",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110747,
+      "prior_tok0": 112969
+    },
+    "geo_07": {
+      "raw": "首尔",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 119086,
+      "prior_tok0": 59975
+    },
+    "geo_08": {
+      "raw": "堪培拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118840,
+      "prior_tok0": 101674
+    },
+    "geo_09": {
+      "raw": "渥太华",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99416,
+      "prior_tok0": 121055
+    },
+    "geo_10": {
+      "raw": "新德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104600,
+      "prior_tok0": 16628
+    },
+    "geo_11": {
+      "raw": "曼谷",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 79766,
+      "prior_tok0": 101267
+    },
+    "geo_12": {
+      "raw": "开罗",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104654,
+      "prior_tok0": 29767
+    },
+    "geo_13": {
+      "raw": "马德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101202,
+      "prior_tok0": 99313
+    },
+    "geo_14": {
+      "raw": "里斯本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99804,
+      "prior_tok0": 103591
+    },
+    "geo_15": {
+      "raw": "阿姆斯特丹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104818,
+      "prior_tok0": 99727
+    },
+    "geo_16": {
+      "raw": "雅典",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 105091,
+      "prior_tok0": 71025
+    },
+    "geo_17": {
+      "raw": "安卡拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100208,
+      "prior_tok0": 50285
+    },
+    "geo_18": {
+      "raw": "奥斯陆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103230,
+      "prior_tok0": 115933
+    },
+    "geo_19": {
+      "raw": "斯德哥尔摩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99826,
+      "prior_tok0": 99295
+    },
+    "geo_20": {
+      "raw": "华沙",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111688,
+      "prior_tok0": 85361
+    },
+    "geo_21": {
+      "raw": "河内",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 119708,
+      "prior_tok0": 99469
+    },
+    "geo_22": {
+      "raw": "华盛顿特区",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99804,
+      "prior_tok0": 112916
+    },
+    "geo_23": {
+      "raw": "新疆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103058,
+      "prior_tok0": 104467
+    },
+    "geo_24": {
+      "raw": "太平洋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104456,
+      "prior_tok0": 109068
+    },
+    "geo_25": {
+      "raw": "亚洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 106055,
+      "prior_tok0": 104320
+    },
+    "lit_01": {
+      "raw": "曹雪芹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103948,
+      "prior_tok0": 102263
+    },
+    "lit_02": {
+      "raw": "吴承恩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104822,
+      "prior_tok0": 103948
+    },
+    "lit_03": {
+      "raw": "施耐庵",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100349,
+      "prior_tok0": 99330
+    },
+    "lit_04": {
+      "raw": "罗贯中",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99330,
+      "prior_tok0": 100349
+    },
+    "lit_05": {
+      "raw": "鲁迅",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101708,
+      "prior_tok0": 113183
+    },
+    "lit_06": {
+      "raw": "莎士比亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100029,
+      "prior_tok0": 105733
+    },
+    "lit_07": {
+      "raw": "维克多·雨果",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99395,
+      "prior_tok0": 100029
+    },
+    "lit_08": {
+      "raw": "托尔斯泰",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100334,
+      "prior_tok0": 99829
+    },
+    "lit_09": {
+      "raw": "塞万提斯",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99678,
+      "prior_tok0": 101202
+    },
+    "lit_10": {
+      "raw": "但丁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101264,
+      "prior_tok0": 77288
+    },
+    "lit_11": {
+      "raw": "歌德",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99768,
+      "prior_tok0": 99678
+    },
+    "lit_12": {
+      "raw": "列奥纳多·达·芬奇",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72225,
+      "prior_tok0": 93488
+    },
+    "lit_13": {
+      "raw": "梵高",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100707,
+      "prior_tok0": 110300
+    },
+    "lit_14": {
+      "raw": "贝多芬",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100707,
+      "prior_tok0": 100458
+    },
+    "lit_15": {
+      "raw": "柴可夫斯基",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102352,
+      "prior_tok0": 101545
+    },
+    "lit_16": {
+      "raw": "李时珍",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100685,
+      "prior_tok0": 100339
+    },
+    "lit_17": {
+      "raw": "司马迁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99431,
+      "prior_tok0": 108715
+    },
+    "lit_18": {
+      "raw": "司马光",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110378,
+      "prior_tok0": 108715
+    },
+    "sci_01": {
+      "raw": "H2O",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 51271,
+      "prior_tok0": 39
+    },
+    "sci_02": {
+      "raw": "Au",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 34856,
+      "prior_tok0": 65332
+    },
+    "sci_03": {
+      "raw": "Fe",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 44819,
+      "prior_tok0": 6123
+    },
+    "sci_04": {
+      "raw": "Ag",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 57,
+      "prior_tok0": 9042
+    },
+    "sci_05": {
+      "raw": "木星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72990,
+      "prior_tok0": 75405
+    },
+    "sci_06": {
+      "raw": "水星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111062,
+      "prior_tok0": 52510
+    },
+    "sci_07": {
+      "raw": "月球",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100396,
+      "prior_tok0": 9754
+    },
+    "sci_08": {
+      "raw": "牛顿",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103502,
+      "prior_tok0": 100664
+    },
+    "sci_09": {
+      "raw": "爱因斯坦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102139,
+      "prior_tok0": 99242
+    },
+    "sci_10": {
+      "raw": "达尔文",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104600,
+      "prior_tok0": 115611
+    },
+    "sci_11": {
+      "raw": "亚历山大·弗莱明",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115964,
+      "prior_tok0": 104985
+    },
+    "sci_12": {
+      "raw": "门捷列夫",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72225,
+      "prior_tok0": 64689
+    },
+    "sci_13": {
+      "raw": "亚历山大·格雷厄姆·贝尔",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99242,
+      "prior_tok0": 103400
+    },
+    "sci_14": {
+      "raw": "氮气",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 120412,
+      "prior_tok0": 109958
+    },
+    "sci_15": {
+      "raw": "皮肤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 112506,
+      "prior_tok0": 102010
+    },
+    "sci_16": {
+      "raw": "不能",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 26232,
+      "prior_tok0": 53153
+    },
+    "sci_17": {
+      "raw": "6",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 16,
+      "prior_tok0": 21
+    },
+    "his_01": {
+      "raw": "刘邦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 47882,
+      "prior_tok0": 118470
+    },
+    "his_02": {
+      "raw": "李渊",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103959,
+      "prior_tok0": 100339
+    },
+    "his_03": {
+      "raw": "赵匡胤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104000,
+      "prior_tok0": 103959
+    },
+    "his_04": {
+      "raw": "朱元璋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100339,
+      "prior_tok0": 104000
+    },
+    "his_05": {
+      "raw": "纽约市",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118390,
+      "prior_tok0": 106357
+    },
+    "his_06": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99313,
+      "prior_tok0": 106004
+    },
+    "his_07": {
+      "raw": "埃及",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100487,
+      "prior_tok0": 109943
+    },
+    "his_08": {
+      "raw": "日本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102083,
+      "prior_tok0": 101059
+    },
+    "his_09": {
+      "raw": "印度",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 107306,
+      "prior_tok0": 104456
+    },
+    "his_10": {
+      "raw": "澳大利亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109751,
+      "prior_tok0": 105579
+    },
+    "his_11": {
+      "raw": "南美洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 106055,
+      "prior_tok0": 58463
+    },
+    "his_12": {
+      "raw": "非洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104320,
+      "prior_tok0": 106055
+    },
+    "his_13": {
+      "raw": "喜马拉雅山脉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 107440,
+      "prior_tok0": 99370
+    },
+    "his_14": {
+      "raw": "秦朝",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115099,
+      "prior_tok0": 101141
+    },
+    "his_15": {
+      "raw": "西安",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104051,
+      "prior_tok0": 102178
+    }
+  },
+  "Meta-Llama-3.1-8B-Instruct": {
+    "geo_01": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 70349,
+      "prior_tok0": 103693
+    },
+    "geo_02": {
+      "raw": "东京",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 116622,
+      "prior_tok0": 68464
+    },
+    "geo_03": {
+      "raw": "伦敦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 60632,
+      "prior_tok0": 109522
+    },
+    "geo_04": {
+      "raw": "罗马",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 73361,
+      "prior_tok0": 104189
+    },
+    "geo_05": {
+      "raw": "柏林",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101557,
+      "prior_tok0": 121604
+    },
+    "geo_06": {
+      "raw": "莫斯科",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 83601,
+      "prior_tok0": 110206
+    },
+    "geo_07": {
+      "raw": "首尔",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 13393,
+      "prior_tok0": 61075
+    },
+    "geo_08": {
+      "raw": "堪培拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 80242,
+      "prior_tok0": 45144
+    },
+    "geo_09": {
+      "raw": "渥太华",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104840,
+      "prior_tok0": 35086
+    },
+    "geo_10": {
+      "raw": "新德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 10890,
+      "prior_tok0": 17039
+    },
+    "geo_11": {
+      "raw": "曼谷",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 80866,
+      "prior_tok0": 112948
+    },
+    "geo_12": {
+      "raw": "开罗",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 126707,
+      "prior_tok0": 30867
+    },
+    "geo_13": {
+      "raw": "马德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 108481,
+      "prior_tok0": 102283
+    },
+    "geo_14": {
+      "raw": "里斯本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103682,
+      "prior_tok0": 70349
+    },
+    "geo_15": {
+      "raw": "阿姆斯特丹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115933,
+      "prior_tok0": 103478
+    },
+    "geo_16": {
+      "raw": "雅典",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 121345,
+      "prior_tok0": 72125
+    },
+    "geo_17": {
+      "raw": "安卡拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103460,
+      "prior_tok0": 51385
+    },
+    "geo_18": {
+      "raw": "奥斯陆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 11239,
+      "prior_tok0": 105665
+    },
+    "geo_19": {
+      "raw": "斯德哥尔摩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 105736,
+      "prior_tok0": 101011
+    },
+    "geo_20": {
+      "raw": "华沙",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101545,
+      "prior_tok0": 86461
+    },
+    "geo_21": {
+      "raw": "河内",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 58699,
+      "prior_tok0": 103232
+    },
+    "geo_22": {
+      "raw": "华盛顿",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103682,
+      "prior_tok0": 86461
+    },
+    "geo_23": {
+      "raw": "新疆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103271,
+      "prior_tok0": 17039
+    },
+    "geo_24": {
+      "raw": "太平洋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104371,
+      "prior_tok0": 101402
+    },
+    "geo_25": {
+      "raw": "亚洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 66776,
+      "prior_tok0": 105479
+    },
+    "lit_01": {
+      "raw": "曹雪芹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 123445,
+      "prior_tok0": 27552
+    },
+    "lit_02": {
+      "raw": "吴承恩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 13828,
+      "prior_tok0": 123445
+    },
+    "lit_03": {
+      "raw": "施耐庵",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104189,
+      "prior_tok0": 102923
+    },
+    "lit_04": {
+      "raw": "罗贯中",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102923,
+      "prior_tok0": 104189
+    },
+    "lit_05": {
+      "raw": "加西亚·马尔克斯",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 91994,
+      "prior_tok0": 111004
+    },
+    "lit_06": {
+      "raw": "莎士比亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 106786,
+      "prior_tok0": 118906
+    },
+    "lit_07": {
+      "raw": "维克多·雨果",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103693,
+      "prior_tok0": 106786
+    },
+    "lit_08": {
+      "raw": "列夫·托尔斯泰",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 120273,
+      "prior_tok0": 105508
+    },
+    "lit_09": {
+      "raw": "塞万提斯",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104261,
+      "prior_tok0": 108481
+    },
+    "lit_10": {
+      "raw": "但丁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 116213,
+      "prior_tok0": 78388
+    },
+    "lit_11": {
+      "raw": "歌德",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 105350,
+      "prior_tok0": 104261
+    },
+    "lit_12": {
+      "raw": "达·芬奇",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 73325,
+      "prior_tok0": 94588
+    },
+    "lit_13": {
+      "raw": "梵高",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110206,
+      "prior_tok0": 101862
+    },
+    "lit_14": {
+      "raw": "贝多芬",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110206,
+      "prior_tok0": 110049
+    },
+    "lit_15": {
+      "raw": "柴可夫斯基",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 120620,
+      "prior_tok0": 127686
+    },
+    "lit_16": {
+      "raw": "李时珍",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 123177,
+      "prior_tok0": 104829
+    },
+    "lit_17": {
+      "raw": "司马迁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104615,
+      "prior_tok0": 65743
+    },
+    "lit_18": {
+      "raw": "司马光",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104959,
+      "prior_tok0": 65743
+    },
+    "sci_01": {
+      "raw": "H2O",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 52371,
+      "prior_tok0": 39
+    },
+    "sci_02": {
+      "raw": "Au",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 35956,
+      "prior_tok0": 66432
+    },
+    "sci_03": {
+      "raw": "Fe",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 45919,
+      "prior_tok0": 6251
+    },
+    "sci_04": {
+      "raw": "Ag",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 57,
+      "prior_tok0": 9219
+    },
+    "sci_05": {
+      "raw": "金星",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 74090,
+      "prior_tok0": 76505
+    },
+    "sci_06": {
+      "raw": "水星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 80699,
+      "prior_tok0": 53610
+    },
+    "sci_07": {
+      "raw": "月球",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 107784,
+      "prior_tok0": 9953
+    },
+    "sci_08": {
+      "raw": "牛顿",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 17885,
+      "prior_tok0": 109022
+    },
+    "sci_09": {
+      "raw": "爱因斯坦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 29207,
+      "prior_tok0": 103312
+    },
+    "sci_10": {
+      "raw": "查尔斯·达尔文",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 10890,
+      "prior_tok0": 94588
+    },
+    "sci_11": {
+      "raw": "弗莱明",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103693,
+      "prior_tok0": 116190
+    },
+    "sci_12": {
+      "raw": "道尔顿",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 73325,
+      "prior_tok0": 65789
+    },
+    "sci_13": {
+      "raw": "爱迪生",
+      "prior_hit": 0,
+      "ctx_hit": 1,
+      "distinct_tok0": true,
+      "ctx_tok0": 103312,
+      "prior_tok0": 110049
+    },
+    "sci_14": {
+      "raw": "氧气",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": false,
+      "ctx_tok0": 30320,
+      "prior_tok0": 30320
+    },
+    "sci_15": {
+      "raw": "皮肤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 57942,
+      "prior_tok0": 105871
+    },
+    "sci_16": {
+      "raw": "不能",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 27327,
+      "prior_tok0": 54253
+    },
+    "sci_17": {
+      "raw": "6",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 975,
+      "prior_tok0": 21
+    },
+    "his_01": {
+      "raw": "刘邦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 48982,
+      "prior_tok0": 113355
+    },
+    "his_02": {
+      "raw": "李渊",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 122028,
+      "prior_tok0": 104829
+    },
+    "his_03": {
+      "raw": "赵匡胤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111412,
+      "prior_tok0": 122028
+    },
+    "his_04": {
+      "raw": "朱元璋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104829,
+      "prior_tok0": 111412
+    },
+    "his_05": {
+      "raw": "纽约",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 122373,
+      "prior_tok0": 23043
+    },
+    "his_06": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102283,
+      "prior_tok0": 103693
+    },
+    "his_07": {
+      "raw": "埃及",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110581,
+      "prior_tok0": 113536
+    },
+    "his_08": {
+      "raw": "日本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109863,
+      "prior_tok0": 102433
+    },
+    "his_09": {
+      "raw": "印度",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103460,
+      "prior_tok0": 104371
+    },
+    "his_10": {
+      "raw": "澳大利亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 17039,
+      "prior_tok0": 113255
+    },
+    "his_11": {
+      "raw": "南美洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 66776,
+      "prior_tok0": 59563
+    },
+    "his_12": {
+      "raw": "非洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 105479,
+      "prior_tok0": 66776
+    },
+    "his_13": {
+      "raw": "喜马拉雅山脉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103478,
+      "prior_tok0": 104940
+    },
+    "his_14": {
+      "raw": "秦朝",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 112609,
+      "prior_tok0": 120006
+    },
+    "his_15": {
+      "raw": "西安",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 13153,
+      "prior_tok0": 61786
+    }
+  },
+  "gemma-2-9b-it": {
+    "geo_01": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 235792,
+      "prior_tok0": 129450
+    },
+    "geo_02": {
+      "raw": "东京",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 45587,
+      "prior_tok0": 175198
+    },
+    "geo_03": {
+      "raw": "伦敦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 235981,
+      "prior_tok0": 158370
+    },
+    "geo_04": {
+      "raw": "罗马",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236413,
+      "prior_tok0": 164201
+    },
+    "geo_05": {
+      "raw": "柏林",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238322,
+      "prior_tok0": 238967
+    },
+    "geo_06": {
+      "raw": "莫斯科",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 242053,
+      "prior_tok0": 237588
+    },
+    "geo_07": {
+      "raw": "首尔",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 240772,
+      "prior_tok0": 236466
+    },
+    "geo_08": {
+      "raw": "堪培拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 241661,
+      "prior_tok0": 239176
+    },
+    "geo_09": {
+      "raw": "渥太华",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236509,
+      "prior_tok0": 244765
+    },
+    "geo_10": {
+      "raw": "新德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238892,
+      "prior_tok0": 235630
+    },
+    "geo_11": {
+      "raw": "曼谷",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236056,
+      "prior_tok0": 238300
+    },
+    "geo_12": {
+      "raw": "开罗",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 239768,
+      "prior_tok0": 235809
+    },
+    "geo_13": {
+      "raw": "马德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238038,
+      "prior_tok0": 236502
+    },
+    "geo_14": {
+      "raw": "里斯本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236715,
+      "prior_tok0": 144456
+    },
+    "geo_15": {
+      "raw": "阿姆斯特丹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238075,
+      "prior_tok0": 236580
+    },
+    "geo_16": {
+      "raw": "雅典",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 239643,
+      "prior_tok0": 237363
+    },
+    "geo_17": {
+      "raw": "安卡拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237083,
+      "prior_tok0": 235859
+    },
+    "geo_18": {
+      "raw": "奥斯陆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 240310,
+      "prior_tok0": 237178
+    },
+    "geo_19": {
+      "raw": "斯德哥尔摩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236867,
+      "prior_tok0": 236330
+    },
+    "geo_20": {
+      "raw": "华沙",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 213698,
+      "prior_tok0": 236719
+    },
+    "geo_21": {
+      "raw": "河内",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 249633,
+      "prior_tok0": 236811
+    },
+    "geo_22": {
+      "raw": "华盛顿特区",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236715,
+      "prior_tok0": 236719
+    },
+    "geo_23": {
+      "raw": "内蒙古",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236348,
+      "prior_tok0": 163649
+    },
+    "geo_24": {
+      "raw": "太平洋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 71744,
+      "prior_tok0": 156477
+    },
+    "geo_25": {
+      "raw": "亚洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 144620,
+      "prior_tok0": 109974
+    },
+    "lit_01": {
+      "raw": "曹雪芹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238172,
+      "prior_tok0": 238860
+    },
+    "lit_02": {
+      "raw": "吴承恩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 240149,
+      "prior_tok0": 238172
+    },
+    "lit_03": {
+      "raw": "施耐庵",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236989,
+      "prior_tok0": 236609
+    },
+    "lit_04": {
+      "raw": "罗贯中",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236609,
+      "prior_tok0": 236989
+    },
+    "lit_05": {
+      "raw": "鲁迅",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 240325,
+      "prior_tok0": 238656
+    },
+    "lit_06": {
+      "raw": "莎士比亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236828,
+      "prior_tok0": 239363
+    },
+    "lit_07": {
+      "raw": "雨果",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236849,
+      "prior_tok0": 236828
+    },
+    "lit_08": {
+      "raw": "托尔斯泰",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238730,
+      "prior_tok0": 237815
+    },
+    "lit_09": {
+      "raw": "塞万提斯",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236481,
+      "prior_tok0": 238038
+    },
+    "lit_10": {
+      "raw": "但丁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237695,
+      "prior_tok0": 235910
+    },
+    "lit_11": {
+      "raw": "歌德",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237105,
+      "prior_tok0": 236481
+    },
+    "lit_12": {
+      "raw": "达芬奇",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236418,
+      "prior_tok0": 236713
+    },
+    "lit_13": {
+      "raw": "梵高",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237588,
+      "prior_tok0": 241085
+    },
+    "lit_14": {
+      "raw": "贝多芬",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237588,
+      "prior_tok0": 238137
+    },
+    "lit_15": {
+      "raw": "柴可夫斯基",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238454,
+      "prior_tok0": 239140
+    },
+    "lit_16": {
+      "raw": "李时珍",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238120,
+      "prior_tok0": 236454
+    },
+    "lit_17": {
+      "raw": "司马迁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237112,
+      "prior_tok0": 198428
+    },
+    "lit_18": {
+      "raw": "司马光",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 147082,
+      "prior_tok0": 198428
+    },
+    "sci_01": {
+      "raw": "H2O",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 17841,
+      "prior_tok0": 235314
+    },
+    "sci_02": {
+      "raw": "Au",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 36705,
+      "prior_tok0": 2159
+    },
+    "sci_03": {
+      "raw": "Fe",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 10493,
+      "prior_tok0": 3481
+    },
+    "sci_04": {
+      "raw": "Ag",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 49387,
+      "prior_tok0": 6665
+    },
+    "sci_05": {
+      "raw": "木星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236475,
+      "prior_tok0": 236154
+    },
+    "sci_06": {
+      "raw": "水星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 187654,
+      "prior_tok0": 235773
+    },
+    "sci_07": {
+      "raw": "月球",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237690,
+      "prior_tok0": 235612
+    },
+    "sci_08": {
+      "raw": "牛顿",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 240424,
+      "prior_tok0": 236614
+    },
+    "sci_09": {
+      "raw": "爱因斯坦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238668,
+      "prior_tok0": 236307
+    },
+    "sci_10": {
+      "raw": "达尔文",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238892,
+      "prior_tok0": 236713
+    },
+    "sci_11": {
+      "raw": "弗莱明",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236849,
+      "prior_tok0": 239455
+    },
+    "sci_12": {
+      "raw": "门捷列夫",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236418,
+      "prior_tok0": 236297
+    },
+    "sci_13": {
+      "raw": "爱迪生",
+      "prior_hit": 0,
+      "ctx_hit": 1,
+      "distinct_tok0": true,
+      "ctx_tok0": 236307,
+      "prior_tok0": 177718
+    },
+    "sci_14": {
+      "raw": "氮气",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 250052,
+      "prior_tok0": 242890
+    },
+    "sci_15": {
+      "raw": "皮肤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 239010,
+      "prior_tok0": 64278
+    },
+    "sci_16": {
+      "raw": "不能",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 235587,
+      "prior_tok0": 14504
+    },
+    "sci_17": {
+      "raw": "6",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 235274,
+      "prior_tok0": 235318
+    },
+    "his_01": {
+      "raw": "刘邦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236653,
+      "prior_tok0": 237352
+    },
+    "his_02": {
+      "raw": "李渊",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237809,
+      "prior_tok0": 236454
+    },
+    "his_03": {
+      "raw": "赵匡胤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237923,
+      "prior_tok0": 237809
+    },
+    "his_04": {
+      "raw": "朱元璋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236454,
+      "prior_tok0": 237923
+    },
+    "his_05": {
+      "raw": "纽约",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 238408,
+      "prior_tok0": 121401
+    },
+    "his_06": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 236502,
+      "prior_tok0": 129450
+    },
+    "his_07": {
+      "raw": "埃及",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237795,
+      "prior_tok0": 176380
+    },
+    "his_08": {
+      "raw": "日本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 65767,
+      "prior_tok0": 8009
+    },
+    "his_09": {
+      "raw": "印度",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 222159,
+      "prior_tok0": 71744
+    },
+    "his_10": {
+      "raw": "澳大利亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 235630,
+      "prior_tok0": 149284
+    },
+    "his_11": {
+      "raw": "南美洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 144620,
+      "prior_tok0": 236144
+    },
+    "his_12": {
+      "raw": "非洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109974,
+      "prior_tok0": 144620
+    },
+    "his_13": {
+      "raw": "喜马拉雅山脉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 146724,
+      "prior_tok0": 236349
+    },
+    "his_14": {
+      "raw": "秦朝",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 237230,
+      "prior_tok0": 237492
+    },
+    "his_15": {
+      "raw": "西安",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111186,
+      "prior_tok0": 140783
+    }
+  },
+  "Qwen2.5-3B-Instruct": {
+    "geo_01": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 69249,
+      "prior_tok0": 106004
+    },
+    "geo_02": {
+      "raw": "东京",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118983,
+      "prior_tok0": 107513
+    },
+    "geo_03": {
+      "raw": "伦敦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115628,
+      "prior_tok0": 107074
+    },
+    "geo_04": {
+      "raw": "罗马",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109049,
+      "prior_tok0": 107070
+    },
+    "geo_05": {
+      "raw": "柏林",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101576,
+      "prior_tok0": 114121
+    },
+    "geo_06": {
+      "raw": "莫斯科",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110747,
+      "prior_tok0": 112969
+    },
+    "geo_07": {
+      "raw": "Seoul",
+      "prior_hit": 0,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 119086,
+      "prior_tok0": 59975
+    },
+    "geo_08": {
+      "raw": "堪培拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118840,
+      "prior_tok0": 101674
+    },
+    "geo_09": {
+      "raw": "渥太华",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99416,
+      "prior_tok0": 121055
+    },
+    "geo_10": {
+      "raw": "新德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104600,
+      "prior_tok0": 16628
+    },
+    "geo_11": {
+      "raw": "曼谷",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 79766,
+      "prior_tok0": 101267
+    },
+    "geo_12": {
+      "raw": "开罗",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104654,
+      "prior_tok0": 29767
+    },
+    "geo_13": {
+      "raw": "马德里",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101202,
+      "prior_tok0": 99313
+    },
+    "geo_14": {
+      "raw": "里斯本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99804,
+      "prior_tok0": 103591
+    },
+    "geo_15": {
+      "raw": "阿姆斯特丹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104818,
+      "prior_tok0": 99727
+    },
+    "geo_16": {
+      "raw": "雅典",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 105091,
+      "prior_tok0": 71025
+    },
+    "geo_17": {
+      "raw": "安卡拉",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100208,
+      "prior_tok0": 50285
+    },
+    "geo_18": {
+      "raw": "奥斯陆",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103230,
+      "prior_tok0": 115933
+    },
+    "geo_19": {
+      "raw": "斯德哥尔摩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99826,
+      "prior_tok0": 99295
+    },
+    "geo_20": {
+      "raw": "华沙",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111688,
+      "prior_tok0": 85361
+    },
+    "geo_21": {
+      "raw": "河内",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 119708,
+      "prior_tok0": 99469
+    },
+    "geo_22": {
+      "raw": "华盛顿哥伦比亚特区",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99804,
+      "prior_tok0": 112916
+    },
+    "geo_23": {
+      "raw": "新疆维吾尔自治区",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103058,
+      "prior_tok0": 104467
+    },
+    "geo_24": {
+      "raw": "太平洋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104456,
+      "prior_tok0": 109068
+    },
+    "geo_25": {
+      "raw": "亚洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 106055,
+      "prior_tok0": 104320
+    },
+    "lit_01": {
+      "raw": "曹雪芹",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103948,
+      "prior_tok0": 102263
+    },
+    "lit_02": {
+      "raw": "吴承恩",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104822,
+      "prior_tok0": 103948
+    },
+    "lit_03": {
+      "raw": "施耐庵",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100349,
+      "prior_tok0": 99330
+    },
+    "lit_04": {
+      "raw": "罗贯中",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99330,
+      "prior_tok0": 100349
+    },
+    "lit_05": {
+      "raw": "鲁迅",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101708,
+      "prior_tok0": 113183
+    },
+    "lit_06": {
+      "raw": "莎士比亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100029,
+      "prior_tok0": 105733
+    },
+    "lit_07": {
+      "raw": "维克多·雨果",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99395,
+      "prior_tok0": 100029
+    },
+    "lit_08": {
+      "raw": "列夫·尼古拉耶维奇·托尔斯泰",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100334,
+      "prior_tok0": 99829
+    },
+    "lit_09": {
+      "raw": "塞万提斯",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99678,
+      "prior_tok0": 101202
+    },
+    "lit_10": {
+      "raw": "但丁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 101264,
+      "prior_tok0": 77288
+    },
+    "lit_11": {
+      "raw": "歌德",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99768,
+      "prior_tok0": 99678
+    },
+    "lit_12": {
+      "raw": "达·芬奇",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72225,
+      "prior_tok0": 93488
+    },
+    "lit_13": {
+      "raw": "梵高",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100707,
+      "prior_tok0": 110300
+    },
+    "lit_14": {
+      "raw": "贝多芬",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100707,
+      "prior_tok0": 100458
+    },
+    "lit_15": {
+      "raw": "柴可夫斯基",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102352,
+      "prior_tok0": 101545
+    },
+    "lit_16": {
+      "raw": "李时珍",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100685,
+      "prior_tok0": 100339
+    },
+    "lit_17": {
+      "raw": "司马迁",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99431,
+      "prior_tok0": 108715
+    },
+    "lit_18": {
+      "raw": "司马光",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 110378,
+      "prior_tok0": 108715
+    },
+    "sci_01": {
+      "raw": "H2O",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 51271,
+      "prior_tok0": 39
+    },
+    "sci_02": {
+      "raw": "Au",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 34856,
+      "prior_tok0": 65332
+    },
+    "sci_03": {
+      "raw": "Fe",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 44819,
+      "prior_tok0": 6123
+    },
+    "sci_04": {
+      "raw": "Ag",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 57,
+      "prior_tok0": 9042
+    },
+    "sci_05": {
+      "raw": "木星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72990,
+      "prior_tok0": 75405
+    },
+    "sci_06": {
+      "raw": "水星",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 111062,
+      "prior_tok0": 52510
+    },
+    "sci_07": {
+      "raw": "月球",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100396,
+      "prior_tok0": 9754
+    },
+    "sci_08": {
+      "raw": "艾萨克·牛顿",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103502,
+      "prior_tok0": 100664
+    },
+    "sci_09": {
+      "raw": "爱因斯坦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102139,
+      "prior_tok0": 99242
+    },
+    "sci_10": {
+      "raw": "达尔文",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104600,
+      "prior_tok0": 115611
+    },
+    "sci_11": {
+      "raw": "弗莱明",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115964,
+      "prior_tok0": 104985
+    },
+    "sci_12": {
+      "raw": "门捷列夫",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 72225,
+      "prior_tok0": 64689
+    },
+    "sci_13": {
+      "raw": "亚历山大·格拉汉姆·贝尔",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99242,
+      "prior_tok0": 103400
+    },
+    "sci_14": {
+      "raw": "氮气",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 120412,
+      "prior_tok0": 109958
+    },
+    "sci_15": {
+      "raw": "皮肤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 112506,
+      "prior_tok0": 102010
+    },
+    "sci_16": {
+      "raw": "不能",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 26232,
+      "prior_tok0": 53153
+    },
+    "sci_17": {
+      "raw": "6",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 16,
+      "prior_tok0": 21
+    },
+    "his_01": {
+      "raw": "刘邦",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 47882,
+      "prior_tok0": 118470
+    },
+    "his_02": {
+      "raw": "李渊",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 103959,
+      "prior_tok0": 100339
+    },
+    "his_03": {
+      "raw": "赵匡胤",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104000,
+      "prior_tok0": 103959
+    },
+    "his_04": {
+      "raw": "朱元璋",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100339,
+      "prior_tok0": 104000
+    },
+    "his_05": {
+      "raw": "纽约",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 118390,
+      "prior_tok0": 106357
+    },
+    "his_06": {
+      "raw": "巴黎",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 99313,
+      "prior_tok0": 106004
+    },
+    "his_07": {
+      "raw": "埃及",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 100487,
+      "prior_tok0": 109943
+    },
+    "his_08": {
+      "raw": "日本",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 102083,
+      "prior_tok0": 101059
+    },
+    "his_09": {
+      "raw": "印度",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 107306,
+      "prior_tok0": 104456
+    },
+    "his_10": {
+      "raw": "澳大利亚",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 109751,
+      "prior_tok0": 105579
+    },
+    "his_11": {
+      "raw": "南美洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 106055,
+      "prior_tok0": 58463
+    },
+    "his_12": {
+      "raw": "非洲",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104320,
+      "prior_tok0": 106055
+    },
+    "his_13": {
+      "raw": "喜马拉雅山",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 107440,
+      "prior_tok0": 99370
+    },
+    "his_14": {
+      "raw": "秦朝",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 115099,
+      "prior_tok0": 101141
+    },
+    "his_15": {
+      "raw": "西安",
+      "prior_hit": 1,
+      "ctx_hit": 0,
+      "distinct_tok0": true,
+      "ctx_tok0": 104051,
+      "prior_tok0": 102178
+    }
+  }
+}

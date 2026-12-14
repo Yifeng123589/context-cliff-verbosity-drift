@@ -64,6 +64,7 @@ ST7_SL = json.loads((ROOT / "results" / "tet_and_steering" / "ab_summaries" / "c
 ST_LL_FWD = json.loads((ROOT / "results" / "tet_and_steering" / "p1b_llama8b_d2" / "steering_summary.json").read_text(encoding="utf-8"))
 ST_LL_REV = json.loads((ROOT / "results" / "tet_and_steering" / "p1b_llama8b_d2" / "steering_summary1.json").read_text(encoding="utf-8"))
 ST14_CONF = json.loads((ROOT / "results" / "tet_and_steering" / "p1a_14b_confirmatory_d2_50plus" / "steering_summary.json").read_text(encoding="utf-8"))
+D4_MASTER = json.loads((ROOT / "results" / "tet_and_steering" / "d4_conflict_run" / "d4_master_summary.json").read_text(encoding="utf-8"))
 
 
 def save_fig(fig: plt.Figure, stem: str) -> None:
@@ -600,6 +601,122 @@ def make_fig6() -> None:
     save_fig(fig, "fig6_act4_steering")
 
 
+# =====================================================================
+# FIGURE 7: D4_conflict Unified Context-vs-Prior Phase Transition & Cross-Domain Transfer
+# =====================================================================
+def make_fig7() -> None:
+    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.25), gridspec_kw={"wspace": 0.30})
+
+    # (a) ln Lambda_fact(L) = z_fact(L) LSE (gamma=2) vs D2 7B format cliff
+    ax = axes[0]
+    ax.axhline(0.0, color="black", lw=0.9, ls="--")
+    b_grid = np.geomspace(480, 32000, 150)
+
+    # Overlay 7B D2 format log-odds for direct visual contrast (why format flips @11.6k while facts stay >0!)
+    pb_d2_7b = THY5["models"]["Qwen2.5-7B-Instruct"]["per_budget"]
+    L_d2 = np.array([x["budget"] for x in pb_d2_7b], dtype=float)
+    z_d2 = np.array([x["z_exact"] for x in pb_d2_7b], dtype=float)
+    f_d2 = fit_lse(L_d2, z_d2, gamma=2.0)
+    z_d2_pred = f_d2["c0"] + f_d2["c1"] * np.log(1.0 + (b_grid / f_d2["Lc"]) ** 2.0)
+    ax.plot(b_grid, z_d2_pred, ":", color="#64748B", lw=1.6, label="7B D2 Format (Zero 11.6k)")
+
+    for mkey, lbl, col, mk in [
+        ("Qwen2.5-3B-Instruct", "3B Fact ($R^2$=.926)", C_3B, "^"),
+        ("Qwen2.5-7B-Instruct", "7B Fact ($R^2$=.988)", C_7B, "D"),
+        ("Meta-Llama-3.1-8B-Instruct", "Llama Fact ($R^2$=.997)", C_LLAMA, "o"),
+        ("gemma-2-9b-it", "Gemma Fact ($R^2$=.977)", C_GEMMA, "*"),
+    ]:
+        pb = D4_MASTER["whitebox"][mkey]["per_budget"]
+        L_arr = np.array([x["budget"] for x in pb], dtype=float)
+        z_arr = np.array([x["z_exact"] for x in pb], dtype=float)
+        fz = fit_lse(L_arr, z_arr, gamma=2.0)
+        g_max = 8200 if "gemma" in mkey else 32000
+        bg = b_grid[b_grid <= g_max]
+        z_p = fz["c0"] + fz["c1"] * np.log(1.0 + (bg / fz["Lc"]) ** 2.0)
+        ms = 5.6 if mk == "*" else 3.8
+        ax.plot(L_arr, z_arr, mk, color=col, ms=ms)
+        ax.plot(bg, z_p, "-", color=col, lw=1.6, label=lbl)
+
+    ax.text(11556, -2.6, "$\\Lambda{=}1$\n(11.6k)", color="#475569", fontsize=6.6, ha="center", va="top", fontweight="bold")
+    ax.text(550, 1.3, "$\\Lambda(L){>}1$ (Context-Adaptive)", color="#15803D", fontsize=6.4, fontweight="bold")
+    ax.text(550, -13.5, "$\\Lambda(L){<}1$ (Default Prior)", color=C_RED, fontsize=6.4, fontweight="bold")
+    _budget_axis(ax)
+    ax.set_ylim(-16.0, 26.5)
+    ax.set_xlabel("Context Budget $L$ (tokens)")
+    ax.set_ylabel("$\\ln \\Lambda(L) = z_{\\mathrm{exact}}(L)$ (logits)")
+    ax.set_title("(a) Fact vs. Format $\\Lambda(L)$ Scaling")
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.08), frameon=True, facecolor="white", framealpha=0.92,
+              edgecolor="#CBD5E1", fontsize=6.1, handlelength=1.2, labelspacing=0.15)
+
+    # (b) Two-stage branching geometry cos(v_fact, v_rule) + Llama U-healing on D4
+    ax = axes[1]
+    cos_all = D4_MASTER["cos_vfact_vrule_7b"]["all_layers"]
+    depth_28 = np.linspace(100.0 / 28.0, 100.0, len(cos_all))
+    bins_10 = np.linspace(5.0, 95.0, 10)
+    ll_rcos = D4_MASTER["whitebox"]["Meta-Llama-3.1-8B-Instruct"]["depth_cos_512_vs_long"]["resid_cos_10bin"]
+    q7_mcos = D4_MASTER["whitebox"]["Qwen2.5-7B-Instruct"]["depth_cos_512_vs_long"]["mlp_cos_10bin"]
+
+    ax.axvspan(68, 92, color=C_7B, alpha=0.08, zorder=0)
+    ax.plot(depth_28, cos_all, "-D", color=C_7B, lw=1.8, ms=3.3, label="7B cos($v_{\\mathrm{fact}}, v_{\\mathrm{rule}}$)")
+    ax.plot(bins_10, ll_rcos, "-o", color=C_LLAMA, lw=1.8, ms=4.2, label="Llama D4 resid_cos")
+    ax.plot(bins_10, q7_mcos, "--s", color=C_RED, lw=1.4, ms=3.6, label="7B D4 mlp_cos")
+    ax.annotate("Early shared\ncos$\\approx$0.90", xy=(15, 0.91), xytext=(18, 0.985),
+                fontsize=6.4, color=C_7B, fontweight="bold", ha="left", va="center")
+    ax.annotate("L19-L25:\ncos=0.28 (>16$\\sigma$)", xy=(78, 0.25), xytext=(55, 0.10),
+                arrowprops=dict(arrowstyle="->", color=C_7B, lw=0.9), fontsize=6.4, color=C_7B, fontweight="bold")
+    ax.annotate("U-heal: 0.748$\\to$0.893", xy=(88, 0.885), xytext=(46, 0.985),
+                arrowprops=dict(arrowstyle="->", color=C_LLAMA, lw=0.9), fontsize=6.3, color=C_LLAMA, fontweight="bold")
+    ax.set_xlim(0, 102)
+    ax.set_ylim(0.04, 1.08)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("Normalized Layer Depth")
+    ax.set_ylabel("Cosine Similarity")
+    ax.set_title("(b) Branching Geometry & U-Healing")
+    ax.grid(True)
+    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD5E1", fontsize=6.0, handlelength=1.2)
+
+    # (c) Cross-Domain Bidirectional Steering (D4@30k & D2@16k 0-shot transfer!)
+    ax = axes[2]
+    d4_fwd = {r["cond"]: r for r in D4_MASTER["steering"]["7B_D4_fwd30k"]["results"]}
+    d2_xdom = {r["cond"]: r for r in D4_MASTER["steering"]["7B_xdom_vfact_onto_D2_16k"]["results"]}
+    cats = [
+        "D4\nBase", "D4\n$-v_{\\mathrm{fact}}$", "D4\nRand",
+        "D2\nBase", "D2\n$-v_{\\mathrm{fact}}$", "D2\n$+v_{\\mathrm{fact}}$", "D2\n$-v_{\\mathrm{rule}}$"
+    ]
+    vals = [
+        d4_fwd["00_baseline_30k"]["ctx_hit_pct"],
+        d4_fwd["02_same_vfact_sub_a1.0"]["ctx_hit_pct"],
+        d4_fwd["09_ctrl_random_a1.0"]["ctx_hit_pct"],
+        d2_xdom["00_d2_baseline"]["f1_pct"],
+        d2_xdom["01_d2_xdom_vfact_a1.0"]["f1_pct"],
+        d2_xdom["03_d2_xdom_vfact_neg_a1.0"]["f1_pct"],
+        d2_xdom["04_d2_same_vrule_a1.0"]["f1_pct"],
+    ]
+    sub_lbls = [
+        "", "+22.5*", "$-17.5$",
+        "B:43%", "B:3%\n+10.4*", "B:100%\n$-22.9$*", "B:0%\n+13.3*"
+    ]
+    cols = ["#64748B", C_7B, C_RED, "#94A3B8", C_GRN, C_GEMMA, C_3B]
+    x = np.arange(len(cats))
+    bars = ax.bar(x, vals, 0.62, color=cols, alpha=0.88)
+    ax.axvline(2.5, color="#475569", ls="--", lw=0.9)
+    for bar, v, sl in zip(bars, vals, sub_lbls):
+        txt = f"{v:.1f}" + (f"\n{sl}" if sl else "")
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 1.5, txt, ha="center", va="bottom",
+                fontsize=5.8, fontweight="bold" if "*" in sl else "normal")
+    ax.text(1.0, 119.5, "D4@30k Ctx% (N=40)", ha="center", va="top", fontsize=6.5, fontweight="bold", color=C_7B)
+    ax.text(4.8, 119.5, "D2@16k 0-Shot F1% (N=30)", ha="center", va="top", fontsize=6.5, fontweight="bold", color="#15803D")
+    ax.set_xticks(x)
+    ax.set_xticklabels(cats, fontsize=6.3)
+    ax.set_ylim(0, 123)
+    ax.set_ylabel("Accuracy / Official F1 (%)")
+    ax.set_title("(c) Same- & Cross-Domain Steering")
+    ax.grid(True, axis="y")
+
+    save_fig(fig, "fig7_d4_conflict")
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
@@ -607,4 +724,5 @@ if __name__ == "__main__":
     make_fig4()
     make_fig5()
     make_fig6()
-    print("ALL 6 FIGURES GENERATED SUCCESSFULLY.")
+    make_fig7()
+    print("ALL 7 FIGURES GENERATED SUCCESSFULLY.")
