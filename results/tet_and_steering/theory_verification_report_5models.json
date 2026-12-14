@@ -49,75 +49,24 @@
         "kappa_late": 0.636,
         "sys_log_dilution_slope": -0.39334
       },
-      "linear_fits_vs_lnL": {
-        "A_net": {
-          "slope": -0.10423,
-          "intercept": 7.74731,
-          "r2": 0.0835,
-          "r": -0.289,
-          "rmse": 0.4598
-        },
-        "M_net": {
-          "slope": 0.34836,
-          "intercept": -1.93187,
-          "r2": 0.6212,
-          "r": 0.7881,
-          "rmse": 0.3622
-        },
-        "z_exact": {
-          "slope": -0.4524,
-          "intercept": 9.68184,
-          "r2": 0.3697,
-          "r": -0.6081,
-          "rmse": 0.7864
-        },
-        "z_concise": {
-          "slope": -0.32194,
-          "intercept": 9.61135,
-          "r2": 0.3501,
-          "r": -0.5917,
-          "rmse": 0.5841
-        },
-        "late_attn_gold": {
-          "slope": -0.18188,
-          "intercept": 9.35025,
-          "r2": 0.3189,
-          "r": -0.5647,
-          "rmse": 0.3539
-        },
-        "late_mlp_boiler": {
-          "slope": 0.11567,
-          "intercept": 11.26467,
-          "r2": 0.2812,
-          "r": 0.5303,
-          "rmse": 0.2462
-        },
-        "ln_sys_attn": {
-          "slope": -0.39334,
-          "intercept": 3.84794,
-          "r2": 0.92,
-          "r": -0.9592,
-          "rmse": 0.1544
-        }
-      },
       "zero_param_prediction_eval": {
         "vs_z_pos_rate": {
-          "mae": 0.0549,
-          "rmse": 0.0645,
-          "r2": 0.0146,
-          "r": 0.4126
+          "r": 0.8927,
+          "r2": 0.5172,
+          "mae": 0.0396,
+          "rmse": 0.0451
         },
         "vs_concise_rate": {
-          "mae": 0.0268,
-          "rmse": 0.0274,
-          "r2": 0.0,
-          "r": 0.0
+          "r": null,
+          "r2": null,
+          "mae": 0.0282,
+          "rmse": 0.0312
         },
         "vs_f1_retention": {
-          "mae": 0.0698,
-          "rmse": 0.0874,
-          "r2": -0.7992,
-          "r": 0.221
+          "r": 0.6503,
+          "r2": -1.8073,
+          "mae": 0.0972,
+          "rmse": 0.1092
         }
       },
       "per_budget": [
@@ -394,6 +343,77 @@
           "mae": 0.0972,
           "rmse": 0.1092
         }
+      },
+      "legacy_linear_lnL_fits": {
+        "A_net": {
+          "slope": -0.10423,
+          "intercept": 7.74731,
+          "r2": 0.0835,
+          "r": -0.289,
+          "rmse": 0.4598
+        },
+        "M_net": {
+          "slope": 0.34836,
+          "intercept": -1.93187,
+          "r2": 0.6212,
+          "r": 0.7881,
+          "rmse": 0.3622
+        },
+        "z_exact": {
+          "slope": -0.4524,
+          "intercept": 9.68184,
+          "r2": 0.3697,
+          "r": -0.6081,
+          "rmse": 0.7864
+        },
+        "z_concise": {
+          "slope": -0.32194,
+          "intercept": 9.61135,
+          "r2": 0.3501,
+          "r": -0.5917,
+          "rmse": 0.5841
+        },
+        "late_attn_gold": {
+          "slope": -0.18188,
+          "intercept": 9.35025,
+          "r2": 0.3189,
+          "r": -0.5647,
+          "rmse": 0.3539
+        },
+        "late_mlp_boiler": {
+          "slope": 0.11567,
+          "intercept": 11.26467,
+          "r2": 0.2812,
+          "r": 0.5303,
+          "rmse": 0.2462
+        },
+        "ln_sys_attn": {
+          "slope": -0.39334,
+          "intercept": 3.84794,
+          "r2": 0.92,
+          "r": -0.9592,
+          "rmse": 0.1544
+        }
+      },
+      "legacy_linear_lnL_zero_param_eval": {
+        "vs_z_pos_rate": {
+          "mae": 0.0549,
+          "rmse": 0.0645,
+          "r2": 0.0146,
+          "r": 0.4126
+        },
+        "vs_concise_rate": {
+          "mae": 0.0268,
+          "rmse": 0.0274,
+          "r2": 0.0,
+          "r": 0.0
+        },
+        "vs_f1_retention": {
+          "mae": 0.0698,
+          "rmse": 0.0874,
+          "r2": -0.7992,
+          "r": 0.221
+        }
       }
     },
     "Qwen2.5-14B-Instruct": {
@@ -442,75 +462,24 @@
         "kappa_late": 1.33,
         "sys_log_dilution_slope": -0.31017
       },
-      "linear_fits_vs_lnL": {
-        "A_net": {
-          "slope": -0.91513,
-          "intercept": 14.40171,
-          "r2": 0.3449,
-          "r": -0.5873,
-          "rmse": 1.6793
-        },
-        "M_net": {
-          "slope": 1.59526,
-          "intercept": -18.36121,
-          "r2": 0.6433,
-          "r": 0.8021,
-          "rmse": 1.5816
-        },
-        "z_exact": {
-          "slope": -2.50866,
-          "intercept": 32.74558,
-          "r2": 0.526,
-          "r": -0.7253,
-          "rmse": 3.1707
-        },
-        "z_concise": {
-          "slope": -1.71055,
-          "intercept": 29.35109,
-          "r2": 0.5501,
-          "r": -0.7417,
-          "rmse": 2.0597
-        },
-        "late_attn_gold": {
-          "slope": -0.59458,
-          "intercept": 21.91817,
-          "r2": 0.5761,
-          "r": -0.759,
-          "rmse": 0.6791
-        },
-        "late_mlp_boiler": {
-          "slope": 0.79067,
-          "intercept": 10.60753,
-          "r2": 0.683,
-          "r": 0.8264,
-          "rmse": 0.7172
-        },
-        "ln_sys_attn": {
-          "slope": -0.31017,
-          "intercept": 3.19976,
-          "r2": 0.8845,
-          "r": -0.9405,
-          "rmse": 0.1492
-        }
-      },
       "zero_param_prediction_eval": {
         "vs_z_pos_rate": {
-          "mae": 0.1186,
-          "rmse": 0.1462,
-          "r2": 0.2874,
-          "r": 0.6688
+          "r": 0.9719,
+          "r2": 0.7843,
+          "mae": 0.0728,
+          "rmse": 0.0804
         },
         "vs_concise_rate": {
-          "mae": 0.0394,
-          "rmse": 0.0421,
-          "r2": -0.4208,
-          "r": 0.1973
+          "r": 0.7238,
+          "r2": -0.2822,
+          "mae": 0.0372,
+          "rmse": 0.04
         },
         "vs_f1_retention": {
-          "mae": 0.1161,
-          "rmse": 0.1684,
-          "r2": -0.1634,
-          "r": 0.9193
+          "r": 0.851,
+          "r2": 0.715,
+          "mae": 0.0677,
+          "rmse": 0.0834
         }
       },
       "per_budget": [
@@ -787,6 +756,77 @@
           "mae": 0.0677,
           "rmse": 0.0834
         }
+      },
+      "legacy_linear_lnL_fits": {
+        "A_net": {
+          "slope": -0.91513,
+          "intercept": 14.40171,
+          "r2": 0.3449,
+          "r": -0.5873,
+          "rmse": 1.6793
+        },
+        "M_net": {
+          "slope": 1.59526,
+          "intercept": -18.36121,
+          "r2": 0.6433,
+          "r": 0.8021,
+          "rmse": 1.5816
+        },
+        "z_exact": {
+          "slope": -2.50866,
+          "intercept": 32.74558,
+          "r2": 0.526,
+          "r": -0.7253,
+          "rmse": 3.1707
+        },
+        "z_concise": {
+          "slope": -1.71055,
+          "intercept": 29.35109,
+          "r2": 0.5501,
+          "r": -0.7417,
+          "rmse": 2.0597
+        },
+        "late_attn_gold": {
+          "slope": -0.59458,
+          "intercept": 21.91817,
+          "r2": 0.5761,
+          "r": -0.759,
+          "rmse": 0.6791
+        },
+        "late_mlp_boiler": {
+          "slope": 0.79067,
+          "intercept": 10.60753,
+          "r2": 0.683,
+          "r": 0.8264,
+          "rmse": 0.7172
+        },
+        "ln_sys_attn": {
+          "slope": -0.31017,
+          "intercept": 3.19976,
+          "r2": 0.8845,
+          "r": -0.9405,
+          "rmse": 0.1492
+        }
+      },
+      "legacy_linear_lnL_zero_param_eval": {
+        "vs_z_pos_rate": {
+          "mae": 0.1186,
+          "rmse": 0.1462,
+          "r2": 0.2874,
+          "r": 0.6688
+        },
+        "vs_concise_rate": {
+          "mae": 0.0394,
+          "rmse": 0.0421,
+          "r2": -0.4208,
+          "r": 0.1973
+        },
+        "vs_f1_retention": {
+          "mae": 0.1161,
+          "rmse": 0.1684,
+          "r2": -0.1634,
+          "r": 0.9193
+        }
       }
     },
     "Qwen2.5-3B-Instruct": {
@@ -835,75 +875,24 @@
         "kappa_late": 0.075,
         "sys_log_dilution_slope": -0.14959
       },
-      "linear_fits_vs_lnL": {
-        "A_net": {
-          "slope": -0.28948,
-          "intercept": 15.21957,
-          "r2": 0.1525,
-          "r": -0.3905,
-          "rmse": 0.9088
-        },
-        "M_net": {
-          "slope": 0.30197,
-          "intercept": -1.52854,
-          "r2": 0.2602,
-          "r": 0.5101,
-          "rmse": 0.678
-        },
-        "z_exact": {
-          "slope": -0.59865,
-          "intercept": 16.9484,
-          "r2": 0.3267,
-          "r": -0.5716,
-          "rmse": 1.1443
-        },
-        "z_concise": {
-          "slope": -0.20366,
-          "intercept": 17.79123,
-          "r2": 0.0774,
-          "r": -0.2783,
-          "rmse": 0.936
-        },
-        "late_attn_gold": {
-          "slope": -0.38361,
-          "intercept": 18.24203,
-          "r2": 0.2439,
-          "r": -0.4939,
-          "rmse": 0.8992
-        },
-        "late_mlp_boiler": {
-          "slope": 0.02895,
-          "intercept": 12.9171,
-          "r2": 0.008,
-          "r": 0.0894,
-          "rmse": 0.4297
-        },
-        "ln_sys_attn": {
-          "slope": -0.14959,
-          "intercept": 2.58916,
-          "r2": 0.9558,
-          "r": -0.9776,
-          "rmse": 0.0428
-        }
-      },
       "zero_param_prediction_eval": {
         "vs_z_pos_rate": {
-          "mae": 0.0665,
-          "rmse": 0.0755,
-          "r2": -0.5872,
-          "r": 0.5694
+          "r": 0.3429,
+          "r2": -0.586,
+          "mae": 0.063,
+          "rmse": 0.0755
         },
         "vs_concise_rate": {
-          "mae": 0.003,
-          "rmse": 0.003,
-          "r2": 0.0,
-          "r": 0.0
+          "r": null,
+          "r2": null,
+          "mae": 0.0031,
+          "rmse": 0.0033
         },
         "vs_f1_retention": {
-          "mae": 0.0723,
-          "rmse": 0.086,
-          "r2": -0.3796,
-          "r": 0.4745
+          "r": 0.752,
+          "r2": -1.6744,
+          "mae": 0.1046,
+          "rmse": 0.1198
         }
       },
       "per_budget": [
@@ -1180,6 +1169,77 @@
           "mae": 0.1046,
           "rmse": 0.1198
         }
+      },
+      "legacy_linear_lnL_fits": {
+        "A_net": {
+          "slope": -0.28948,
+          "intercept": 15.21957,
+          "r2": 0.1525,
+          "r": -0.3905,
+          "rmse": 0.9088
+        },
+        "M_net": {
+          "slope": 0.30197,
+          "intercept": -1.52854,
+          "r2": 0.2602,
+          "r": 0.5101,
+          "rmse": 0.678
+        },
+        "z_exact": {
+          "slope": -0.59865,
+          "intercept": 16.9484,
+          "r2": 0.3267,
+          "r": -0.5716,
+          "rmse": 1.1443
+        },
+        "z_concise": {
+          "slope": -0.20366,
+          "intercept": 17.79123,
+          "r2": 0.0774,
+          "r": -0.2783,
+          "rmse": 0.936
+        },
+        "late_attn_gold": {
+          "slope": -0.38361,
+          "intercept": 18.24203,
+          "r2": 0.2439,
+          "r": -0.4939,
+          "rmse": 0.8992
+        },
+        "late_mlp_boiler": {
+          "slope": 0.02895,
+          "intercept": 12.9171,
+          "r2": 0.008,
+          "r": 0.0894,
+          "rmse": 0.4297
+        },
+        "ln_sys_attn": {
+          "slope": -0.14959,
+          "intercept": 2.58916,
+          "r2": 0.9558,
+          "r": -0.9776,
+          "rmse": 0.0428
+        }
+      },
+      "legacy_linear_lnL_zero_param_eval": {
+        "vs_z_pos_rate": {
+          "mae": 0.0665,
+          "rmse": 0.0755,
+          "r2": -0.5872,
+          "r": 0.5694
+        },
+        "vs_concise_rate": {
+          "mae": 0.003,
+          "rmse": 0.003,
+          "r2": 0.0,
+          "r": 0.0
+        },
+        "vs_f1_retention": {
+          "mae": 0.0723,
+          "rmse": 0.086,
+          "r2": -0.3796,
+          "r": 0.4745
+        }
       }
     },
     "Qwen2.5-7B-Instruct": {
@@ -1228,75 +1288,24 @@
         "kappa_late": 1.721,
         "sys_log_dilution_slope": -0.30543
       },
-      "linear_fits_vs_lnL": {
-        "A_net": {
-          "slope": -2.08555,
-          "intercept": 21.99598,
-          "r2": 0.6542,
-          "r": -0.8088,
-          "rmse": 2.0189
-        },
-        "M_net": {
-          "slope": 4.03622,
-          "intercept": -33.22221,
-          "r2": 0.7889,
-          "r": 0.8882,
-          "rmse": 2.7803
-        },
-        "z_exact": {
-          "slope": -6.13075,
-          "intercept": 55.27789,
-          "r2": 0.7438,
-          "r": -0.8624,
-          "rmse": 4.7908
-        },
-        "z_concise": {
-          "slope": -4.36164,
-          "intercept": 44.74512,
-          "r2": 0.8253,
-          "r": -0.9085,
-          "rmse": 2.6717
-        },
-        "late_attn_gold": {
-          "slope": -1.32928,
-          "intercept": 20.85755,
-          "r2": 0.6379,
-          "r": -0.7987,
-          "rmse": 1.3333
-        },
-        "late_mlp_boiler": {
-          "slope": 2.28799,
-          "intercept": -3.74048,
-          "r2": 0.8553,
-          "r": 0.9248,
-          "rmse": 1.2528
-        },
-        "ln_sys_attn": {
-          "slope": -0.30543,
-          "intercept": 3.62064,
-          "r2": 0.9036,
-          "r": -0.9506,
-          "rmse": 0.1329
-        }
-      },
       "zero_param_prediction_eval": {
         "vs_z_pos_rate": {
-          "mae": 0.1738,
-          "rmse": 0.2191,
-          "r2": 0.6099,
-          "r": 0.8551
+          "r": 0.9765,
+          "r2": 0.8789,
+          "mae": 0.0993,
+          "rmse": 0.1221
         },
         "vs_concise_rate": {
-          "mae": 0.1163,
-          "rmse": 0.1653,
-          "r2": 0.6854,
-          "r": 0.8918
+          "r": 0.9806,
+          "r2": 0.9135,
+          "mae": 0.0612,
+          "rmse": 0.0867
         },
         "vs_f1_retention": {
-          "mae": 0.1082,
-          "rmse": 0.1391,
-          "r2": 0.5887,
-          "r": 0.9119
+          "r": 0.9691,
+          "r2": -0.668,
+          "mae": 0.2594,
+          "rmse": 0.2802
         }
       },
       "per_budget": [
@@ -1573,6 +1582,77 @@
           "mae": 0.2594,
           "rmse": 0.2802
         }
+      },
+      "legacy_linear_lnL_fits": {
+        "A_net": {
+          "slope": -2.08555,
+          "intercept": 21.99598,
+          "r2": 0.6542,
+          "r": -0.8088,
+          "rmse": 2.0189
+        },
+        "M_net": {
+          "slope": 4.03622,
+          "intercept": -33.22221,
+          "r2": 0.7889,
+          "r": 0.8882,
+          "rmse": 2.7803
+        },
+        "z_exact": {
+          "slope": -6.13075,
+          "intercept": 55.27789,
+          "r2": 0.7438,
+          "r": -0.8624,
+          "rmse": 4.7908
+        },
+        "z_concise": {
+          "slope": -4.36164,
+          "intercept": 44.74512,
+          "r2": 0.8253,
+          "r": -0.9085,
+          "rmse": 2.6717
+        },
+        "late_attn_gold": {
+          "slope": -1.32928,
+          "intercept": 20.85755,
+          "r2": 0.6379,
+          "r": -0.7987,
+          "rmse": 1.3333
+        },
+        "late_mlp_boiler": {
+          "slope": 2.28799,
+          "intercept": -3.74048,
+          "r2": 0.8553,
+          "r": 0.9248,
+          "rmse": 1.2528
+        },
+        "ln_sys_attn": {
+          "slope": -0.30543,
+          "intercept": 3.62064,
+          "r2": 0.9036,
+          "r": -0.9506,
+          "rmse": 0.1329
+        }
+      },
+      "legacy_linear_lnL_zero_param_eval": {
+        "vs_z_pos_rate": {
+          "mae": 0.1738,
+          "rmse": 0.2191,
+          "r2": 0.6099,
+          "r": 0.8551
+        },
+        "vs_concise_rate": {
+          "mae": 0.1163,
+          "rmse": 0.1653,
+          "r2": 0.6854,
+          "r": 0.8918
+        },
+        "vs_f1_retention": {
+          "mae": 0.1082,
+          "rmse": 0.1391,
+          "r2": 0.5887,
+          "r": 0.9119
+        }
       }
     },
     "gemma-2-9b-it": {
@@ -1620,75 +1700,24 @@
         "kappa_late": 2.114,
         "sys_log_dilution_slope": -0.81082
       },
-      "linear_fits_vs_lnL": {
-        "A_net": {
-          "slope": -4.44119,
-          "intercept": 38.24659,
-          "r2": 0.6037,
-          "r": -0.777,
-          "rmse": 3.0965
-        },
-        "M_net": {
-          "slope": 4.27244,
-          "intercept": -31.08811,
-          "r2": 0.6779,
-          "r": 0.8233,
-          "rmse": 2.5344
-        },
-        "z_exact": {
-          "slope": -5.36461,
-          "intercept": 45.79926,
-          "r2": 0.6483,
-          "r": -0.8052,
-          "rmse": 3.3998
-        },
-        "z_concise": {
-          "slope": -4.27416,
-          "intercept": 40.17237,
-          "r2": 0.7342,
-          "r": -0.8569,
-          "rmse": 2.2127
-        },
-        "late_attn_gold": {
-          "slope": -1.33394,
-          "intercept": 23.23131,
-          "r2": 0.3708,
-          "r": -0.6089,
-          "rmse": 1.4952
-        },
-        "late_mlp_boiler": {
-          "slope": 2.82047,
-          "intercept": -15.2258,
-          "r2": 0.701,
-          "r": 0.8372,
-          "rmse": 1.5851
-        },
-        "ln_sys_attn": {
-          "slope": -0.81082,
-          "intercept": 6.98903,
-          "r2": 0.8665,
-          "r": -0.9308,
-          "rmse": 0.2739
-        }
-      },
       "zero_param_prediction_eval": {
         "vs_z_pos_rate": {
-          "mae": 0.1783,
-          "rmse": 0.2135,
-          "r2": 0.5932,
-          "r": 0.7967
+          "r": 0.9493,
+          "r2": 0.8838,
+          "mae": 0.0943,
+          "rmse": 0.1141
         },
         "vs_concise_rate": {
-          "mae": 0.1177,
-          "rmse": 0.1739,
-          "r2": 0.5266,
-          "r": 0.8426
+          "r": 0.9747,
+          "r2": 0.9123,
+          "mae": 0.0629,
+          "rmse": 0.0748
         },
         "vs_f1_retention": {
-          "mae": 0.0761,
-          "rmse": 0.094,
-          "r2": 0.7508,
-          "r": 0.9457
+          "r": 0.9855,
+          "r2": 0.0303,
+          "mae": 0.1587,
+          "rmse": 0.1854
         }
       },
       "per_budget": [
@@ -1937,8 +1966,79 @@
           "mae": 0.1587,
           "rmse": 0.1854
         }
+      },
+      "legacy_linear_lnL_fits": {
+        "A_net": {
+          "slope": -4.44119,
+          "intercept": 38.24659,
+          "r2": 0.6037,
+          "r": -0.777,
+          "rmse": 3.0965
+        },
+        "M_net": {
+          "slope": 4.27244,
+          "intercept": -31.08811,
+          "r2": 0.6779,
+          "r": 0.8233,
+          "rmse": 2.5344
+        },
+        "z_exact": {
+          "slope": -5.36461,
+          "intercept": 45.79926,
+          "r2": 0.6483,
+          "r": -0.8052,
+          "rmse": 3.3998
+        },
+        "z_concise": {
+          "slope": -4.27416,
+          "intercept": 40.17237,
+          "r2": 0.7342,
+          "r": -0.8569,
+          "rmse": 2.2127
+        },
+        "late_attn_gold": {
+          "slope": -1.33394,
+          "intercept": 23.23131,
+          "r2": 0.3708,
+          "r": -0.6089,
+          "rmse": 1.4952
+        },
+        "late_mlp_boiler": {
+          "slope": 2.82047,
+          "intercept": -15.2258,
+          "r2": 0.701,
+          "r": 0.8372,
+          "rmse": 1.5851
+        },
+        "ln_sys_attn": {
+          "slope": -0.81082,
+          "intercept": 6.98903,
+          "r2": 0.8665,
+          "r": -0.9308,
+          "rmse": 0.2739
+        }
+      },
+      "legacy_linear_lnL_zero_param_eval": {
+        "vs_z_pos_rate": {
+          "mae": 0.1783,
+          "rmse": 0.2135,
+          "r2": 0.5932,
+          "r": 0.7967
+        },
+        "vs_concise_rate": {
+          "mae": 0.1177,
+          "rmse": 0.1739,
+          "r2": 0.5266,
+          "r": 0.8426
+        },
+        "vs_f1_retention": {
+          "mae": 0.0761,
+          "rmse": 0.094,
+          "r2": 0.7508,
+          "r": 0.9457
+        }
       }
     }
   },
-  "note_on_fit_families": "linear_fits_vs_lnL and zero_param_prediction_eval store the legacy log-linear ln(L) diagnostic baseline. Paper Tables 6-7 and Figure 4 use the exact Softmax LSE (gamma=2) pipeline stored below in lse_gamma2_fits and lse_zero_param_eval (reproduced identically by paper/generate_unified_figures.py)."
+  "note_on_fit_families": "Canonical paper tables/figures (Tables 5 & 13, Fig. 3) use the unapproximated Softmax LSE (gamma=2) fits stored in lse_gamma2_fits and lse_zero_param_eval (also mirrored as zero_param_prediction_eval). Earlier asymptotic linear-in-ln(L) diagnostic fits are preserved under legacy_linear_lnL_fits and legacy_linear_lnL_zero_param_eval for transparency."
 }
