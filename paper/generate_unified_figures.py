@@ -291,11 +291,23 @@ def make_fig0_framework() -> None:
     # Smooth schematic curves: Fact (stays above) & Format (crosses Lambda=1 cleanly!)
     _bezier_arrow(ax, [(px + 1.4, py + 12.1), (px + 8.5, py + 12.0), (px + 14.5, py + 11.2), (px + pw - 1.5, py + 8.8)],
                   C_LLAMA, lw=2.8, z=5, head=True)
-    _bezier_arrow(ax, [(px + 1.4, py + 10.0), (px + 7.4, py + 9.9), (px + 11.0, ymid + 1.0), (px + pw - 2.8, py + 2.6)],
-                  C_7B, lw=3.2, z=6, head=True)
-    # Glowing Amber Phase-Transition Dot at Lambda = 1 crossing
-    cx_cross = px + 13.05
-    ax.add_patch(Circle((cx_cross, ymid), 0.72, facecolor=C_14B, edgecolor=C_INK, lw=1.3, zorder=7))
+    fmt_pts = [(px + 1.4, py + 10.0), (px + 7.4, py + 9.9), (px + 11.0, ymid + 1.0), (px + pw - 2.8, py + 2.6)]
+    _bezier_arrow(ax, fmt_pts, C_7B, lw=3.2, z=6, head=True)
+    # Exact mathematical intersection of the cubic Bezier curve with y = ymid
+    def _bez_eval(pts, t):
+        u = 1.0 - t
+        bx = u**3 * pts[0][0] + 3 * u**2 * t * pts[1][0] + 3 * u * t**2 * pts[2][0] + t**3 * pts[3][0]
+        by = u**3 * pts[0][1] + 3 * u**2 * t * pts[1][1] + 3 * u * t**2 * pts[2][1] + t**3 * pts[3][1]
+        return bx, by
+    lo, hi = 0.0, 1.0
+    for _ in range(50):
+        mid = 0.5 * (lo + hi)
+        if _bez_eval(fmt_pts, mid)[1] > ymid:
+            lo = mid
+        else:
+            hi = mid
+    cx_cross, cy_cross = _bez_eval(fmt_pts, 0.5 * (lo + hi))
+    ax.add_patch(Circle((cx_cross, cy_cross), 0.72, facecolor=C_14B, edgecolor=C_INK, lw=1.3, zorder=7))
 
     # Crisp minimal phase labels — zero overlap!
     ax.text(px + 1.1, py + ph - 1.0, "Λ > 1  Context-Adaptive", ha="left", va="top",
