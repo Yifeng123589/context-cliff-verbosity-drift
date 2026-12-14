@@ -4,7 +4,7 @@
 \newif\ifanonymous
 \anonymousfalse
 
-\usepackage[top=0.70in,bottom=0.72in,left=0.63in,right=0.63in,columnsep=0.23in]{geometry}
+\usepackage[top=0.63in,bottom=0.65in,left=0.61in,right=0.61in,columnsep=0.22in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -20,8 +20,8 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
-\setlist[itemize]{leftmargin=1.15em,itemsep=1.5pt,topsep=2.5pt}
-\setlist[enumerate]{leftmargin=1.25em,itemsep=1.5pt,topsep=2.5pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1.0pt,topsep=2.0pt}
+\setlist[enumerate]{leftmargin=1.25em,itemsep=1.0pt,topsep=2.0pt}
 
 % Pack float-only pages cleanly from top with compact vertical separation
 \makeatletter
@@ -43,6 +43,7 @@
 \setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{3.5pt}
 \setlength{\belowcaptionskip}{2pt}
+\linespread{0.97}
 
 \title{\textbf{\Large After Attention Dilutes: Late-MLP Takeover and Context-vs-Prior Phase Transitions in Long-Context LLMs}}
 
@@ -107,7 +108,14 @@ At the \textbf{mechanistic and theoretical levels}, standard accounts invoke \em
     \item \emph{Can the empirical Log-Logistic cliff be derived from internal Transformer dynamics, tested under sparse-attention and soft-capped partition perturbations, and causally toggled in both directions without prompt edits?}
 \end{enumerate}
 
-We answer both questions across \textbf{22,622 controlled greedy BF16 inferences} (run-accounting breakdown in Appendix~\ref{app:audit}) spanning seven models from three independent families (\texttt{Qwen2.5}, \texttt{Llama-3.1}, \texttt{Gemma-2}) and a four-benchmark suite spanning Chinese and English (\texttt{D1\_novel}, \texttt{D2\_multifieldqa\_zh}, \texttt{D3\_narrativeqa}, \texttt{D4\_conflict}):
+We answer both questions across \textbf{22,622 controlled greedy BF16 inferences} (overview in Figure~\ref{fig:framework}; run-accounting breakdown in Appendix~\ref{app:audit}) spanning seven models from three independent families (\texttt{Qwen2.5}, \texttt{Llama-3.1}, \texttt{Gemma-2}) and a four-benchmark suite spanning Chinese and English (\texttt{D1\_novel}, \texttt{D2\_multifieldqa\_zh}, \texttt{D3\_narrativeqa}, \texttt{D4\_conflict}):
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig0_framework.pdf}
+\caption{\textbf{Unified Mechanistic Overview of Long-Context QA Cliffs and Context-vs-Prior Phase Transitions (22,622 Inferences).} \textbf{(1)~Disentanglement (\S\ref{sec:act1}):} Locked evidence $E_q$ separates intact gold retrieval ($90.1\%$ Recall) from verbosity-driven Token-F1 collapse ($24.7\%$). \textbf{(2)~Residual Anatomy (\S\ref{sec:act2}):} Universal Softmax dilution stratifies into mid-anchored (\texttt{3B}), U-self-healing (\texttt{Llama-3.1-8B}), and \textbf{Late-MLP Takeover} (\texttt{7B/14B/Gemma-2}). \textbf{(3)~Phase-Transition Law (\S\ref{sec:act3}):} Retaining $Z_0$ and $\kappa_{\mathrm{mlp}}$ derives $\Lambda(L){\gtrless}1$ ($R^2{=}0.88$--$0.997$; zero-param $R^2{=}0.912$) and Gumbel invariance under 98.2\% QSA pruning. \textbf{(4)~Causal Control (\S\ref{sec:act4}):} A single late-MLP vector toggles cliffs bidirectionally with zero prompt edits and transfers zero-shot between \texttt{D4\_conflict} and \texttt{D2}, while \texttt{Llama} stays strictly null.}
+\label{fig:framework}
+\end{figure*}
 \begin{enumerate}
     \item \textbf{Behavioral Disentanglement (\S\ref{sec:protocol}--\ref{sec:act1}):} Across $10{,}568$ inferences (plus an $N{=}269$ chunking audit in Appendix~\ref{app:prelim}), uncapped decoding (\texttt{cap256}) and a $2{\times}2$-style prompt ablation separate drift-free reading cliffs (\texttt{D1\_novel}) from verbosity drift (\texttt{D2}/\texttt{D3}) and cross-family leaderboard inversion.
     \item \textbf{TET v2.0 \& Three Residual Regimes (\S\ref{sec:tet}, \S\ref{sec:act2}):} Over $2{,}934$ active white-box and sparse-attention runs (with 3-family DLA closure audit $\le 0.207$ logits), we refute ``attention dilution $\Rightarrow$ drift'' via \texttt{Llama-3.1-8B}'s task-invariant U-shaped self-healing and classify residual dynamics into three regimes governed by \textbf{Late-MLP Takeover}.
@@ -146,7 +154,7 @@ Closure against exact model logits holds across all three families: $\le 0.143$ 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig1_act1_overview.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig1_act1_overview.pdf}
 \caption{\textbf{Act I Overview (\S\ref{sec:act1}).} (a) Four-scale \texttt{D2\_multifieldqa\_zh} decomposition ($N{=}100$): \texttt{Qwen2.5-7B} Token-Recall ($68.2\%$ @30k) and \texttt{SubHit} ($44.0\%$) stay intact past 7.5k while Official Token-F1 plunges below \texttt{3B}. (b) Fixed-$\text{RCR}_0$ Log-Logistic survival fits beat log-linear decay on both \texttt{3B} ($R^2{=}0.957$) and \texttt{7B} ($0.973$). (c) Cross-scale and cross-family 30k leaderboard inversion on \texttt{D2} ($N{=}100$): naive F1 ranks \texttt{7B} last ($24.7\%$) despite \texttt{7B} leading all models in uncapped Recall ($90.1\%$); \texttt{tail\_schema} restores the ranking ($64.4\%$). ($^*$\texttt{3B} shows \texttt{cap=36} Recall; no drift.)}
 \label{fig:act1_overview}
 \end{figure*}
@@ -221,7 +229,7 @@ Model & 1.7k Base F1 & 30k Base F1 & 30k \texttt{cap256} F1 & 30k Full Rec. & 30
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig3_act2_anatomy.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig3_act2_anatomy.pdf}
 \caption{\textbf{Three-Regime Residual Dynamics ($512{\to}16\text{k}$, $N{=}20$, Table~\ref{tab:act2_paired}).} (a) \texttt{Llama-3.1-8B} retains \emph{less} system attention at 16k ($32\%$ of 512) than \texttt{Qwen2.5-7B} ($42\%$) yet produces $0\%$ boilerplate and flat late MLP ($\Delta{=}+0.35$), refuting ``attention dilution $\Rightarrow$ drift.'' (b) Step-0 cosine trajectories expose \texttt{Llama}'s U-shaped late self-healing (\texttt{resid\_cos} $0.783{\to}0.924$, \texttt{mlp\_cos} $0.650{\to}0.936$) versus \texttt{7B}'s 70\%--90\% collapse (\texttt{mlp\_cos} $0.493$), sutured to $0.837$ ($0.911$ final) by \texttt{tail\_schema}. (c) \texttt{Late MLP$\to$Boiler} surges $+7.83$ logits on \texttt{7B} and drops $-10.27$ under \texttt{tail\_schema}.}
 \label{fig:act2_anatomy}
 \end{figure*}
@@ -258,7 +266,7 @@ Tracing paired \texttt{D2[0:20]} items with TET v2.0 across \texttt{Qwen2.5-3B} 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig4_act3_theory.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig4_act3_theory.pdf}
 \caption{\textbf{Five-Model, Three-Family Verification of Mechanism-Derived Log-Logistic Scaling (780 White-Box Traces, \S\ref{sec:theory_verify}).} (a) All five models obey Softmax log-dilution ($R^2{=}0.867$--$0.956$); on \texttt{Gemma-2-9B-it}, \texttt{attn\_logit\_softcapping=50} steepens pre-window dilution ($-0.811$) and $W{=}4{,}096$ sliding-window eviction halves $w_{\mathrm{sys}}$ across $3.5\text{k}{\to}5\text{k}$ ($1.95\%{\to}0.80\%$). (b) Exact Softmax LSE ($\gamma{=}2$) fits $z_{\mathrm{exact}}(L)$ across all five models at $R^2{=}0.881$--$0.978$ ($0.924$--$0.978$ on the four non-anchored models; $0.881$ on flat-plateau \texttt{3B}), placing zero-crossings at $5.1\text{k}$ (\texttt{Gemma-2}), $11.6\text{k}$ (\texttt{7B}), and $31.0\text{k}$ (\texttt{14B}). (c) Zero-free-parameter predictions from Eq.~(\ref{eq:survival}) match black-box concise rates at $R^2{=}0.912$ on both \texttt{7B} and \texttt{Gemma-2-9B}.}
 \label{fig:act3_theory}
 \end{figure*}
@@ -344,7 +352,7 @@ Model (Regime) & \texttt{ln w\_sys} ($R^2$) & $a_{\text{attn}}$ [CI] & $a_{\text
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig5_act3_sparse.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig5_act3_sparse.pdf}
 \caption{\textbf{Sparse-Attention Partition Stress Test on \texttt{Qwen2.5-7B} (960 Inferences; full table in Appendix~\ref{app:act3_ext}).} (a) \textbf{Gumbel Extreme-Value Invariance:} pruning 98.2\% of keys (\texttt{block\_qsa\_pin\_sys}, $K{=}512$) lowers $\ln Z$ by only $0.22$ and tracks the dense cliff identically (LSE $R^2{=}0.9992$). (b) \textbf{Upstream Causal Test:} masking only \texttt{system} (\texttt{topk\_evict\_sys} at cliff-free \texttt{1.7k}) triggers an immediate $+8.27$ surge in $M_{\mathrm{net}}$ ($40\%$ boilerplate, $p{<}0.001$), mirroring \texttt{Gemma-2-9B}'s $W{=}4{,}096$ sliding-window eviction. (c) Unpinned 4-token micro-block QSA (\texttt{block\_qsa\_naive}) blurs \texttt{bos+sys} and collapses F1; pinning restores dense performance.}
 \label{fig:act3_sparse}
 \end{figure*}
@@ -362,7 +370,7 @@ Does sparse KV pruning shrink $Z(L)$ enough to prevent Late-MLP Takeover? We tes
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig6_act4_steering.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig6_act4_steering.pdf}
 \caption{\textbf{Bidirectional Causal Steering, Regime-II Null, \& Scale Boundary (\S\ref{sec:act4}).} (a) Forward recovery on held-out \texttt{D2[20:100]@16k} ($N{=}80$): \texttt{7B} \texttt{L19--L25 MLP} subtraction boosts F1 by $+13.43$pt (\texttt{cap256}) and $+12.54$pt (\texttt{cap36}) while wiping boilerplate ($44\%{\to}1\%$), whereas random directions worsen and Regime-II \texttt{Llama-3.1-8B} is inert. (b) Reverse \texttt{+v} injection at $512$ tokens manufactures an $81\%$--$83\%$ cliff on \texttt{7B} (\texttt{D2}/\texttt{D3}) while leaving \texttt{Llama-3.1-8B} at $0.0\%$ boilerplate through $2\times$ dose ($\alpha{=}-2.0$). (c) Single-layer scan isolates \texttt{7B}'s \texttt{L19--L22} cascade (\texttt{L22} cuts boilerplate $61\%$ alone), while pre-registered \texttt{14B} replication ($N{=}80$) separates rank-1 length compression (\texttt{-2.69t}, $p{=}0.003$) from F1 null (\texttt{+1.17pt}, $p{=}0.695$).}
 \label{fig:act4_steering}
 \end{figure*}
@@ -440,7 +448,7 @@ Single-layer scan \texttt{L19..L25} (\texttt{7B}, \texttt{D2@16k} $N{=}30$) & 27
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig7_d4_conflict.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig7_d4_conflict.pdf}
 \caption{\textbf{Unified Context-vs-Prior Phase Transition \& Cross-Domain Steering on \texttt{D4\_conflict} (1,800 Controlled Runs, \S\ref{sec:d4_conflict}).} (a) All four models obey the identical $\gamma{=}2$ LSE $\Lambda(L)$ law ($R^2{=}0.926$--$0.997$); higher short-window margins ($z_{512}{=}+13.4$ to $+23.8$) and lower factual MLP gain ($\kappa_{\mathrm{mlp}}{=}0.141$ on \texttt{7B}) keep $\Lambda_{\mathrm{fact}}{>}1$ through 30k while format-compliance $\Lambda_{\mathrm{rule}}$ already crosses $1$ at 11.6k. (b) On \texttt{7B}, $\cos(v_{\mathrm{fact}}, v_{\mathrm{rule}})$ starts at $\approx 0.90$ in early layers (\texttt{L00--L08}) before branching in \texttt{L19--L25} ($\cos{=}0.278$, ${>}16\sigma$), while \texttt{Llama-3.1-8B} exhibits task-invariant U-shaped self-healing (\texttt{resid\_cos} $0.748{\to}0.893$). (c) Subtracting $v_{\mathrm{fact}}$ rescues \texttt{D4@30k} ($+22.5$pt, $p{=}0.003$) and transfers zero-shot bidirectionally onto open-ended \texttt{D2@16k} ($+10.4$pt F1, \texttt{Boil} $43.3\%{\to}3.3\%$ on $-v_{\mathrm{fact}}$; $100\%$ boilerplate on $+v_{\mathrm{fact}}$).}
 \label{fig:d4_conflict}
 \end{figure*}
@@ -785,7 +793,7 @@ Tables~\ref{tab:singlelayer}--\ref{tab:llama_ctrl} detail single-layer scanning,
     \item \textbf{Item 40 (Compression) \& Item 21 (Cap Rescue):} Item 40 trims \texttt{34}t $\to$ \texttt{5}t (\emph{``grew 13\%''}); Item 21 avoids 36-token truncation (\texttt{F1: 0.47->0.95}).
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[t]
 \centering
 \caption{Single-layer scan across \texttt{L19..L25} on \texttt{Qwen2.5-7B@16k} (\texttt{D2[20:50]}, $N{=}30$, $\alpha{=}1.0$).}
 \label{tab:singlelayer}

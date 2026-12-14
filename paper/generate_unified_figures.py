@@ -10,42 +10,55 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, PathPatch
+from matplotlib.path import Path as MplPath
 from matplotlib.ticker import NullFormatter
 import numpy as np
 
-# Wide native canvas (~10.8 in -> scales cleanly to two-column \textwidth ~7.1 in)
+# Unified publication typography & flat-vector canvas (~11.4 in -> crisp two-column \textwidth)
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 9.5,
-    "axes.titlesize": 10.5,
+    "font.size": 9.8,
+    "font.weight": "normal",
+    "text.color": "#0F172A",
+    "axes.titlesize": 11.2,
     "axes.titleweight": "bold",
-    "axes.titlepad": 7.0,
-    "axes.labelsize": 9.5,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
+    "axes.titlepad": 7.5,
+    "axes.labelsize": 10.0,
+    "axes.labelweight": "bold",
+    "axes.labelcolor": "#0F172A",
+    "xtick.labelsize": 9.0,
+    "ytick.labelsize": 9.0,
+    "xtick.color": "#1E293B",
+    "ytick.color": "#1E293B",
     "legend.fontsize": 7.8,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "axes.linewidth": 0.85,
-    "grid.alpha": 0.25,
-    "grid.linewidth": 0.6,
+    "axes.linewidth": 1.1,
+    "axes.edgecolor": "#334155",
+    "grid.color": "#94A3B8",
+    "grid.alpha": 0.24,
+    "grid.linewidth": 0.65,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "savefig.bbox": "tight",
     "savefig.pad_inches": 0.06,
 })
 
-# Colorblind-safe cohesive palette
-C_3B = "#0D9488"      # Teal (Regime I)
-C_LLAMA = "#2563EB"   # Royal Blue (Regime II)
-C_7B = "#7C3AED"      # Deep Violet (Regime III - 7B)
-C_14B = "#D97706"     # Amber (Regime III - 14B)
-C_GEMMA = "#DC2626"   # Crimson (Regime III - Gemma-2-9B)
-C_05B = "#64748B"     # Slate
-C_15B = "#0284C7"     # Sky
-C_GRN = "#059669"     # Emerald (Cure / Recall)
-C_RED = "#DC2626"     # Crimson (Drop / Evict)
-C_GRAY = "#475569"
+# Unified Master Flat Academic Palette (strictly shared across all 8 figures)
+C_INK = "#0F172A"     # Deep Slate Ink
+C_3B = "#0D9488"      # Teal (Regime I / Context-Adaptive)
+C_LLAMA = "#2563EB"   # Cobalt Blue (Regime II / U-Self-Healing)
+C_7B = "#7C3AED"      # Royal Violet (Regime III - 7B / Late-MLP Takeover)
+C_14B = "#D97706"     # Amber (Regime III - 14B / Boundary / Threshold)
+C_GEMMA = "#DC2626"   # Coral-Crimson (Regime III - Gemma-2 / Prior Eviction)
+C_05B = "#64748B"     # Cool Slate (Baseline / Neutral)
+C_15B = "#0284C7"     # Cerulean (1.5B Scale)
+C_GRN = "#059669"     # Emerald (Causal Cure / Intact Recall)
+C_RED = "#DC2626"     # Coral-Crimson (Drop / Evict / Reverse Cliff)
+C_GRAY = "#475569"    # Dark Slate
+
+FIG_W3, FIG_H3 = 11.4, 3.45  # Unified 3-panel canvas across all data figures
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG_DIR = Path(__file__).resolve().parent / "figures"
@@ -67,11 +80,274 @@ ST14_CONF = json.loads((ROOT / "results" / "tet_and_steering" / "p1a_14b_confirm
 D4_MASTER = json.loads((ROOT / "results" / "tet_and_steering" / "d4_conflict_run" / "d4_master_summary.json").read_text(encoding="utf-8"))
 
 
-def save_fig(fig: plt.Figure, stem: str) -> None:
+def save_fig(fig: plt.Figure, stem: str, bold_ticks: bool = True) -> None:
+    if bold_ticks:
+        for ax in fig.axes:
+            for lbl in ax.get_xticklabels() + ax.get_yticklabels():
+                lbl.set_fontweight("bold")
+            leg = ax.get_legend()
+            if leg is not None:
+                for t in leg.get_texts():
+                    t.set_fontweight("normal")
     fig.savefig(FIG_DIR / f"{stem}.pdf")
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300)
     plt.close(fig)
     print(f"[SAVED] {stem}.pdf/.png")
+
+
+# =====================================================================
+# FIGURE 0 (PAPER FIG 1): Flat-Vector Mechanism & Control Overview
+# =====================================================================
+def _rbox(ax: plt.Axes, x: float, y: float, w: float, h: float,
+          fc: str = "#F8FAFC", ec: str = "#CBD5E1", lw: float = 1.1,
+          r: float = 0.85, alpha: float = 1.0, z: int = 1, ls: str = "-") -> None:
+    patch = FancyBboxPatch(
+        (x, y), w, h,
+        boxstyle=f"round,pad=0.0,rounding_size={r}",
+        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls,
+        alpha=alpha, zorder=z,
+    )
+    ax.add_patch(patch)
+
+
+def _bezier_arrow(ax: plt.Axes, pts: list[tuple[float, float]], color: str,
+                  lw: float = 2.6, ls: str = "-", z: int = 4, head: bool = True) -> None:
+    codes = [MplPath.MOVETO] + [MplPath.CURVE4] * (len(pts) - 1)
+    path = MplPath(pts, codes)
+    ax.add_patch(PathPatch(path, facecolor="none", edgecolor=color, lw=lw, linestyle=ls,
+                           capstyle="round", zorder=z))
+    if head and len(pts) >= 2:
+        p0, p1 = pts[-2], pts[-1]
+        ax.annotate(
+            "", xy=p1, xytext=(p1[0] - 0.15 * (p1[0] - p0[0]), p1[1] - 0.15 * (p1[1] - p0[1])),
+            arrowprops=dict(arrowstyle="-|>,head_length=0.55,head_width=0.35",
+                            color=color, lw=lw * 0.8, shrinkA=0, shrinkB=0),
+            zorder=z + 1,
+        )
+
+
+def make_fig0_framework() -> None:
+    """Flat-vector graphical abstract combining schematic mechanism & real-data micro-plots."""
+    fig = plt.figure(figsize=(11.4, 4.15), facecolor="white")
+    ax = fig.add_axes([0.005, 0.01, 0.99, 0.98])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 38.5)
+    ax.axis("off")
+
+    # Stage coordinates: 4 balanced flat panels with chevrons between them
+    stages = [
+        (0.6, 22.0, "1. Behavioral Disentanglement", C_7B, "#F5F3FF"),
+        (24.4, 28.4, "2. Residual Anatomy (TET v2.0)", C_LLAMA, "#EFF6FF"),
+        (54.6, 22.6, "3. Phase-Transition Law Λ(L) ≷ 1", C_14B, "#FFFBEB"),
+        (79.0, 20.4, "4. Causal & 0-Shot Control", C_GRN, "#ECFDF5"),
+    ]
+    for sx, sw, title, col, soft in stages:
+        # Outer flat card
+        _rbox(ax, sx, 0.8, sw, 32.4, fc="#F8FAFC", ec="#CBD5E1", lw=1.15, r=0.95, z=1)
+        # Stage header pill
+        _rbox(ax, sx, 34.1, sw, 3.6, fc=col, ec=col, lw=0.0, r=0.85, z=2)
+        ax.text(sx + sw / 2, 35.9, title, ha="center", va="center",
+                fontsize=9.3, fontweight="bold", color="white", zorder=3)
+
+    # Flat stage-transition chevrons between headers
+    for cx in [23.5, 53.7, 78.1]:
+        ax.annotate("", xy=(cx + 0.85, 35.9), xytext=(cx - 0.85, 35.9),
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.5,head_width=0.35",
+                                    color=C_05B, lw=2.0), zorder=4)
+
+    # -----------------------------------------------------------------
+    # STAGE 1: Locked-Evidence Prompt Strip + Embedded Real-Data Cliff
+    # -----------------------------------------------------------------
+    sx, sw = 0.6, 22.0
+    ax.text(sx + sw / 2, 31.3, "Locked-Evidence (L: 512 → 30k)",
+            ha="center", va="center", fontsize=7.8, fontweight="bold", color=C_INK, zorder=3)
+    # Flat prompt token bar
+    bar_y, bar_h = 26.2, 3.4
+    segs = [
+        (sx + 1.1, 2.3, C_INK, "BOS"),
+        (sx + 3.6, 2.5, C_LLAMA, "Sys"),
+        (sx + 6.3, 3.4, C_GRN, "E_q"),
+        (sx + 9.9, 8.8, "#FDA4AF", "Distractors ↑ L"),
+        (sx + 18.9, 2.0, C_INK, "Q"),
+    ]
+    for bx, bw, bcol, blbl in segs:
+        _rbox(ax, bx, bar_y, bw, bar_h, fc=bcol, ec="white", lw=0.7, r=0.45, z=3)
+        tc = C_INK if bcol == "#FDA4AF" else "white"
+        ax.text(bx + bw / 2, bar_y + bar_h / 2, blbl, ha="center", va="center",
+                fontsize=6.9, fontweight="bold", color=tc, zorder=4)
+    ax.text(sx + 8.0, 24.7, "Locked", ha="center", va="center", fontsize=6.7, fontweight="bold", color=C_GRN)
+    ax.text(sx + 14.3, 24.7, "BM25 + Cross-Doc", ha="center", va="center", fontsize=6.5, fontweight="bold", color=C_RED)
+
+    # Embedded Real-Data Micro-Plot (7B Recall vs Official F1)
+    iax1 = ax.inset_axes([0.042, 0.165, 0.172, 0.435])
+    pts7 = VER["d2_decomp"]["7B"]["points"]
+    bs7 = [p["B"] for p in pts7]
+    iax1.set_facecolor("white")
+    iax1.axvspan(7500, 35000, color=C_RED, alpha=0.09, zorder=0)
+    iax1.plot(bs7, [p["rec"] for p in pts7], "-o", color=C_GRN, lw=2.1, ms=3.2)
+    iax1.plot(bs7, [p["f1"] for p in pts7], "-^", color=C_7B, lw=2.2, ms=3.5)
+    iax1.set_xscale("log")
+    iax1.set_xlim(430, 36000)
+    iax1.set_ylim(14, 92)
+    iax1.set_xticks([512, 3500, 11000, 30000])
+    iax1.set_xticklabels(["512", "3.5k", "11k", "30k"], fontsize=7.0, fontweight="bold")
+    iax1.set_yticks([25, 50, 75])
+    iax1.set_yticklabels(["25", "50", "75"], fontsize=7.0, fontweight="bold")
+    iax1.xaxis.set_minor_formatter(NullFormatter())
+    iax1.minorticks_off()
+    iax1.grid(True, alpha=0.25, lw=0.5)
+    iax1.set_ylabel("D2 Score (%)", fontsize=7.5, fontweight="bold", labelpad=1.5)
+    iax1.text(1350, 79, "Recall Intact (90%*)", fontsize=6.9, fontweight="bold", color=C_GRN)
+    iax1.text(7200, 22, "F1 Cliff\n(24.7%)", fontsize=6.9, fontweight="bold", color=C_7B, ha="right")
+
+    # Bottom takeaway badge
+    _rbox(ax, sx + 1.1, 1.8, sw - 2.2, 3.0, fc="#EDE9FE", ec=C_7B, lw=0.9, r=0.55, z=3)
+    ax.text(sx + sw / 2, 3.3, "Retrieval Intact ≠ Format Compliance",
+            ha="center", va="center", fontsize=7.4, fontweight="bold", color=C_7B, zorder=4)
+
+    # -----------------------------------------------------------------
+    # STAGE 2: Transformer Residual-Stream Depth Fork (Visual Centerpiece)
+    # -----------------------------------------------------------------
+    sx, sw = 24.4, 28.4
+    # Depth guide ticks on left edge (clean clearance from top boxes)
+    for dy, dlbl in [(6.8, "0%"), (14.0, "30%"), (21.2, "70%"), (26.7, "95%")]:
+        ax.plot([sx + 0.9, sx + sw - 0.9], [dy, dy], color="#E2E8F0", lw=0.75, ls="--", zorder=2)
+        ax.text(sx + 0.75, dy + 0.35, dlbl, ha="left", va="bottom",
+                fontsize=6.4, fontweight="bold", color=C_05B, zorder=3)
+    # Late-layer shaded band (70%-90% depth)
+    _rbox(ax, sx + 3.0, 20.4, sw - 3.9, 6.2, fc="#F5F3FF", ec="#DDD6FE", lw=0.8, r=0.5, alpha=0.85, z=2)
+
+    # Shared bottom entry bar: Universal Softmax Dilution
+    _rbox(ax, sx + 1.0, 1.8, sw - 2.0, 4.1, fc="#DBEAFE", ec=C_LLAMA, lw=1.1, r=0.65, z=3)
+    ax.text(sx + sw / 2, 4.55, "Universal Softmax Dilution (All 5 Models)",
+            ha="center", va="center", fontsize=7.5, fontweight="bold", color=C_INK, zorder=4)
+    ax.text(sx + sw / 2, 2.8, "w_sys ↓ (R²=.87–.96)  |  Llama fastest (32%)",
+            ha="center", va="center", fontsize=6.8, fontweight="bold", color=C_LLAMA, zorder=4)
+
+    # Lane 1 (Teal): Regime I (Qwen-3B) — straight anchor
+    x1 = sx + 4.9
+    _bezier_arrow(ax, [(x1, 6.0), (x1, 13.5), (x1, 21.0), (x1, 27.6)], C_3B, lw=2.8, z=4)
+    _rbox(ax, x1 - 3.2, 15.6, 6.4, 3.2, fc="#CCFBF1", ec=C_3B, lw=1.0, r=0.5, z=5)
+    ax.text(x1, 17.2, "Mid Anchor", ha="center", va="center", fontsize=6.8, fontweight="bold", color="#0F766E", zorder=6)
+    _rbox(ax, x1 - 3.7, 28.1, 7.4, 4.1, fc="#F0FDFA", ec=C_3B, lw=1.1, r=0.55, z=5)
+    ax.text(x1, 30.9, "Regime I (3B)", ha="center", va="center", fontsize=6.7, fontweight="bold", color="#0F766E", zorder=6)
+    ax.text(x1, 29.2, "0% Boil (Flat)", ha="center", va="center", fontsize=6.3, fontweight="bold", color=C_INK, zorder=6)
+
+    # Lane 2 (Cobalt): Regime II (Llama-8B) — Iconic U-shaped Self-Healing!
+    x2 = sx + 13.5
+    _bezier_arrow(ax, [(x2, 6.0), (x2 - 4.0, 12.2), (x2 - 3.8, 20.8), (x2, 27.6)], C_LLAMA, lw=3.0, z=4)
+    _rbox(ax, x2 - 3.9, 10.6, 6.2, 2.7, fc="#EFF6FF", ec=C_LLAMA, lw=0.9, r=0.45, z=5)
+    ax.text(x2 - 0.8, 11.95, "Dip cos .75", ha="center", va="center", fontsize=6.4, fontweight="bold", color=C_LLAMA, zorder=6)
+    _rbox(ax, x2 - 3.5, 21.5, 7.0, 3.5, fc="#DBEAFE", ec=C_LLAMA, lw=1.1, r=0.5, z=5)
+    ax.text(x2, 23.85, "U-Self-Heal", ha="center", va="center", fontsize=6.9, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2, 22.4, "cos → 0.92", ha="center", va="center", fontsize=6.5, fontweight="bold", color=C_INK, zorder=6)
+    _rbox(ax, x2 - 4.2, 28.1, 8.4, 4.1, fc="#EFF6FF", ec=C_LLAMA, lw=1.1, r=0.55, z=5)
+    ax.text(x2, 30.9, "Regime II (Llama)", ha="center", va="center", fontsize=6.6, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2, 29.2, "0% Boil / 100% D4", ha="center", va="center", fontsize=6.2, fontweight="bold", color=C_INK, zorder=6)
+
+    # Lane 3 (Violet -> Red): Regime III (7B / 14B / Gemma-2) — Late-MLP Takeover!
+    x3 = sx + 23.0
+    _bezier_arrow(ax, [(x3, 6.0), (x3, 12.0), (x3, 16.5), (x3, 20.5)], C_7B, lw=2.8, z=4, head=False)
+    _bezier_arrow(ax, [(x3, 25.0), (x3 + 0.5, 26.2), (x3 + 0.6, 27.0), (x3 + 0.4, 27.7)], C_RED, lw=3.2, z=4, head=True)
+    # Highlighted Late-MLP Takeover Chip
+    _rbox(ax, x3 - 4.4, 20.3, 8.8, 5.2, fc=C_7B, ec=C_RED, lw=1.4, r=0.65, z=5)
+    ax.text(x3, 24.0, "L19–L25 MLP", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white", zorder=6)
+    ax.text(x3, 22.3, "TAKEOVER", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#FDE68A", zorder=6)
+    ax.text(x3, 20.95, "ΔM +16.7 / +12.2", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=6)
+    # Upstream eviction trigger callout
+    _rbox(ax, x3 - 4.2, 13.0, 8.4, 3.2, fc="#FEF2F2", ec=C_RED, lw=0.9, r=0.45, z=5)
+    ax.text(x3, 14.6, "Evict sys / W=4096\n⇒ M_net +8.3 ↑", ha="center", va="center",
+            fontsize=6.3, fontweight="bold", color=C_RED, zorder=6)
+    # Output cliff badge
+    _rbox(ax, x3 - 4.6, 28.1, 9.2, 4.1, fc="#FEF2F2", ec=C_RED, lw=1.2, r=0.55, z=5)
+    ax.text(x3, 30.9, "Regime III (7B/14B/G2)", ha="center", va="center", fontsize=6.2, fontweight="bold", color=C_RED, zorder=6)
+    ax.text(x3, 29.2, "Prior / Boiler Cliff", ha="center", va="center", fontsize=6.3, fontweight="bold", color=C_INK, zorder=6)
+
+    # -----------------------------------------------------------------
+    # STAGE 3: Context-vs-Prior Phase-Transition Law + Embedded Phase Diagram
+    # -----------------------------------------------------------------
+    sx, sw = 54.6, 22.6
+    # Formula card at top
+    _rbox(ax, sx + 1.0, 24.6, sw - 2.0, 7.6, fc="#FFFFFF", ec=C_14B, lw=1.35, r=0.75, z=3)
+    ax.text(sx + sw / 2, 29.7,
+            r"$\mathbf{\Lambda(L) = \Lambda_0\!\left(1 + (L/L_c)^\gamma\right)^{-\beta_{\mathrm{eff}}} \gtrless 1}$",
+            ha="center", va="center", fontsize=8.4, fontweight="bold", color=C_INK, zorder=4)
+    ax.text(sx + sw / 2, 26.2,
+            "Prior = 1  |  γ=2 LSE  (R² = 0.88–0.997)\n0-Param Black-Box Pred: R² = 0.912",
+            ha="center", va="center", fontsize=6.9, fontweight="bold", color="#B45309", zorder=4)
+
+    # Embedded Real-Data Phase Diagram (D2 Format vs D4 Fact on 7B)
+    iax3 = ax.inset_axes([0.588, 0.215, 0.174, 0.395])
+    iax3.set_facecolor("white")
+    b_grid = np.geomspace(480, 32000, 120)
+    pb_d2 = THY5["models"]["Qwen2.5-7B-Instruct"]["per_budget"]
+    f_d2 = fit_lse(np.array([x["budget"] for x in pb_d2], float),
+                   np.array([x["z_exact"] for x in pb_d2], float), gamma=2.0)
+    z_d2 = f_d2["c0"] + f_d2["c1"] * np.log(1.0 + (b_grid / f_d2["Lc"]) ** 2.0)
+    pb_d4 = D4_MASTER["whitebox"]["Qwen2.5-7B-Instruct"]["per_budget"]
+    f_d4 = fit_lse(np.array([x["budget"] for x in pb_d4], float),
+                   np.array([x["z_exact"] for x in pb_d4], float), gamma=2.0)
+    z_d4 = f_d4["c0"] + f_d4["c1"] * np.log(1.0 + (b_grid / f_d4["Lc"]) ** 2.0)
+
+    iax3.axhspan(0, 22, color="#CCFBF1", alpha=0.45, zorder=0)
+    iax3.axhspan(-17, 0, color="#FEE2E2", alpha=0.45, zorder=0)
+    iax3.axhline(0, color=C_14B, lw=1.3, ls="--", zorder=2)
+    iax3.plot(b_grid, z_d4, "-", color=C_LLAMA, lw=2.2, zorder=3)
+    iax3.plot(b_grid, z_d2, "-", color=C_7B, lw=2.3, zorder=4)
+    iax3.scatter([11556], [0.0], color=C_14B, edgecolor=C_INK, s=28, zorder=5)
+    iax3.set_xscale("log")
+    iax3.set_xlim(460, 33000)
+    iax3.set_ylim(-16.5, 21.5)
+    iax3.set_xticks([512, 3500, 11000, 30000])
+    iax3.set_xticklabels(["512", "3.5k", "11k", "30k"], fontsize=7.0, fontweight="bold")
+    iax3.set_yticks([-10, 0, 10])
+    iax3.set_yticklabels(["-10", "0", "+10"], fontsize=7.0, fontweight="bold")
+    iax3.xaxis.set_minor_formatter(NullFormatter())
+    iax3.minorticks_off()
+    iax3.set_ylabel("ln Λ(L) = z", fontsize=7.5, fontweight="bold", labelpad=1.0)
+    iax3.text(560, 14.2, "Fact (D4) Λ>1", fontsize=6.8, fontweight="bold", color=C_LLAMA)
+    iax3.text(560, 5.2, "Format (D2)", fontsize=6.8, fontweight="bold", color=C_7B)
+    iax3.text(560, -14.2, "Λ<1 Default Prior", fontsize=6.7, fontweight="bold", color=C_RED)
+    iax3.text(12200, 1.8, "11.6k", fontsize=6.8, fontweight="bold", color="#B45309")
+
+    # Bottom Gumbel sparse invariance strip
+    _rbox(ax, sx + 1.0, 1.8, sw - 2.0, 4.3, fc="#FEF3C7", ec=C_14B, lw=1.0, r=0.55, z=3)
+    ax.text(sx + sw / 2, 4.65, "98.2% Sparse Top-K / QSA Pruning",
+            ha="center", va="center", fontsize=7.2, fontweight="bold", color=C_INK, zorder=4)
+    ax.text(sx + sw / 2, 2.85, "Δln Z ≤ 0.22 (Gumbel Invariant)",
+            ha="center", va="center", fontsize=6.8, fontweight="bold", color="#B45309", zorder=4)
+
+    # -----------------------------------------------------------------
+    # STAGE 4: Bidirectional Causal & Cross-Domain Switch
+    # -----------------------------------------------------------------
+    sx, sw = 79.0, 20.4
+    # Upper Cure Card
+    _rbox(ax, sx + 1.0, 20.2, sw - 2.0, 11.9, fc="#ECFDF5", ec=C_GRN, lw=1.35, r=0.75, z=3)
+    _rbox(ax, sx + 1.6, 28.9, sw - 3.2, 2.6, fc=C_GRN, ec=C_GRN, lw=0.0, r=0.45, z=4)
+    ax.text(sx + sw / 2, 30.2, "−v_MLP  Zero-Prompt Cure",
+            ha="center", va="center", fontsize=7.5, fontweight="bold", color="white", zorder=5)
+    ax.text(sx + 1.7, 26.8, "• D2@16k: +13.4pt F1 (Rec 86%)", ha="left", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=5)
+    ax.text(sx + 1.7, 24.3, "• D4@30k: +22.5pt Ctx (95.0%)", ha="left", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=5)
+    ax.text(sx + 1.7, 21.8, "• 0-Shot v_fact→D2: +10.4pt*", ha="left", va="center", fontsize=7.0, fontweight="bold", color="#047857", zorder=5)
+
+    # Middle Reverse Injection Card
+    _rbox(ax, sx + 1.0, 9.6, sw - 2.0, 9.5, fc="#FEF2F2", ec=C_RED, lw=1.35, r=0.75, z=3)
+    _rbox(ax, sx + 1.6, 15.9, sw - 3.2, 2.6, fc=C_RED, ec=C_RED, lw=0.0, r=0.45, z=4)
+    ax.text(sx + sw / 2, 17.2, "+v_MLP  @512 Reverse Cliff",
+            ha="center", va="center", fontsize=7.5, fontweight="bold", color="white", zorder=5)
+    ax.text(sx + 1.7, 13.7, "• D2/D3@512: 81–83% Boil Cliff", ha="left", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=5)
+    ax.text(sx + 1.7, 11.2, "• 0-Shot +v_fact→D2: 100% Boil", ha="left", va="center", fontsize=7.0, fontweight="bold", color="#B91C1C", zorder=5)
+
+    # Bottom Boundaries & Shared Trunk Card
+    _rbox(ax, sx + 1.0, 1.8, sw - 2.0, 6.7, fc="#EFF6FF", ec=C_LLAMA, lw=1.15, r=0.65, z=3)
+    ax.text(sx + sw / 2, 6.75, "Boundaries & Geometry", ha="center", va="center",
+            fontsize=7.3, fontweight="bold", color="#1D4ED8", zorder=4)
+    ax.text(sx + sw / 2, 4.75, "Llama-8B: Strict Null (0% Boil)", ha="center", va="center",
+            fontsize=6.8, fontweight="bold", color=C_INK, zorder=4)
+    ax.text(sx + sw / 2, 2.95, "14B Rank-1 Cap | L00–08 cos≈.90", ha="center", va="center",
+            fontsize=6.6, fontweight="bold", color=C_GRAY, zorder=4)
+
+    save_fig(fig, "fig0_framework", bold_ticks=False)
 
 
 def fit_lse(L_arr: np.ndarray, y_arr: np.ndarray, gamma: float = 2.0):
@@ -105,7 +381,7 @@ def _budget_axis(ax: plt.Axes, xmin: float = 430, xmax: float = 36000,
 # FIGURE 1: Act I Overview (Three Panels)
 # =====================================================================
 def make_fig1() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.25), gridspec_kw={"wspace": 0.30})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.30})
 
     # (a) 7B D2 Decomposition
     ax = axes[0]
@@ -171,11 +447,11 @@ def make_fig1() -> None:
     b2 = ax.bar(x[1:], tail_30k[1:], w, color=C_7B, alpha=0.88, label="tail_schema F1")
     b3 = ax.bar(x + w, rec_30k, w, color=C_GRN, alpha=0.84, label="Full Recall*")
     for bar, val in zip(b1, base_30k):
-        ax.text(bar.get_x() + w / 2 - 0.02, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.6)
+        ax.text(bar.get_x() + w / 2 - 0.05, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
     for bar, val in zip(b2, tail_30k[1:]):
-        ax.text(bar.get_x() + w / 2, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.6)
+        ax.text(bar.get_x() + w / 2 + 0.01, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
     for bar, val in zip(b3, rec_30k):
-        ax.text(bar.get_x() + w / 2 + 0.02, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.6)
+        ax.text(bar.get_x() + w / 2 + 0.05, val + 1.5, f"{val + 1e-6:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(models)
     ax.set_ylim(0, 124)
@@ -192,7 +468,7 @@ def make_fig1() -> None:
 # FIGURE 2: Act I Contrast (2x2 Prompt Ablation + D1 Anti-Prior)
 # =====================================================================
 def make_fig2() -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.15), gridspec_kw={"wspace": 0.25})
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, FIG_H3), gridspec_kw={"wspace": 0.25})
 
     # (a) 7B 2x2-Style Prompt Ablation & cap256 at 30k (D2 & D3)
     ax = axes[0]
@@ -216,9 +492,9 @@ def make_fig2() -> None:
     b1 = ax.bar(x - w / 2, d2_vals, w, color=C_7B, alpha=0.88, label="D2_zh (N=100)")
     b2 = ax.bar(x + w / 2, d3_vals, w, color=C_3B, alpha=0.85, label="D3_en (N=80)")
     for bar, v in zip(b1, d2_vals):
-        ax.text(bar.get_x() + w / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=7.6)
+        ax.text(bar.get_x() + w / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
     for bar, v in zip(b2, d3_vals):
-        ax.text(bar.get_x() + w / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=7.6)
+        ax.text(bar.get_x() + w / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(arms)
     ax.set_ylim(0, 76)
@@ -252,7 +528,7 @@ def make_fig2() -> None:
 # FIGURE 3: Act II Three-Regime Residual-Stream Anatomy (Table 5)
 # =====================================================================
 def make_fig3() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.25), gridspec_kw={"wspace": 0.32})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.32})
 
     # (a) Dilution != Takeover
     ax = axes[0]
@@ -330,7 +606,7 @@ def make_fig3() -> None:
 # FIGURE 4: Act III Five-Model, Three-Family Theory Verification
 # =====================================================================
 def make_fig4() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.30), gridspec_kw={"wspace": 0.30})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.30})
     models = [
         ("Qwen2.5-3B-Instruct", "Qwen2.5-3B (I)", C_3B, "^"),
         ("Meta-Llama-3.1-8B-Instruct", "Llama-3.1-8B (II)", C_LLAMA, "o"),
@@ -347,7 +623,8 @@ def make_fig4() -> None:
         bs = [x["budget"] for x in pb]
         ws = [x["sys_attn_pct"] for x in pb]
         slope = THY5["models"][mkey]["theory_params"]["sys_log_dilution_slope"]
-        r2_w = THY5["models"][mkey]["linear_fits_vs_lnL"]["ln_sys_attn"]["r2"]
+        lin_dict = THY5["models"][mkey].get("legacy_linear_lnL_fits", THY5["models"][mkey].get("linear_fits_vs_lnL"))
+        r2_w = lin_dict["ln_sys_attn"]["r2"]
         ms = 5.8 if mk == "*" else 3.8
         ax.plot(bs, ws, f"-{mk}", color=col, lw=1.6, ms=ms, label=f"{lbl} ({slope:.2f}, $R^2$={r2_w:.2f})")
     ax.axvline(4096, color=C_GEMMA, ls=":", lw=1.2)
@@ -424,7 +701,7 @@ def make_fig4() -> None:
 # FIGURE 5: Act III Partition-Function Stress Test (Sparse Attn + Gemma)
 # =====================================================================
 def make_fig5() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.25), gridspec_kw={"wspace": 0.30})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.30})
 
     # (a) Gumbel Extreme-Value Invariance
     ax = axes[0]
@@ -494,9 +771,9 @@ def make_fig5() -> None:
     b1 = ax.bar(x - w / 2, v16_k512, w, color=C_7B, alpha=0.86, label="D2[0:20] @16k (K=512)")
     b2 = ax.bar(x + w / 2, v16_k2048, w, color=C_LLAMA, alpha=0.84, label="Held-out @16k (K=2048)")
     for bar, v in zip(b1, v16_k512):
-        ax.text(bar.get_x() + w / 2, v + 0.9, f"{v:.1f}", ha="center", va="bottom", fontsize=6.8)
+        ax.text(bar.get_x() + w / 2 - 0.04, v + 0.9, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold")
     for bar, v in zip(b2, v16_k2048):
-        ax.text(bar.get_x() + w / 2, v + 0.9, f"{v:.1f}", ha="center", va="bottom", fontsize=6.8)
+        ax.text(bar.get_x() + w / 2 + 0.04, v + 0.9, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(mlbls, fontsize=7.6)
     ax.set_ylim(0, 54)
@@ -512,7 +789,7 @@ def make_fig5() -> None:
 # FIGURE 6: Act IV Bidirectional Steering, Negative Control & Boundaries
 # =====================================================================
 def make_fig6() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.30), gridspec_kw={"wspace": 0.32})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.32})
 
     # (a) Forward Cure Pareto vs Controls vs Llama-3.1-8B Null (Held-Out D2[20:100], N=80)
     ax = axes[0]
@@ -534,7 +811,7 @@ def make_fig6() -> None:
     bars = ax.bar(x, [it[1] for it in items_a], 0.62, color=[it[3] for it in items_a], alpha=0.88)
     for bar, (_, f1v, boilv, _) in zip(bars, items_a):
         ax.text(bar.get_x() + bar.get_width() / 2, f1v + 1.2, f"{f1v:.1f}\n({boilv:.0f}%)",
-                ha="center", va="bottom", fontsize=6.4, fontweight="bold")
+                ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.axvline(4.5, color=C_05B, ls="--", lw=0.9)
     ax.set_xticks(x)
     ax.set_xticklabels([it[0] for it in items_a], fontsize=7.0)
@@ -579,7 +856,7 @@ def make_fig6() -> None:
     b_cols = [C_GRN if L == "L22" else C_7B for L in sl_layers]
     bars = ax.bar(x, sl_df1, 0.56, color=b_cols, alpha=0.86)
     for bar, v in zip(bars, sl_df1):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.16, f"+{v:.1f}", ha="center", va="bottom", fontsize=7.0)
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.16, f"+{v:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
     ax2 = ax.twinx()
     ax2.spines["top"].set_visible(False)
     ax2.plot(x, sl_boil, "-o", color=C_RED, lw=1.6, ms=4.2, label="Boil% (L22: 16.7%)")
@@ -605,7 +882,7 @@ def make_fig6() -> None:
 # FIGURE 7: D4_conflict Unified Context-vs-Prior Phase Transition & Cross-Domain Transfer
 # =====================================================================
 def make_fig7() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.25), gridspec_kw={"wspace": 0.30})
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W3, FIG_H3), gridspec_kw={"wspace": 0.30})
 
     # (a) ln Lambda_fact(L) = z_fact(L) LSE (gamma=2) vs D2 7B format cliff
     ax = axes[0]
@@ -672,7 +949,7 @@ def make_fig7() -> None:
     ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax.set_xlabel("Normalized Layer Depth")
     ax.set_ylabel("Cosine Similarity")
-    ax.set_title("(b) Branching Geometry & U-Healing")
+    ax.set_title("(b) Branching & U-Healing")
     ax.grid(True)
     ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD5E1", fontsize=6.0, handlelength=1.2)
 
@@ -704,20 +981,21 @@ def make_fig7() -> None:
     for bar, v, sl in zip(bars, vals, sub_lbls):
         txt = f"{v:.1f}" + (f"\n{sl}" if sl else "")
         ax.text(bar.get_x() + bar.get_width() / 2, v + 1.5, txt, ha="center", va="bottom",
-                fontsize=5.8, fontweight="bold" if "*" in sl else "normal")
-    ax.text(1.0, 119.5, "D4@30k Ctx% (N=40)", ha="center", va="top", fontsize=6.5, fontweight="bold", color=C_7B)
-    ax.text(4.8, 119.5, "D2@16k 0-Shot F1% (N=30)", ha="center", va="top", fontsize=6.5, fontweight="bold", color="#15803D")
+                fontsize=6.6, fontweight="bold")
+    ax.text(0.9, 121.0, "D4@30k (N=40)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_7B)
+    ax.text(4.85, 121.0, "D2@16k 0-Shot (N=30)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_GRN)
     ax.set_xticks(x)
-    ax.set_xticklabels(cats, fontsize=6.3)
-    ax.set_ylim(0, 123)
+    ax.set_xticklabels(cats, fontsize=7.1, fontweight="bold")
+    ax.set_ylim(0, 125)
     ax.set_ylabel("Accuracy / Official F1 (%)")
-    ax.set_title("(c) Same- & Cross-Domain Steering")
+    ax.set_title("(c) Same- & Cross-Domain")
     ax.grid(True, axis="y")
 
     save_fig(fig, "fig7_d4_conflict")
 
 
 if __name__ == "__main__":
+    make_fig0_framework()
     make_fig1()
     make_fig2()
     make_fig3()
@@ -725,4 +1003,4 @@ if __name__ == "__main__":
     make_fig5()
     make_fig6()
     make_fig7()
-    print("ALL 7 FIGURES GENERATED SUCCESSFULLY.")
+    print("ALL 8 FIGURES GENERATED SUCCESSFULLY.")

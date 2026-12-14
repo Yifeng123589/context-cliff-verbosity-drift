@@ -2,7 +2,7 @@
 
 **Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
-This repository contains the unified two-column LaTeX preprint (`paper/Wu_2026_After_Attention_Dilutes_Preprint.pdf` / `paper/main.pdf`), publication figures (`paper/figures/fig1..fig7.{pdf,png}`), figure-generation script (`paper/generate_unified_figures.py`), complete white-box & causal-steering source code (`scripts/tet/`), benchmark builders (`scripts/`), Colab notebooks (`notebooks/`), anti-prior narrative benchmark (`data/`), and archived results spanning **22,622 controlled greedy BF16 inferences** (plus `300` Stage-0 `D4` consensus-screening runs and an `N=269` preliminary granularity audit) across **seven models from three independent families** (`Qwen2.5-{0.5B, 1.5B, 3B, 7B, 14B}-Instruct`, `Meta-Llama-3.1-8B-Instruct`, and `Gemma-2-9B-it`) and **four bilingual benchmarks** (`D1_novel`, `D2_multifieldqa_zh`, `D3_narrativeqa`, and counterfactual `D4_conflict`).
+This repository contains the unified two-column LaTeX preprint (`paper/Wu_2026_After_Attention_Dilutes_Preprint.pdf` / `paper/main.pdf`), publication figures (`paper/figures/fig0_framework.{pdf,png}` + `fig1..fig7.{pdf,png}`), figure-generation script (`paper/generate_unified_figures.py`), complete white-box & causal-steering source code (`scripts/tet/`), benchmark builders (`scripts/`), Colab notebooks (`notebooks/`), anti-prior narrative benchmark (`data/`), and archived results spanning **22,622 controlled greedy BF16 inferences** (plus `300` Stage-0 `D4` consensus-screening runs and an `N=269` preliminary granularity audit) across **seven models from three independent families** (`Qwen2.5-{0.5B, 1.5B, 3B, 7B, 14B}-Instruct`, `Meta-Llama-3.1-8B-Instruct`, and `Gemma-2-9B-it`) and **four bilingual benchmarks** (`D1_novel`, `D2_multifieldqa_zh`, `D3_narrativeqa`, and counterfactual `D4_conflict`).
 
 ---
 
@@ -25,7 +25,7 @@ This repository contains the unified two-column LaTeX preprint (`paper/Wu_2026_A
 
 ## Repository Layout
 
-- `paper/` — Two-column LaTeX source (`main.tex`, `references.bib`), figure generator (`generate_unified_figures.py`), vector/PNG figures (`figures/fig1..fig7.{pdf,png}`), compiled preprint (`Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `main.pdf`), and verification JSON (`verified_numbers.json`).
+- `paper/` — Two-column LaTeX source (`main.tex`, `references.bib`), figure generator (`generate_unified_figures.py`), vector/PNG figures (`figures/fig0_framework` + `fig1..fig7.{pdf,png}`), compiled preprint (`Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `main.pdf`), and verification JSON (`verified_numbers.json`).
 - `docs/` — Master unified draft (`UNIFIED_PAPER_DRAFT.md`) and TET synthesis notes (`TET_RESEARCH_SYNTHESIS.md`, `CROSS_MODEL_TAKEOVER_FINDINGS.md`, `TET_05B_FINDINGS.md`).
 - `scripts/` — Granularity audit (`p3_run_*.py`), controlled-evidence & causal sweeps (`e1_*.py`, `e2_*.py`, `e4_*.py`), expanded benchmark builder (`build_d2_expanded_bench.py`), and complete **TET v2.0 / sparse-probe / theory-fit / bidirectional-steering / `D4_conflict` pipeline** (`scripts/tet/`).
 - `notebooks/` — Google Colab notebooks for L4 (24 GB) and A100 (40/80 GB) sweeps.
