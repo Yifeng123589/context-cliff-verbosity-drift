@@ -4,3 +4,7 @@ __pycache__/
 models_tmp/
 *.pt
 *.safetensors
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

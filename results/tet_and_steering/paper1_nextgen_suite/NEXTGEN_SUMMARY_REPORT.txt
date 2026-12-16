@@ -1,0 +1,37 @@
+================================================================================================
+PAPER 1 NEXT-GENERATION SUITE SUMMARY REPORT (2025/2026 Models + Cross-Family Causal + Sampling)
+================================================================================================
+
+>>> MODEL: glm4_9b (GLM-4-9B-0414) | status=completed
+  [Stage 1: D2[0:20] White-Box Unified Harness]
+    B512_baseline      (n=20) | F1= 73.0% Rec= 68.5% Boil=  5.0% | A= -0.16 M= -0.21 z= +0.06 | clos=0.0183
+    B1024_baseline     (n=20) | F1= 72.0% Rec= 67.4% Boil=  5.0% | A= -0.08 M= -0.78 z= +0.70 | clos=0.0263
+    B1700_baseline     (n=20) | F1= 74.5% Rec= 71.0% Boil=  0.0% | A= +0.49 M= -0.94 z= +1.44 | clos=0.0186
+    B3500_baseline     (n=20) | F1= 78.5% Rec= 74.5% Boil=  0.0% | A= +1.57 M= -0.85 z= +2.41 | clos=0.0216
+    B7500_baseline     (n=20) | F1= 69.9% Rec= 75.9% Boil=  5.0% | A= +2.03 M= -0.34 z= +2.38 | clos=0.0185
+    B11000_baseline    (n=20) | F1= 67.0% Rec= 72.7% Boil=  0.0% | A= +2.77 M= +0.04 z= +2.75 | clos=0.0304
+    B16000_baseline    (n=20) | F1= 60.7% Rec= 72.6% Boil=  5.0% | A= +2.50 M= +0.11 z= +2.39 | clos=0.0265
+    B16000_tail_schema (n=20) | F1= 63.7% Rec= 58.6% Boil=  0.0% | A= -2.40 M= +1.67 z= -4.08 | clos=0.0174
+    B30000_baseline    (n=20) | F1= 31.7% Rec= 69.9% Boil= 90.0% | A= +2.57 M= +4.34 z= -1.78 | clos=0.0267
+    B30000_tail_schema (n=20) | F1= 54.4% Rec= 49.6% Boil=  0.0% | A= -1.80 M= +2.23 z= -4.03 | clos=0.0181
+  [Stage 2-FWD: Held-Out D2[20:100] @ B=30000]
+    00_baseline                | F1=29.57%                         | Rec= 67.7% | Tok=27.43 | Boil= 88.8%
+    01_late_mlp_neg05          | F1=29.69% (+0.12, p=0.8810)       | Rec= 64.8% | Tok=27.31 | Boil= 87.5%
+    02_late_mlp_neg10          | F1=29.36% (-0.21, p=0.8750)       | Rec= 63.3% | Tok=27.60 | Boil= 83.8%
+    03_late_mlp_neg15          | F1=31.08% (+1.51, p=0.5630)       | Rec= 64.1% | Tok=27.51 | Boil= 77.5%
+    04_mid_mlp_neg10           | F1=39.45% (+9.88, p=0.0070)       | Rec= 59.9% | Tok=23.60 | Boil= 18.8%
+    05_ctrl_early_mlp          | F1=39.16% (+9.59, p=0.0005)       | Rec= 67.5% | Tok=22.05 | Boil= 65.0%
+    06_ctrl_late_attn          | F1=29.26% (-0.31, p=0.8640)       | Rec= 65.3% | Tok=27.30 | Boil= 90.0%
+    07_ctrl_random             | F1=30.44% (+0.87, p=0.4250)       | Rec= 69.7% | Tok=26.93 | Boil= 90.0%
+    08_cap256_baseline         | F1=30.03%                         | Rec= 84.6% | Tok=78.17 | Boil= 88.8%
+    09_cap256_late_mlp_neg10   | F1=29.71% (-0.32, p=0.8300)       | Rec= 78.9% | Tok=79.14 | Boil= 83.8%
+    10_prompt_tail_schema      | F1=64.64% (+35.07, p=0.0005)      | Rec= 63.6% | Tok=12.24 | Boil=  0.0%
+  [Stage 2-REV: Held-Out D2[20:100] @ B=512 (Bidirectional Sufficiency)]
+    r00_baseline_512           | F1=71.28%                         | Tok=12.11 | Boil=  2.5%
+    r01_late_mlp_pos10         | F1=69.69% (-1.59, p=0.1160)       | Tok=12.97 | Boil=  5.0%
+    r02_late_mlp_pos15         | F1=68.43% (-2.85, p=0.0290)       | Tok=13.81 | Boil=  5.0%
+    r03_ctrl_random_pos15      | F1=69.56% (-1.72, p=0.2450)       | Tok=12.66 | Boil=  2.5%
+  [Stage 3: 3-Seed Sampling Robustness (T=0.7, top_p=0.9, N=80)]
+    baseline           | F1=29.63±0.05% | Rec= 66.4% | Boil= 87.1±1.6% | Tok=27.25
+    late_mlp_neg10     | F1=31.17±0.43% | Rec= 66.0% | Boil= 80.0±0.0% | Tok=27.47
+    tail_schema        | F1=65.12±1.02% | Rec= 64.6% | Boil=  0.0±0.0% | Tok=12.53

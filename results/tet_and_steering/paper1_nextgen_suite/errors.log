@@ -1,0 +1,122 @@
+[2026-12-15 23:40:26] ERROR in gemma2_9b:stage2: not enough values to unpack (expected 4, got 2)
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1579, in main
+    m_summary["stage2_fwd"] = _summarize_steering_suite(s2["fwd"], "00_baseline")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1308, in _summarize_steering_suite
+    df1, pf1, _, _ = paired_bootstrap_p([ref_map[i]["f1"] * 100.0 for i in common], [amap[i]["f1"] * 100.0 for i in common])
+    ^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+
+[2026-12-16 01:46:50] ERROR in qwen3_8b:stage2: not enough values to unpack (expected 4, got 2)
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1579, in main
+    m_summary["stage2_fwd"] = _summarize_steering_suite(s2["fwd"], "00_baseline")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1308, in _summarize_steering_suite
+    df1, pf1, _, _ = paired_bootstrap_p([ref_map[i]["f1"] * 100.0 for i in common], [amap[i]["f1"] * 100.0 for i in common])
+    ^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+
+[2026-12-16 03:22:53] ERROR in glm4_9b:stage2: not enough values to unpack (expected 4, got 2)
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1579, in main
+    m_summary["stage2_fwd"] = _summarize_steering_suite(s2["fwd"], "00_baseline")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1308, in _summarize_steering_suite
+    df1, pf1, _, _ = paired_bootstrap_p([ref_map[i]["f1"] * 100.0 for i in common], [amap[i]["f1"] * 100.0 for i in common])
+    ^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+
+[2026-12-16 05:10:56] ERROR in gemma3_12b:stage2: not enough values to unpack (expected 4, got 2)
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1579, in main
+    m_summary["stage2_fwd"] = _summarize_steering_suite(s2["fwd"], "00_baseline")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1308, in _summarize_steering_suite
+    df1, pf1, _, _ = paired_bootstrap_p([ref_map[i]["f1"] * 100.0 for i in common], [amap[i]["f1"] * 100.0 for i in common])
+    ^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+
+[2026-12-16 05:51:37] ERROR in moonlight_16b:load: This modeling file requires the following packages that were not found in your environment: tiktoken. Run `pip install tiktoken`
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 426, in __init__
+    self.tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=trust_remote_code)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 973, in from_pretrained
+    tokenizer_class = get_class_from_dynamic_module(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 614, in get_class_from_dynamic_module
+    final_module = get_cached_module_file(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 439, in get_cached_module_file
+    modules_needed = check_imports(resolved_module_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 258, in check_imports
+    raise ImportError(
+ImportError: This modeling file requires the following packages that were not found in your environment: tiktoken. Run `pip install tiktoken`
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1534, in main
+    adapter = UniversalModelAdapter(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 428, in __init__
+    self.tokenizer = AutoTokenizer.from_pretrained(model_path, use_fast=True, trust_remote_code=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 973, in from_pretrained
+    tokenizer_class = get_class_from_dynamic_module(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 614, in get_class_from_dynamic_module
+    final_module = get_cached_module_file(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 439, in get_cached_module_file
+    modules_needed = check_imports(resolved_module_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 258, in check_imports
+    raise ImportError(
+ImportError: This modeling file requires the following packages that were not found in your environment: tiktoken. Run `pip install tiktoken`
+
+[2026-12-16 12:34:09] ERROR in moonlight_16b:load: cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/utils/import_utils.py)
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 491, in __init__
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 446, in from_pretrained
+    model_class = get_class_from_dynamic_module(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 625, in get_class_from_dynamic_module
+    return get_class_in_module(class_name, final_module, force_reload=force_download)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 309, in get_class_in_module
+    module_spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/a/.cache/huggingface/modules/transformers_modules/Moonlight_hyphen_16B_hyphen_A3B_hyphen_Instruct/59fdd7213ce4d058/modeling_deepseek.py", line 57, in <module>
+    from transformers.utils.import_utils import is_torch_fx_available
+ImportError: cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/utils/import_utils.py)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 1565, in main
+    adapter = UniversalModelAdapter(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/a/AI/track_every_token/run_paper1_nextgen_suite.py", line 495, in __init__
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 446, in from_pretrained
+    model_class = get_class_from_dynamic_module(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 625, in get_class_from_dynamic_module
+    return get_class_in_module(class_name, final_module, force_reload=force_download)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 309, in get_class_in_module
+    module_spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/a/.cache/huggingface/modules/transformers_modules/Moonlight_hyphen_16B_hyphen_A3B_hyphen_Instruct/59fdd7213ce4d058/modeling_deepseek.py", line 57, in <module>
+    from transformers.utils.import_utils import is_torch_fx_available
+ImportError: cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/home/a/miniconda3/envs/p3_exp/lib/python3.11/site-packages/transformers/utils/import_utils.py)
+
