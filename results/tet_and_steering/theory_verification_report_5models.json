@@ -94,9 +94,11 @@
           "late_attn_mlp_cos": -0.1056,
           "sys_attn_pct": 3.358,
           "evid_attn_pct": 10.288,
-          "R_theory_pred": 0.962,
-          "P_concise_theory_pred": 0.9815,
-          "f1_ret_vs_short": 1.0
+          "f1_ret_vs_short": 1.0,
+          "legacy_linear_R_theory_pred": 0.962,
+          "legacy_linear_P_concise_theory_pred": 0.9815,
+          "R_lse_theory_pred": 0.955,
+          "P_concise_lse_pred": 0.9788
         },
         {
           "budget": 1024,
@@ -122,9 +124,11 @@
           "late_attn_mlp_cos": -0.1093,
           "sys_attn_pct": 2.934,
           "evid_attn_pct": 7.319,
-          "R_theory_pred": 0.9562,
-          "P_concise_theory_pred": 0.9793,
-          "f1_ret_vs_short": 1.0378
+          "f1_ret_vs_short": 1.0378,
+          "legacy_linear_R_theory_pred": 0.9562,
+          "legacy_linear_P_concise_theory_pred": 0.9793,
+          "R_lse_theory_pred": 0.9549,
+          "P_concise_lse_pred": 0.9788
         },
         {
           "budget": 1700,
@@ -150,9 +154,11 @@
           "late_attn_mlp_cos": -0.1134,
           "sys_attn_pct": 2.673,
           "evid_attn_pct": 5.442,
-          "R_theory_pred": 0.9514,
-          "P_concise_theory_pred": 0.9775,
-          "f1_ret_vs_short": 1.0614
+          "f1_ret_vs_short": 1.0614,
+          "legacy_linear_R_theory_pred": 0.9514,
+          "legacy_linear_P_concise_theory_pred": 0.9775,
+          "R_lse_theory_pred": 0.9548,
+          "P_concise_lse_pred": 0.9787
         },
         {
           "budget": 3500,
@@ -178,9 +184,11 @@
           "late_attn_mlp_cos": -0.124,
           "sys_attn_pct": 2.315,
           "evid_attn_pct": 4.005,
-          "R_theory_pred": 0.9438,
-          "P_concise_theory_pred": 0.9747,
-          "f1_ret_vs_short": 1.0062
+          "f1_ret_vs_short": 1.0062,
+          "legacy_linear_R_theory_pred": 0.9438,
+          "legacy_linear_P_concise_theory_pred": 0.9747,
+          "R_lse_theory_pred": 0.954,
+          "P_concise_lse_pred": 0.9785
         },
         {
           "budget": 7500,
@@ -206,9 +214,11 @@
           "late_attn_mlp_cos": -0.1338,
           "sys_attn_pct": 1.576,
           "evid_attn_pct": 3.366,
-          "R_theory_pred": 0.9346,
-          "P_concise_theory_pred": 0.9713,
-          "f1_ret_vs_short": 1.1518
+          "f1_ret_vs_short": 1.1518,
+          "legacy_linear_R_theory_pred": 0.9346,
+          "legacy_linear_P_concise_theory_pred": 0.9713,
+          "R_lse_theory_pred": 0.9501,
+          "P_concise_lse_pred": 0.9771
         },
         {
           "budget": 11000,
@@ -234,9 +244,11 @@
           "late_attn_mlp_cos": -0.1399,
           "sys_attn_pct": 1.337,
           "evid_attn_pct": 2.73,
-          "R_theory_pred": 0.9294,
-          "P_concise_theory_pred": 0.9695,
-          "f1_ret_vs_short": 1.0898
+          "f1_ret_vs_short": 1.0898,
+          "legacy_linear_R_theory_pred": 0.9294,
+          "legacy_linear_P_concise_theory_pred": 0.9695,
+          "R_lse_theory_pred": 0.9441,
+          "P_concise_lse_pred": 0.9751
         },
         {
           "budget": 16000,
@@ -262,9 +274,11 @@
           "late_attn_mlp_cos": -0.1405,
           "sys_attn_pct": 1.082,
           "evid_attn_pct": 2.013,
-          "R_theory_pred": 0.924,
-          "P_concise_theory_pred": 0.9675,
-          "f1_ret_vs_short": 0.9911
+          "f1_ret_vs_short": 0.9911,
+          "legacy_linear_R_theory_pred": 0.924,
+          "legacy_linear_P_concise_theory_pred": 0.9675,
+          "R_lse_theory_pred": 0.9302,
+          "P_concise_lse_pred": 0.9702
         },
         {
           "budget": 30000,
@@ -290,9 +304,11 @@
           "late_attn_mlp_cos": -0.1396,
           "sys_attn_pct": 0.607,
           "evid_attn_pct": 1.449,
-          "R_theory_pred": 0.914,
-          "P_concise_theory_pred": 0.964,
-          "f1_ret_vs_short": 0.9223
+          "f1_ret_vs_short": 0.9223,
+          "legacy_linear_R_theory_pred": 0.914,
+          "legacy_linear_P_concise_theory_pred": 0.964,
+          "R_lse_theory_pred": 0.84,
+          "P_concise_lse_pred": 0.937
         }
       ],
       "lse_gamma2_fits": {
@@ -507,9 +523,11 @@
           "late_attn_mlp_cos": -0.0296,
           "sys_attn_pct": 3.25,
           "evid_attn_pct": 10.587,
-          "R_theory_pred": 0.94,
-          "P_concise_theory_pred": 0.9803,
-          "f1_ret_vs_short": 1.0
+          "f1_ret_vs_short": 1.0,
+          "legacy_linear_R_theory_pred": 0.94,
+          "legacy_linear_P_concise_theory_pred": 0.9803,
+          "R_lse_theory_pred": 0.9138,
+          "P_concise_lse_pred": 0.9724
         },
         {
           "budget": 1024,
@@ -535,9 +553,11 @@
           "late_attn_mlp_cos": -0.0321,
           "sys_attn_pct": 2.686,
           "evid_attn_pct": 7.686,
-          "R_theory_pred": 0.9221,
-          "P_concise_theory_pred": 0.9749,
-          "f1_ret_vs_short": 0.956
+          "f1_ret_vs_short": 0.956,
+          "legacy_linear_R_theory_pred": 0.9221,
+          "legacy_linear_P_concise_theory_pred": 0.9749,
+          "R_lse_theory_pred": 0.9136,
+          "P_concise_lse_pred": 0.9724
         },
         {
           "budget": 1700,
@@ -563,9 +583,11 @@
           "late_attn_mlp_cos": -0.0328,
           "sys_attn_pct": 2.349,
           "evid_attn_pct": 5.738,
-          "R_theory_pred": 0.906,
-          "P_concise_theory_pred": 0.97,
-          "f1_ret_vs_short": 0.9946
+          "f1_ret_vs_short": 0.9946,
+          "legacy_linear_R_theory_pred": 0.906,
+          "legacy_linear_P_concise_theory_pred": 0.97,
+          "R_lse_theory_pred": 0.913,
+          "P_concise_lse_pred": 0.9722
         },
         {
           "budget": 3500,
@@ -591,9 +613,11 @@
           "late_attn_mlp_cos": -0.0282,
           "sys_attn_pct": 2.247,
           "evid_attn_pct": 4.319,
-          "R_theory_pred": 0.8781,
-          "P_concise_theory_pred": 0.9615,
-          "f1_ret_vs_short": 0.998
+          "f1_ret_vs_short": 0.998,
+          "legacy_linear_R_theory_pred": 0.8781,
+          "legacy_linear_P_concise_theory_pred": 0.9615,
+          "R_lse_theory_pred": 0.9102,
+          "P_concise_lse_pred": 0.9712
         },
         {
           "budget": 7500,
@@ -619,9 +643,11 @@
           "late_attn_mlp_cos": -0.0218,
           "sys_attn_pct": 1.737,
           "evid_attn_pct": 3.783,
-          "R_theory_pred": 0.8412,
-          "P_concise_theory_pred": 0.9501,
-          "f1_ret_vs_short": 0.8893
+          "f1_ret_vs_short": 0.8893,
+          "legacy_linear_R_theory_pred": 0.8412,
+          "legacy_linear_P_concise_theory_pred": 0.9501,
+          "R_lse_theory_pred": 0.8964,
+          "P_concise_lse_pred": 0.9666
         },
         {
           "budget": 11000,
@@ -647,9 +673,11 @@
           "late_attn_mlp_cos": -0.025,
           "sys_attn_pct": 1.555,
           "evid_attn_pct": 3.161,
-          "R_theory_pred": 0.8194,
-          "P_concise_theory_pred": 0.9432,
-          "f1_ret_vs_short": 0.7017
+          "f1_ret_vs_short": 0.7017,
+          "legacy_linear_R_theory_pred": 0.8194,
+          "legacy_linear_P_concise_theory_pred": 0.9432,
+          "R_lse_theory_pred": 0.8742,
+          "P_concise_lse_pred": 0.9593
         },
         {
           "budget": 16000,
@@ -675,9 +703,11 @@
           "late_attn_mlp_cos": -0.0267,
           "sys_attn_pct": 1.368,
           "evid_attn_pct": 2.649,
-          "R_theory_pred": 0.796,
-          "P_concise_theory_pred": 0.9356,
-          "f1_ret_vs_short": 0.7811
+          "f1_ret_vs_short": 0.7811,
+          "legacy_linear_R_theory_pred": 0.796,
+          "legacy_linear_P_concise_theory_pred": 0.9356,
+          "R_lse_theory_pred": 0.8216,
+          "P_concise_lse_pred": 0.9422
         },
         {
           "budget": 30000,
@@ -703,9 +733,11 @@
           "late_attn_mlp_cos": -0.0265,
           "sys_attn_pct": 0.729,
           "evid_attn_pct": 1.647,
-          "R_theory_pred": 0.7517,
-          "P_concise_theory_pred": 0.9206,
-          "f1_ret_vs_short": 0.5487
+          "f1_ret_vs_short": 0.5487,
+          "legacy_linear_R_theory_pred": 0.7517,
+          "legacy_linear_P_concise_theory_pred": 0.9206,
+          "R_lse_theory_pred": 0.525,
+          "P_concise_lse_pred": 0.8359
         }
       ],
       "lse_gamma2_fits": {
@@ -920,9 +952,11 @@
           "late_attn_mlp_cos": -0.1229,
           "sys_attn_pct": 5.065,
           "evid_attn_pct": 11.35,
-          "R_theory_pred": 0.9549,
-          "P_concise_theory_pred": 0.9974,
-          "f1_ret_vs_short": 1.0
+          "f1_ret_vs_short": 1.0,
+          "legacy_linear_R_theory_pred": 0.9549,
+          "legacy_linear_P_concise_theory_pred": 0.9974,
+          "R_lse_theory_pred": 0.9498,
+          "P_concise_lse_pred": 0.9975
         },
         {
           "budget": 1024,
@@ -948,9 +982,11 @@
           "late_attn_mlp_cos": -0.1202,
           "sys_attn_pct": 4.683,
           "evid_attn_pct": 8.101,
-          "R_theory_pred": 0.9506,
-          "P_concise_theory_pred": 0.9973,
-          "f1_ret_vs_short": 1.0839
+          "f1_ret_vs_short": 1.0839,
+          "legacy_linear_R_theory_pred": 0.9506,
+          "legacy_linear_P_concise_theory_pred": 0.9973,
+          "R_lse_theory_pred": 0.9497,
+          "P_concise_lse_pred": 0.9975
         },
         {
           "budget": 1700,
@@ -976,9 +1012,11 @@
           "late_attn_mlp_cos": -0.1265,
           "sys_attn_pct": 4.368,
           "evid_attn_pct": 6.293,
-          "R_theory_pred": 0.9472,
-          "P_concise_theory_pred": 0.9972,
-          "f1_ret_vs_short": 1.1411
+          "f1_ret_vs_short": 1.1411,
+          "legacy_linear_R_theory_pred": 0.9472,
+          "legacy_linear_P_concise_theory_pred": 0.9972,
+          "R_lse_theory_pred": 0.9496,
+          "P_concise_lse_pred": 0.9975
         },
         {
           "budget": 3500,
@@ -1004,9 +1042,11 @@
           "late_attn_mlp_cos": -0.1194,
           "sys_attn_pct": 4.046,
           "evid_attn_pct": 5.022,
-          "R_theory_pred": 0.942,
-          "P_concise_theory_pred": 0.9971,
-          "f1_ret_vs_short": 1.0678
+          "f1_ret_vs_short": 1.0678,
+          "legacy_linear_R_theory_pred": 0.942,
+          "legacy_linear_P_concise_theory_pred": 0.9971,
+          "R_lse_theory_pred": 0.9491,
+          "P_concise_lse_pred": 0.9974
         },
         {
           "budget": 7500,
@@ -1032,9 +1072,11 @@
           "late_attn_mlp_cos": -0.1328,
           "sys_attn_pct": 3.607,
           "evid_attn_pct": 4.046,
-          "R_theory_pred": 0.936,
-          "P_concise_theory_pred": 0.9969,
-          "f1_ret_vs_short": 1.0388
+          "f1_ret_vs_short": 1.0388,
+          "legacy_linear_R_theory_pred": 0.936,
+          "legacy_linear_P_concise_theory_pred": 0.9969,
+          "R_lse_theory_pred": 0.9466,
+          "P_concise_lse_pred": 0.9973
         },
         {
           "budget": 11000,
@@ -1060,9 +1102,11 @@
           "late_attn_mlp_cos": -0.1299,
           "sys_attn_pct": 3.491,
           "evid_attn_pct": 3.346,
-          "R_theory_pred": 0.9327,
-          "P_concise_theory_pred": 0.9968,
-          "f1_ret_vs_short": 1.0097
+          "f1_ret_vs_short": 1.0097,
+          "legacy_linear_R_theory_pred": 0.9327,
+          "legacy_linear_P_concise_theory_pred": 0.9968,
+          "R_lse_theory_pred": 0.9427,
+          "P_concise_lse_pred": 0.9971
         },
         {
           "budget": 16000,
@@ -1088,9 +1132,11 @@
           "late_attn_mlp_cos": -0.1361,
           "sys_attn_pct": 3.209,
           "evid_attn_pct": 3.183,
-          "R_theory_pred": 0.9294,
-          "P_concise_theory_pred": 0.9967,
-          "f1_ret_vs_short": 1.1085
+          "f1_ret_vs_short": 1.1085,
+          "legacy_linear_R_theory_pred": 0.9294,
+          "legacy_linear_P_concise_theory_pred": 0.9967,
+          "R_lse_theory_pred": 0.934,
+          "P_concise_lse_pred": 0.9967
         },
         {
           "budget": 30000,
@@ -1116,9 +1162,11 @@
           "late_attn_mlp_cos": -0.1371,
           "sys_attn_pct": 2.6,
           "evid_attn_pct": 2.394,
-          "R_theory_pred": 0.9234,
-          "P_concise_theory_pred": 0.9965,
-          "f1_ret_vs_short": 0.8889
+          "f1_ret_vs_short": 0.8889,
+          "legacy_linear_R_theory_pred": 0.9234,
+          "legacy_linear_P_concise_theory_pred": 0.9965,
+          "R_lse_theory_pred": 0.8805,
+          "P_concise_lse_pred": 0.9941
         }
       ],
       "lse_gamma2_fits": {
@@ -1333,9 +1381,11 @@
           "late_attn_mlp_cos": -0.119,
           "sys_attn_pct": 4.916,
           "evid_attn_pct": 12.192,
-          "R_theory_pred": 0.9566,
-          "P_concise_theory_pred": 0.9819,
-          "f1_ret_vs_short": 1.0
+          "f1_ret_vs_short": 1.0,
+          "legacy_linear_R_theory_pred": 0.9566,
+          "legacy_linear_P_concise_theory_pred": 0.9819,
+          "R_lse_theory_pred": 0.9012,
+          "P_concise_lse_pred": 0.9635
         },
         {
           "budget": 1024,
@@ -1361,9 +1411,11 @@
           "late_attn_mlp_cos": -0.1238,
           "sys_attn_pct": 4.297,
           "evid_attn_pct": 8.845,
-          "R_theory_pred": 0.9106,
-          "P_concise_theory_pred": 0.9647,
-          "f1_ret_vs_short": 1.0316
+          "f1_ret_vs_short": 1.0316,
+          "legacy_linear_R_theory_pred": 0.9106,
+          "legacy_linear_P_concise_theory_pred": 0.9647,
+          "R_lse_theory_pred": 0.8988,
+          "P_concise_lse_pred": 0.9621
         },
         {
           "budget": 1700,
@@ -1389,9 +1441,11 @@
           "late_attn_mlp_cos": -0.1252,
           "sys_attn_pct": 3.897,
           "evid_attn_pct": 6.584,
-          "R_theory_pred": 0.8528,
-          "P_concise_theory_pred": 0.9429,
-          "f1_ret_vs_short": 1.0869
+          "f1_ret_vs_short": 1.0869,
+          "legacy_linear_R_theory_pred": 0.8528,
+          "legacy_linear_P_concise_theory_pred": 0.9429,
+          "R_lse_theory_pred": 0.8932,
+          "P_concise_lse_pred": 0.9588
         },
         {
           "budget": 3500,
@@ -1417,9 +1471,11 @@
           "late_attn_mlp_cos": -0.1202,
           "sys_attn_pct": 3.606,
           "evid_attn_pct": 4.903,
-          "R_theory_pred": 0.7217,
-          "P_concise_theory_pred": 0.8895,
-          "f1_ret_vs_short": 1.0836
+          "f1_ret_vs_short": 1.0836,
+          "legacy_linear_R_theory_pred": 0.7217,
+          "legacy_linear_P_concise_theory_pred": 0.8895,
+          "R_lse_theory_pred": 0.8638,
+          "P_concise_lse_pred": 0.9418
         },
         {
           "budget": 7500,
@@ -1445,9 +1501,11 @@
           "late_attn_mlp_cos": -0.1109,
           "sys_attn_pct": 2.705,
           "evid_attn_pct": 3.562,
-          "R_theory_pred": 0.5261,
-          "P_concise_theory_pred": 0.7905,
-          "f1_ret_vs_short": 1.0458
+          "f1_ret_vs_short": 1.0458,
+          "legacy_linear_R_theory_pred": 0.5261,
+          "legacy_linear_P_concise_theory_pred": 0.7905,
+          "R_lse_theory_pred": 0.7184,
+          "P_concise_lse_pred": 0.8645
         },
         {
           "budget": 11000,
@@ -1473,9 +1531,11 @@
           "late_attn_mlp_cos": -0.1038,
           "sys_attn_pct": 2.435,
           "evid_attn_pct": 2.5,
-          "R_theory_pred": 0.4202,
-          "P_concise_theory_pred": 0.7206,
-          "f1_ret_vs_short": 0.8813
+          "f1_ret_vs_short": 0.8813,
+          "legacy_linear_R_theory_pred": 0.4202,
+          "legacy_linear_P_concise_theory_pred": 0.7206,
+          "R_lse_theory_pred": 0.5306,
+          "P_concise_lse_pred": 0.7643
         },
         {
           "budget": 16000,
@@ -1501,9 +1561,11 @@
           "late_attn_mlp_cos": -0.0896,
           "sys_attn_pct": 2.069,
           "evid_attn_pct": 1.779,
-          "R_theory_pred": 0.3232,
-          "P_concise_theory_pred": 0.6399,
-          "f1_ret_vs_short": 0.6406
+          "f1_ret_vs_short": 0.6406,
+          "legacy_linear_R_theory_pred": 0.3232,
+          "legacy_linear_P_concise_theory_pred": 0.6399,
+          "R_lse_theory_pred": 0.2941,
+          "P_concise_lse_pred": 0.6063
         },
         {
           "budget": 30000,
@@ -1529,9 +1591,11 @@
           "late_attn_mlp_cos": -0.065,
           "sys_attn_pct": 1.222,
           "evid_attn_pct": 0.881,
-          "R_theory_pred": 0.1918,
-          "P_concise_theory_pred": 0.4875,
-          "f1_ret_vs_short": 0.462
+          "f1_ret_vs_short": 0.462,
+          "legacy_linear_R_theory_pred": 0.1918,
+          "legacy_linear_P_concise_theory_pred": 0.4875,
+          "R_lse_theory_pred": 0.0561,
+          "P_concise_lse_pred": 0.2871
         }
       ],
       "lse_gamma2_fits": {
@@ -1745,9 +1809,11 @@
           "late_attn_mlp_cos": 0.0536,
           "sys_attn_pct": 4.869,
           "evid_attn_pct": 12.043,
-          "R_theory_pred": 0.9648,
-          "P_concise_theory_pred": 0.991,
-          "f1_ret_vs_short": 1.0
+          "f1_ret_vs_short": 1.0,
+          "legacy_linear_R_theory_pred": 0.9648,
+          "legacy_linear_P_concise_theory_pred": 0.991,
+          "R_lse_theory_pred": 0.9264,
+          "P_concise_lse_pred": 0.9811
         },
         {
           "budget": 1024,
@@ -1773,9 +1839,11 @@
           "late_attn_mlp_cos": 0.0514,
           "sys_attn_pct": 4.182,
           "evid_attn_pct": 8.737,
-          "R_theory_pred": 0.9099,
-          "P_concise_theory_pred": 0.9753,
-          "f1_ret_vs_short": 0.9514
+          "f1_ret_vs_short": 0.9514,
+          "legacy_linear_R_theory_pred": 0.9099,
+          "legacy_linear_P_concise_theory_pred": 0.9753,
+          "R_lse_theory_pred": 0.9192,
+          "P_concise_lse_pred": 0.9784
         },
         {
           "budget": 1700,
@@ -1801,9 +1869,11 @@
           "late_attn_mlp_cos": 0.0525,
           "sys_attn_pct": 3.378,
           "evid_attn_pct": 6.573,
-          "R_theory_pred": 0.8296,
-          "P_concise_theory_pred": 0.9488,
-          "f1_ret_vs_short": 1.0407
+          "f1_ret_vs_short": 1.0407,
+          "legacy_linear_R_theory_pred": 0.8296,
+          "legacy_linear_P_concise_theory_pred": 0.9488,
+          "R_lse_theory_pred": 0.9003,
+          "P_concise_lse_pred": 0.9712
         },
         {
           "budget": 2500,
@@ -1829,9 +1899,11 @@
           "late_attn_mlp_cos": 0.0486,
           "sys_attn_pct": 2.56,
           "evid_attn_pct": 5.77,
-          "R_theory_pred": 0.7364,
-          "P_concise_theory_pred": 0.9125,
-          "f1_ret_vs_short": 1.0019
+          "f1_ret_vs_short": 1.0019,
+          "legacy_linear_R_theory_pred": 0.7364,
+          "legacy_linear_P_concise_theory_pred": 0.9125,
+          "R_lse_theory_pred": 0.8589,
+          "P_concise_lse_pred": 0.9545
         },
         {
           "budget": 3500,
@@ -1857,9 +1929,11 @@
           "late_attn_mlp_cos": 0.0429,
           "sys_attn_pct": 1.948,
           "evid_attn_pct": 5.227,
-          "R_theory_pred": 0.6324,
-          "P_concise_theory_pred": 0.8634,
-          "f1_ret_vs_short": 0.9234
+          "f1_ret_vs_short": 0.9234,
+          "legacy_linear_R_theory_pred": 0.6324,
+          "legacy_linear_P_concise_theory_pred": 0.8634,
+          "R_lse_theory_pred": 0.7636,
+          "P_concise_lse_pred": 0.9128
         },
         {
           "budget": 5000,
@@ -1885,9 +1959,11 @@
           "late_attn_mlp_cos": 0.0494,
           "sys_attn_pct": 0.803,
           "evid_attn_pct": 2.653,
-          "R_theory_pred": 0.5072,
-          "P_concise_theory_pred": 0.788,
-          "f1_ret_vs_short": 0.7208
+          "f1_ret_vs_short": 0.7208,
+          "legacy_linear_R_theory_pred": 0.5072,
+          "legacy_linear_P_concise_theory_pred": 0.788,
+          "R_lse_theory_pred": 0.5123,
+          "P_concise_lse_pred": 0.7785
         },
         {
           "budget": 7500,
@@ -1913,9 +1989,11 @@
           "late_attn_mlp_cos": 0.0623,
           "sys_attn_pct": 0.603,
           "evid_attn_pct": 1.81,
-          "R_theory_pred": 0.3647,
-          "P_concise_theory_pred": 0.6702,
-          "f1_ret_vs_short": 0.4788
+          "f1_ret_vs_short": 0.4788,
+          "legacy_linear_R_theory_pred": 0.3647,
+          "legacy_linear_P_concise_theory_pred": 0.6702,
+          "R_lse_theory_pred": 0.1252,
+          "P_concise_lse_pred": 0.3977
         }
       ],
       "lse_gamma2_fits": {
@@ -2040,5 +2118,5 @@
       }
     }
   },
-  "note_on_fit_families": "Canonical paper tables/figures (Tables 5 & 13, Fig. 3) use the unapproximated Softmax LSE (gamma=2) fits stored in lse_gamma2_fits and lse_zero_param_eval (also mirrored as zero_param_prediction_eval). Earlier asymptotic linear-in-ln(L) diagnostic fits are preserved under legacy_linear_lnL_fits and legacy_linear_lnL_zero_param_eval for transparency."
+  "note_on_fit_families": "Canonical main-paper fits use the exact finite-Z0 Softmax LogSumExp family (gamma=2.0) in lse_gamma2_fits / lse_zero_param_eval and per_budget[*].{R_lse_theory_pred, P_concise_lse_pred} (two-channel calibration: z_exact/tau_hat_short_sd -> z_pos_rate; z_concise/tau_concise_short_sd -> concise_rate). Earlier asymptotic log-linear fits are preserved strictly under legacy_linear_lnL_* and per_budget[*].legacy_linear_{R_theory_pred, P_concise_theory_pred} for version provenance."
 }
