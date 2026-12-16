@@ -37,7 +37,8 @@ This repository contains the two-column LaTeX preprint (`paper/Wu_2026_After_Att
 
 - `paper/` — Two-column LaTeX source (`main.tex`, `references.bib`, `main.bbl`), arXiv source package (`arxiv_v1_latex_source.zip`), figure generator (`generate_unified_figures.py`), figures (`figures/fig0_framework` + `fig1..fig7.{pdf,png}`), compiled preprint (`Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `main.pdf`), and `verified_numbers.json`.
 - `docs/` — Draft and TET synthesis notes (`UNIFIED_PAPER_DRAFT.md`, `TET_RESEARCH_SYNTHESIS.md`, `CROSS_MODEL_TAKEOVER_FINDINGS.md`, `TET_05B_FINDINGS.md`).
-- `scripts/` — Granularity audit (`p3_run_*.py`), controlled-evidence sweeps (`e1_*.py`, `e2_*.py`, `e4_*.py`), expanded benchmark builder (`build_d2_expanded_bench.py`), and `scripts/tet/` (`tet_core.py`, `run_paper1_nextgen_suite.py`, `download_nextgen_models.py`, `run_local_e4_audit.py`, `causal_mlp_steering.py`, `sparse_attn_partition_probe.py`, `run_d4_conflict_pipeline.py`).
+- `scripts/` — Granularity audit (`p3_run_*.py`), controlled-evidence sweeps (`e1_*.py`, `e2_*.py`, `e4_*.py`), expanded benchmark builder (`build_d2_expanded_bench.py`), and `scripts/tet/` (`tet_core.py`, `run_paper1_nextgen_suite.py`, `download_nextgen_models.py`, `run_local_e4_audit.py`, `run_sensitivity_audit.py`, `causal_mlp_steering.py`, `sparse_attn_partition_probe.py`, `run_d4_conflict_pipeline.py`).
+- `requirements.txt` — Core dependency specification (`run_sensitivity_audit.py` and `run_local_e4_audit.py` require Python standard library only).
 - `notebooks/` — Google Colab notebooks for L4 and A100 sweeps.
 - `data/` — Original anti-prior 24-chapter Chinese fictional novel (`novel_full.md`), `chapter_spans.json`, and 16 fill-in-the-blank QA items (`gold_fill_v4.json`).
 - `results/` — Archived per-item JSONL checkpoints (`28,088` controlled runs + `2,277` preliminary granularity runs) and aggregate summaries across `prelim_granularity/`, `controlled_cliff/`, `causal_e4/`, and `tet_and_steering/` (including `paper1_nextgen_suite/`, `d4_conflict_run/`, `local_e4_lbo_audit.json`, and `LOCAL_E4_A9_A11_AUDIT_REPORT.md`).
@@ -46,7 +47,11 @@ This repository contains the two-column LaTeX preprint (`paper/Wu_2026_After_Att
 
 ## Reproducibility & Harness Note
 
-Primary sweeps use greedy decoding (`do_sample=False`, `seed=42`) supplemented by 3-seed nucleus sampling (`T=0.7, top_p=0.9`, seeds `{101, 202, 303}`), in native `bfloat16` precision without quantization. Harness differences between `sparse_attn_partition_probe.py` and `run_tet_05b.py` (associated with the 25pt `Boil%` difference on `D2[0:20]@30k`) are documented in `results/tet_and_steering/LOCAL_E4_A9_A11_AUDIT_REPORT.md` and Table 17; all statistical contrasts compare strictly within unified harnesses via item-level paired bootstrap (`B=2,000`).
+Primary sweeps use greedy decoding (`do_sample=False`, `seed=42`) supplemented by 3-seed nucleus sampling (`T=0.7, top_p=0.9`, seeds `{101, 202, 303}`), in native `bfloat16` precision without quantization. Harness differences between `sparse_attn_partition_probe.py` and `run_tet_05b.py` (associated with the 25pt `Boil%` difference on `D2[0:20]@30k`) are documented in `results/tet_and_steering/LOCAL_E4_A9_A11_AUDIT_REPORT.md` and Table 17; all statistical contrasts compare strictly within unified harnesses via item-level paired bootstrap (`B=2,000`). To reproduce all post-hoc non-overlapping (`D2[50:100]`, `N=50`), deduplicated (`D2` `N=79`, `D3` `N=39`), and joint clean+deduplicated (`N=49`) sensitivity checks directly from archived JSONL files, run:
+
+```bash
+python scripts/tet/run_sensitivity_audit.py
+```
 
 ---
 
