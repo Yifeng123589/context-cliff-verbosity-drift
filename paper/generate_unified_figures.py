@@ -147,9 +147,9 @@ def make_fig0_framework() -> None:
     # 4 balanced flat stage cards + bold verb-first headers
     stages = [
         (0.5, 21.6, "I.  Isolate", "Locked-Evidence Sweep", C_7B),
-        (23.8, 28.8, "II.  Dissect", "TET v2.0 Residual Anatomy", C_LLAMA),
-        (54.3, 22.8, "III.  Formulate", "Phase-Transition Law", C_14B),
-        (78.8, 20.7, "IV.  Control", "Bidirectional Switch", C_GRN),
+        (23.8, 28.8, "II.  Dissect", "TET v2.0 Attribution", C_LLAMA),
+        (54.3, 22.8, "III.  Model", "Descriptive Scaling Ansatz", C_14B),
+        (78.8, 20.7, "IV.  Control", "Decode-Time Handle", C_GRN),
     ]
     for sx, sw, verb, sub, col in stages:
         _rbox(ax, sx, 0.6, sw, 29.5, fc="#F8FAFC", ec="#CBD5E1", lw=1.15, r=0.95, z=1)
@@ -236,33 +236,33 @@ def make_fig0_framework() -> None:
     ax.add_patch(Circle((x1, 15.8), 0.72, facecolor="#CCFBF1", edgecolor=C_3B, lw=1.6, zorder=5))
     ax.text(x1 + 1.05, 15.8, "Anchor", ha="left", va="center", fontsize=7.2, fontweight="bold", color="#0F766E", zorder=6)
     _rbox(ax, x1 - 4.0, 24.9, 7.6, 4.1, fc="#F0FDFA", ec=C_3B, lw=1.2, r=0.6, z=5)
-    ax.text(x1 - 0.2, 27.7, "Regime I", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#0F766E", zorder=6)
-    ax.text(x1 - 0.2, 26.0, "Stable (3B)", ha="center", va="center", fontsize=7.2, fontweight="bold", color=C_INK, zorder=6)
+    ax.text(x1 - 0.2, 27.7, "Pattern I", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#0F766E", zorder=6)
+    ax.text(x1 - 0.2, 26.0, "Anchor (3B/G3)", ha="center", va="center", fontsize=6.5, fontweight="bold", color=C_INK, zorder=6)
 
-    # Lane 2 (Cobalt): Regime II (Llama) — Iconic U-Self-Healing Arc!
+    # Lane 2 (Cobalt): Pattern II (Llama) — Iconic U-Cosine Recovery Arc!
     x2 = sx + 14.5
     _bezier_arrow(ax, [(x2, 5.2), (x2 - 4.6, 11.2), (x2 - 4.0, 19.2), (x2, 24.4)], C_LLAMA, lw=3.4, z=4, head=True)
     _rbox(ax, x2 - 4.5, 17.8, 7.2, 3.0, fc="#DBEAFE", ec=C_LLAMA, lw=1.1, r=0.5, z=5)
-    ax.text(x2 - 0.9, 19.3, "U-Self-Heal", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2 - 0.9, 19.3, "U-Recovery", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#1D4ED8", zorder=6)
     ax.text(x2 - 0.85, 10.6, "Early\nDip", ha="center", va="center", fontsize=7.2, fontweight="bold", color=C_LLAMA, zorder=6)
     _rbox(ax, x2 - 4.3, 24.9, 8.4, 4.1, fc="#EFF6FF", ec=C_LLAMA, lw=1.2, r=0.6, z=5)
-    ax.text(x2 - 0.1, 27.7, "Regime II", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#1D4ED8", zorder=6)
-    ax.text(x2 - 0.1, 26.0, "Immune (Llama)", ha="center", va="center", fontsize=7.1, fontweight="bold", color=C_INK, zorder=6)
+    ax.text(x2 - 0.1, 27.7, "Pattern II", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2 - 0.1, 26.0, "Concise (Llama)", ha="center", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=6)
 
-    # Lane 3 (Violet -> Crimson): Regime III — MLP Takeover Core!
+    # Lane 3 (Violet -> Crimson): Pattern III — Opposing MLP Shifts!
     x3 = sx + 23.6
     _bezier_arrow(ax, [(x3, 5.2), (x3, 10.5), (x3, 13.5), (x3, 16.2)], C_7B, lw=3.2, z=4, head=False)
     _bezier_arrow(ax, [(x3, 21.0), (x3, 22.2), (x3, 23.3), (x3, 24.4)], C_RED, lw=3.4, z=4, head=True)
-    # Striking Flat Highlight Core for MLP Takeover
+    # Striking Flat Highlight Core for Opposing MLP Shift
     _rbox(ax, x3 - 4.4, 16.0, 8.8, 5.0, fc=C_7B, ec=C_RED, lw=1.6, r=0.75, z=5)
-    ax.text(x3, 19.3, "MLP", ha="center", va="center", fontsize=8.8, fontweight="bold", color="white", zorder=6)
-    ax.text(x3, 17.4, "TAKEOVER", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#FDE68A", zorder=6)
+    ax.text(x3, 19.3, "Opposing", ha="center", va="center", fontsize=8.2, fontweight="bold", color="white", zorder=6)
+    ax.text(x3, 17.4, "MLP SHIFT", ha="center", va="center", fontsize=7.9, fontweight="bold", color="#FDE68A", zorder=6)
     # Small side trigger pill
     ax.text(x3, 11.4, "Sys Eviction\n⇒ M_net ↑", ha="center", va="center", fontsize=7.0, fontweight="bold", color=C_RED,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FEF2F2", ec=C_RED, lw=0.85), zorder=5)
     _rbox(ax, x3 - 4.4, 24.9, 8.8, 4.1, fc="#FEF2F2", ec=C_RED, lw=1.25, r=0.6, z=5)
-    ax.text(x3, 27.7, "Regime III", ha="center", va="center", fontsize=7.6, fontweight="bold", color=C_RED, zorder=6)
-    ax.text(x3, 26.0, "Cliff (7B/14B/G2)", ha="center", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=6)
+    ax.text(x3, 27.7, "Pattern III", ha="center", va="center", fontsize=7.6, fontweight="bold", color=C_RED, zorder=6)
+    ax.text(x3, 26.0, "Q2.5/3·G2·GLM", ha="center", va="center", fontsize=6.2, fontweight="bold", color=C_INK, zorder=6)
 
     # =================================================================
     # STAGE III: FORMULATE — Abstract Context-vs-Prior Phase Plane
@@ -273,7 +273,7 @@ def make_fig0_framework() -> None:
     ax.text(sx + sw / 2, 26.7,
             r"$\mathbf{\Lambda(L)=\Lambda_0\left(1+(L/L_c)^\gamma\right)^{-\beta_{\mathrm{eff}}}\gtrless 1}$",
             ha="center", va="center", fontsize=8.7, fontweight="bold", color=C_INK, zorder=4)
-    ax.text(sx + sw / 2, 24.15, "Context-to-Prior Weight Ratio  (Prior = 1)",
+    ax.text(sx + sw / 2, 24.15, "Step-0 Next-Token Odds Proxy",
             ha="center", va="center", fontsize=6.7, fontweight="bold", color="#B45309", zorder=4)
 
     # Abstract Dual-Phase Plane (pure flat vector schematic, NO noisy axes!)
@@ -319,10 +319,10 @@ def make_fig0_framework() -> None:
     ax.text(cx_cross + 1.1, ymid + 1.15, "Λ = 1", ha="left", va="center", fontsize=7.6, fontweight="bold", color="#B45309", zorder=7)
     ax.text(px + pw - 0.9, py + 0.9, "L →", ha="right", va="bottom", fontsize=7.4, fontweight="bold", color=C_GRAY, zorder=6)
 
-    # Bottom takeaway: Sparse Gumbel invariance
+    # Bottom takeaway: Post-hoc Sparse probe
     _rbox(ax, sx + 1.1, 1.5, sw - 2.2, 3.6, fc="#FEF3C7", ec=C_14B, lw=1.0, r=0.55, z=3)
-    ax.text(sx + sw / 2, 3.3, "Sparse QSA: Gumbel Invariant", ha="center", va="center",
-            fontsize=7.9, fontweight="bold", color="#92400E", zorder=4)
+    ax.text(sx + sw / 2, 3.3, "Post-Hoc QSA: Z(L) Preserved", ha="center", va="center",
+            fontsize=7.6, fontweight="bold", color="#92400E", zorder=4)
 
     # =================================================================
     # STAGE IV: CONTROL — Minimalist Bidirectional Residual Switch
@@ -333,12 +333,12 @@ def make_fig0_framework() -> None:
     # Central vertical residual axis + pivot toggle knob
     ax.plot([xm, xm], [6.4, 28.0], color="#CBD5E1", lw=3.0, solid_capstyle="round", zorder=2)
 
-    # Upward Cure Branch (Emerald)
+    # Upward Mitigation Branch (Emerald)
     _bezier_arrow(ax, [(xm, 17.4), (xm, 19.2), (xm, 20.4), (xm, 21.8)], C_GRN, lw=3.4, z=4, head=True)
     _rbox(ax, sx + 1.2, 22.3, sw - 2.4, 6.6, fc="#ECFDF5", ec=C_GRN, lw=1.5, r=0.8, z=5)
-    ax.text(xm, 26.85, "− v_MLP   Restore", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#047857", zorder=6)
-    ax.text(xm, 24.15, "Zero-Prompt Cure\n0-Shot Fact → Format", ha="center", va="center",
-            fontsize=7.3, fontweight="bold", color=C_INK, zorder=6)
+    ax.text(xm, 26.85, "− v_MLP   Mitigate", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#047857", zorder=6)
+    ax.text(xm, 24.15, "Zero-Prompt Format Fix\n4 Ckpts · 3-Seed · N=49", ha="center", va="center",
+            fontsize=6.9, fontweight="bold", color=C_INK, zorder=6)
 
     # Central Toggle Knob (Signature visual focal point!)
     _rbox(ax, xm - 4.9, 15.2, 9.8, 3.6, fc=C_INK, ec=C_7B, lw=1.5, r=1.4, z=6)
@@ -348,15 +348,169 @@ def make_fig0_framework() -> None:
     _bezier_arrow(ax, [(xm, 15.2), (xm, 13.8), (xm, 13.0), (xm, 12.1)], C_RED, lw=3.4, z=4, head=True)
     _rbox(ax, sx + 1.2, 5.9, sw - 2.4, 5.8, fc="#FEF2F2", ec=C_RED, lw=1.5, r=0.8, z=5)
     ax.text(xm, 9.9, "+ v_MLP   Induce", ha="center", va="center", fontsize=8.8, fontweight="bold", color=C_RED, zorder=6)
-    ax.text(xm, 7.45, "Short-Context Cliff\nBidirectional Sufficiency", ha="center", va="center",
-            fontsize=7.2, fontweight="bold", color=C_INK, zorder=6)
+    ax.text(xm, 7.45, "Short-Context Cliff\n(7B & Gemma-2)", ha="center", va="center",
+            fontsize=7.1, fontweight="bold", color=C_INK, zorder=6)
 
     # Bottom falsifiability pill
     _rbox(ax, sx + 1.2, 1.5, sw - 2.4, 3.2, fc="#EFF6FF", ec=C_LLAMA, lw=1.0, r=0.55, z=3)
-    ax.text(xm, 3.1, "Llama Null · 14B Rank-1 Cap", ha="center", va="center",
-            fontsize=7.6, fontweight="bold", color="#1D4ED8", zorder=4)
+    ax.text(xm, 3.1, "Nulls: Llama · G3 · 14B", ha="center", va="center",
+            fontsize=7.5, fontweight="bold", color="#1D4ED8", zorder=4)
 
     save_fig(fig, "fig0_framework", bold_ticks=False)
+
+
+def make_fig0_framework_emnlp() -> None:
+    """Converged 3-stage flat-vector overview tailored to the 8-page EMNLP/ARR edition."""
+    from matplotlib.patches import Circle
+
+    fig = plt.figure(figsize=(10.6, 3.35), facecolor="white")
+    ax = fig.add_axes([0.004, 0.01, 0.992, 0.98])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 35.2)
+    ax.axis("off")
+
+    # 3 spacious, balanced stage cards matching Sections 3, 4, and 5
+    stages = [
+        (0.6, 28.4, "I.  Isolate  (§3)", "Evidence-Locked Format Decoupling", C_7B),
+        (31.4, 39.2, "II.  Dissect  (§4)", "TET v2.0 Conditional Attribution (30k)", C_LLAMA),
+        (73.0, 26.4, "III.  Control  (§5)", "Zero-Prompt Decode-Time Steering", C_GRN),
+    ]
+    for sx, sw, verb, sub, col in stages:
+        _rbox(ax, sx, 0.6, sw, 29.4, fc="#F8FAFC", ec="#CBD5E1", lw=1.15, r=0.95, z=1)
+        _rbox(ax, sx, 30.7, sw, 3.9, fc=col, ec=col, lw=0.0, r=0.85, z=2)
+        ax.text(sx + sw / 2, 33.25, verb, ha="center", va="center",
+                fontsize=10.4, fontweight="bold", color="white", zorder=3)
+        ax.text(sx + sw / 2, 31.50, sub, ha="center", va="center",
+                fontsize=7.5, fontweight="bold", color="#F8FAFC", alpha=0.94, zorder=3)
+
+    # Inter-stage progression arrows
+    for cx in [30.2, 71.8]:
+        ax.annotate("", xy=(cx + 0.85, 32.65), xytext=(cx - 0.85, 32.65),
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.55,head_width=0.40",
+                                    color=C_05B, lw=2.4), zorder=4)
+
+    # =================================================================
+    # STAGE I: ISOLATE (§3) — Locked Evidence & Behavioral Paradox
+    # =================================================================
+    sx, sw = 0.6, 28.4
+    ax.text(sx + 1.3, 28.5, "Short (512)", ha="left", va="center", fontsize=7.8, fontweight="bold", color=C_GRAY)
+    y_sh = 25.3
+    for bx, bw, bcol, blbl in [
+        (sx + 1.3, 4.0, C_LLAMA, "Sys"),
+        (sx + 5.6, 5.6, C_GRN, "Evid."),
+        (sx + 11.5, 2.8, C_INK, "Q"),
+    ]:
+        _rbox(ax, bx, y_sh, bw, 2.35, fc=bcol, ec="white", lw=0.6, r=0.4, z=3)
+        ax.text(bx + bw / 2, y_sh + 1.18, blbl, ha="center", va="center", fontsize=7.5, fontweight="bold", color="white", zorder=4)
+
+    y_lg = 21.1
+    for bx, bw, bcol, blbl, tc in [
+        (sx + 1.3, 4.0, C_LLAMA, "Sys", "white"),
+        (sx + 5.6, 5.6, C_GRN, "Evid.", "white"),
+        (sx + 11.5, 12.6, "#FCA5A5", "Distractors   L ↑", C_INK),
+        (sx + 24.4, 2.6, C_INK, "Q", "white"),
+    ]:
+        _rbox(ax, bx, y_lg, bw, 2.35, fc=bcol, ec="white", lw=0.6, r=0.4, z=3)
+        ax.text(bx + bw / 2, y_lg + 1.18, blbl, ha="center", va="center", fontsize=7.4, fontweight="bold", color=tc, zorder=4)
+    ax.text(sx + 1.3, 19.6, "Long (30k) — Locked Gold Evidence", ha="left", va="center", fontsize=7.4, fontweight="bold", color=C_RED)
+    ax.plot([sx + 5.6, sx + 5.6], [y_lg + 2.4, y_sh - 0.05], color=C_GRN, lw=1.25, ls=":", zorder=2)
+    ax.plot([sx + 11.2, sx + 11.2], [y_lg + 2.4, y_sh - 0.05], color=C_GRN, lw=1.25, ls=":", zorder=2)
+
+    # Diverging Curves Panel
+    _rbox(ax, sx + 1.3, 5.8, sw - 2.6, 12.6, fc="white", ec="#E2E8F0", lw=1.0, r=0.65, z=2)
+    ax.text(sx + sw / 2, 17.0, "Behavioral Paradox (cap256)", ha="center", va="center",
+            fontsize=8.2, fontweight="bold", color=C_INK, zorder=3)
+    ox, oy = sx + 3.4, 13.5
+    ax.add_patch(Circle((ox, oy), 0.45, facecolor=C_INK, edgecolor="white", lw=0.8, zorder=6))
+    _bezier_arrow(ax, [(ox, oy), (ox + 7.5, oy + 0.6), (ox + 15.0, oy + 0.6), (ox + 21.2, oy + 0.2)],
+                  C_GRN, lw=3.2, z=4, head=True)
+    _bezier_arrow(ax, [(ox, oy), (ox + 8.5, oy - 0.1), (ox + 14.5, oy - 2.2), (ox + 21.2, oy - 6.0)],
+                  C_7B, lw=3.4, z=5, head=True)
+    ax.text(ox + 12.2, oy + 1.65, "High Raw Overlap (81–90%)", ha="center", va="center",
+            fontsize=7.9, fontweight="bold", color=C_GRN, zorder=6)
+    ax.text(ox + 8.2, oy - 4.95, "Token-F1 Format Cliff\n(2×–4× Templated Drift)", ha="center", va="center",
+            fontsize=7.4, fontweight="bold", color=C_7B, zorder=6)
+
+    _rbox(ax, sx + 1.3, 1.5, sw - 2.6, 3.2, fc="#F5F3FF", ec=C_7B, lw=1.0, r=0.55, z=3)
+    ax.text(sx + sw / 2, 3.1, "Decouple Raw Overlap vs. Format", ha="center", va="center",
+            fontsize=8.0, fontweight="bold", color=C_7B, zorder=4)
+
+    # =================================================================
+    # STAGE II: DISSECT (§4) — Three-Pattern Residual Fork (Centerpiece)
+    # =================================================================
+    sx, sw = 31.4, 39.2
+    _rbox(ax, sx + 1.2, 14.5, sw - 2.4, 8.8, fc="#F5F3FF", ec="#E9D5FF", lw=0.8, r=0.6, alpha=0.65, z=2)
+    ax.text(sx + 1.7, 22.4, "Mid /\nLate", ha="left", va="top", fontsize=7.2, fontweight="bold", color="#7E22CE", alpha=0.85, zorder=3)
+    ax.text(sx + 1.7, 13.6, "Early", ha="left", va="top", fontsize=7.2, fontweight="bold", color=C_05B, alpha=0.85, zorder=3)
+
+    _rbox(ax, sx + 1.2, 1.5, sw - 2.4, 3.6, fc="#DBEAFE", ec=C_LLAMA, lw=1.2, r=0.6, z=3)
+    ax.text(sx + sw / 2, 3.3, "Universal System-Attention Dilution   (All Families)",
+            ha="center", va="center", fontsize=8.4, fontweight="bold", color="#1E3A8A", zorder=4)
+
+    # Lane 1 (Teal): Pattern I — Anchored
+    x1 = sx + 8.0
+    _bezier_arrow(ax, [(x1, 5.2), (x1, 12.0), (x1, 19.0), (x1, 24.4)], C_3B, lw=3.4, z=4, head=True)
+    ax.add_patch(Circle((x1, 15.8), 0.78, facecolor="#CCFBF1", edgecolor=C_3B, lw=1.6, zorder=5))
+    ax.text(x1 + 1.25, 15.8, "Anchor", ha="left", va="center", fontsize=7.6, fontweight="bold", color="#0F766E", zorder=6)
+    _rbox(ax, x1 - 5.3, 24.9, 10.6, 4.1, fc="#F0FDFA", ec=C_3B, lw=1.2, r=0.6, z=5)
+    ax.text(x1, 27.7, "Pattern I", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#0F766E", zorder=6)
+    ax.text(x1, 26.0, "Anchored (3B · G3)", ha="center", va="center", fontsize=7.2, fontweight="bold", color=C_INK, zorder=6)
+
+    # Lane 2 (Cobalt): Pattern II — U-Shaped Cosine Recovery
+    x2 = sx + 20.0
+    _bezier_arrow(ax, [(x2, 5.2), (x2 - 5.5, 11.2), (x2 - 4.8, 19.2), (x2, 24.4)], C_LLAMA, lw=3.5, z=4, head=True)
+    _rbox(ax, x2 - 6.0, 17.7, 10.8, 3.1, fc="#DBEAFE", ec=C_LLAMA, lw=1.1, r=0.5, z=5)
+    ax.text(x2 - 0.6, 19.25, "U-Cosine Recovery", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2 - 1.1, 10.6, "Early\nDip", ha="center", va="center", fontsize=7.4, fontweight="bold", color=C_LLAMA, zorder=6)
+    _rbox(ax, x2 - 5.5, 24.9, 11.0, 4.1, fc="#EFF6FF", ec=C_LLAMA, lw=1.2, r=0.6, z=5)
+    ax.text(x2, 27.7, "Pattern II", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#1D4ED8", zorder=6)
+    ax.text(x2, 26.0, "0% Boil (Llama-3.1)", ha="center", va="center", fontsize=7.2, fontweight="bold", color=C_INK, zorder=6)
+
+    # Lane 3 (Violet -> Crimson): Pattern III — Opposing MLP Shifts
+    x3 = sx + 32.3
+    _bezier_arrow(ax, [(x3, 5.2), (x3, 10.5), (x3, 13.5), (x3, 16.0)], C_7B, lw=3.4, z=4, head=False)
+    _bezier_arrow(ax, [(x3, 21.1), (x3, 22.3), (x3, 23.4), (x3, 24.4)], C_RED, lw=3.5, z=4, head=True)
+    _rbox(ax, x3 - 5.4, 15.9, 10.8, 5.1, fc=C_7B, ec=C_RED, lw=1.6, r=0.75, z=5)
+    ax.text(x3, 19.3, "OPPOSING", ha="center", va="center", fontsize=8.3, fontweight="bold", color="white", zorder=6)
+    ax.text(x3, 17.35, "MLP SHIFTS", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#FDE68A", zorder=6)
+    ax.text(x3, 11.3, "Dilution / Eviction\n⇒ M_net ↑", ha="center", va="center", fontsize=7.1, fontweight="bold", color=C_RED,
+            bbox=dict(boxstyle="round,pad=0.25", fc="#FEF2F2", ec=C_RED, lw=0.85), zorder=5)
+    _rbox(ax, x3 - 5.6, 24.9, 11.2, 4.1, fc="#FEF2F2", ec=C_RED, lw=1.25, r=0.6, z=5)
+    ax.text(x3, 27.7, "Pattern III", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C_RED, zorder=6)
+    ax.text(x3, 26.0, "Q2.5 · Q3 · GLM · G2", ha="center", va="center", fontsize=7.0, fontweight="bold", color=C_INK, zorder=6)
+
+    # =================================================================
+    # STAGE III: CONTROL (§5) — Heterogeneous Decode-Time Format Handle
+    # =================================================================
+    sx, sw = 73.0, 26.4
+    xm = sx + sw / 2
+
+    ax.plot([xm, xm], [6.4, 28.0], color="#CBD5E1", lw=3.2, solid_capstyle="round", zorder=2)
+
+    # Upward Mitigation Branch
+    _bezier_arrow(ax, [(xm, 17.5), (xm, 19.2), (xm, 20.5), (xm, 21.8)], C_GRN, lw=3.5, z=4, head=True)
+    _rbox(ax, sx + 1.4, 22.3, sw - 2.8, 6.7, fc="#ECFDF5", ec=C_GRN, lw=1.5, r=0.8, z=5)
+    ax.text(xm, 27.05, "− v_MLP   Mitigate", ha="center", va="center", fontsize=9.0, fontweight="bold", color="#047857", zorder=6)
+    ax.text(xm, 24.25, "F1↑ / Boil↓ across 4 Ckpts\nGreedy · 3-Seed · Clean N=49", ha="center", va="center",
+            fontsize=7.3, fontweight="bold", color=C_INK, zorder=6)
+
+    # Central Toggle Pill
+    _rbox(ax, xm - 9.2, 15.1, 18.4, 3.7, fc=C_INK, ec=C_7B, lw=1.5, r=1.4, z=6)
+    ax.text(xm, 16.95, "± v_MLP  (Decode-Only)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white", zorder=7)
+
+    # Downward Reverse Branch
+    _bezier_arrow(ax, [(xm, 15.1), (xm, 13.8), (xm, 12.9), (xm, 12.1)], C_RED, lw=3.5, z=4, head=True)
+    _rbox(ax, sx + 1.4, 5.9, sw - 2.8, 5.8, fc="#FEF2F2", ec=C_RED, lw=1.5, r=0.8, z=5)
+    ax.text(xm, 9.95, "+ v_MLP   Induce", ha="center", va="center", fontsize=9.0, fontweight="bold", color=C_RED, zorder=6)
+    ax.text(xm, 7.45, "Short-Context Reverse Cliff\n(Qwen2.5-7B & Gemma-2)", ha="center", va="center",
+            fontsize=7.2, fontweight="bold", color=C_INK, zorder=6)
+
+    # Bottom Boundary Pill
+    _rbox(ax, sx + 1.4, 1.5, sw - 2.8, 3.2, fc="#EFF6FF", ec=C_LLAMA, lw=1.0, r=0.55, z=3)
+    ax.text(xm, 3.1, "Nulls: Llama · G3 (Late) · Locked 14B", ha="center", va="center",
+            fontsize=7.4, fontweight="bold", color="#1D4ED8", zorder=4)
+
+    save_fig(fig, "fig0_framework_emnlp", bold_ticks=False)
 
 
 def fit_lse(L_arr: np.ndarray, y_arr: np.ndarray, gamma: float = 2.0):
@@ -1005,6 +1159,7 @@ def make_fig7() -> None:
 
 if __name__ == "__main__":
     make_fig0_framework()
+    make_fig0_framework_emnlp()
     make_fig1()
     make_fig2()
     make_fig3()
@@ -1012,4 +1167,4 @@ if __name__ == "__main__":
     make_fig5()
     make_fig6()
     make_fig7()
-    print("ALL 8 FIGURES GENERATED SUCCESSFULLY.")
+    print("ALL 9 FIGURES GENERATED SUCCESSFULLY.")

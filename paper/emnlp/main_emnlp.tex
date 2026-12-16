@@ -86,7 +86,7 @@ Across \textbf{33,642 controlled BF16 runs} spanning ten checkpoints across four
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig0_framework.pdf}
+\includegraphics[width=0.84\textwidth]{figures/fig0_framework_emnlp.pdf}
 \caption{\textbf{Overview of the Controlled Stress-Test, Conditional Attribution, and Decode-Time Steering Pipeline (33,642 Runs across 10 Checkpoints, 4 Families, 2024--2025).} \textbf{(1)~Behavior (\S\ref{sec:act1}):} Locking verified evidence $E_q$ separates high \texttt{cap256} raw-output token overlap ($90.1\%$ \texttt{Full Recall}) from verbosity-driven Token-F1 collapse ($24.7\%$). \textbf{(2)~Attribution (\S\ref{sec:act2}):} Under Softmax dilution, checkpoints split into anchored (\texttt{3B}/\texttt{Gemma-3}), U-shaped cosine recovery (\texttt{Llama-3.1-8B}), and growing opposing MLP logit shifts (\texttt{Qwen2.5-7B/14B}, \texttt{Qwen3-8B}, \texttt{GLM-4-9B}, \texttt{Gemma-2-9B}). \textbf{(3)~Steering (\S\ref{sec:act4}):} Depth-matched 1D MLP steering provides an effective (non-unique) decode-time format handle with heterogeneous cross-checkpoint effects and explicit nulls on \texttt{Llama-3.1-8B}, \texttt{Gemma-3-12B}, and locked \texttt{14B}. Auxiliary scaling ansatz, sparse probes, and exploratory \texttt{D4} probe appear in Appendices~\ref{app:act3_ext}, \ref{app:sparse}, and \ref{app:d4}.}
 \label{fig:framework}
 \end{figure*}
