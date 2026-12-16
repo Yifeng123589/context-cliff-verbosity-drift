@@ -1,84 +1,38 @@
-\documentclass[10pt,a4paper,twocolumn]{article}
+\documentclass[11pt]{article}
 
-% Double-blind EMNLP / ACL ARR 8-page submission edition
-\newif\ifanonymous
-\anonymoustrue
-
-\usepackage[top=0.60in,bottom=0.62in,left=0.60in,right=0.60in,columnsep=0.22in]{geometry}
+% Official ACL / ARR double-blind review template (unmodified)
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{graphicx}
-\usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{float}
-\usepackage[round,authoryear]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
 \graphicspath{{../}}
+\setlist[itemize]{leftmargin=1.05em,itemsep=0.5pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.15em,itemsep=0.5pt,topsep=1.5pt}
 
-\setlist[itemize]{leftmargin=1.10em,itemsep=0.6pt,topsep=1.5pt}
-\setlist[enumerate]{leftmargin=1.20em,itemsep=0.6pt,topsep=1.5pt}
+\title{After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Decode-Time Steering in Long-Context QA}
 
-\makeatletter
-\setlength{\@fptop}{0pt}
-\setlength{\@fpsep}{8pt}
-\setlength{\@fpbot}{0pt plus 1fil}
-\setlength{\@dblfptop}{0pt}
-\setlength{\@dblfpsep}{8pt}
-\setlength{\@dblfpbot}{0pt plus 1fil}
-\makeatother
-\setcounter{topnumber}{4}
-\setcounter{dbltopnumber}{4}
-\renewcommand{\topfraction}{0.92}
-\renewcommand{\dbltopfraction}{0.95}
-\renewcommand{\textfraction}{0.05}
-\renewcommand{\floatpagefraction}{0.75}
-\renewcommand{\dblfloatpagefraction}{0.75}
-\setlength{\dbltextfloatsep}{5pt plus 1.5pt minus 1.5pt}
-\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
-\setlength{\abovecaptionskip}{2.5pt}
-\setlength{\belowcaptionskip}{1.0pt}
-\linespread{0.94}
-
-\title{\textbf{\Large After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Decode-Time Steering in Long-Context QA}}
-
-\author{
-  \textbf{Anonymous ARR / EMNLP Submission} \\
-  Under double-blind review
-}
-
-\date{}
+\author{Anonymous ARR Submission}
 
 \begin{document}
-
-\twocolumn[
-\begin{@twocolumnfalse}
 \maketitle
-\vspace{-1.4em}
-\begin{center}
-\begin{minipage}{0.95\textwidth}
-\small
-\noindent\textbf{Abstract.}
-Long-context LLMs often suffer sharp Token-F1 drops on question answering inside their native windows. Standard evaluations conflate retrieval loss with output verbosity drift, while accounts based solely on \emph{attention dilution} cannot explain why faster-diluting models stay concise or how format can be controlled at decode time without prompt edits.
 
-Across \textbf{33,642 controlled BF16 runs} spanning ten checkpoints across four families (Qwen2.5/3, Llama-3.1, Gemma-2/3, GLM-4; 28,088 per-item JSONLs archived) under greedy and three-seed sampling on evidence-locked QA ($\le 30\text{k}$), we establish three core findings:
+\begin{abstract}
+Long-context LLMs often suffer sharp Token-F1 drops on question answering inside their native windows. Standard evaluations conflate retrieval loss with output verbosity drift, while accounts based solely on \emph{attention dilution} cannot explain why faster-diluting models stay concise or how format can be controlled at decode time without prompt edits.
+Across \textbf{33,642 controlled BF16 runs} (33,562 unique) spanning ten checkpoints across four families (Qwen2.5 and Qwen3, Llama-3.1, Gemma-2/3, GLM-4; 28,088 per-item JSONLs archived) under greedy and three-seed sampling on evidence-locked QA ($\le 30\text{k}$), we establish three core findings:
 \textbf{(1)}~Under locked evidence, steep Token-F1 drops (e.g., \texttt{Qwen2.5-7B} $68.6\%{\to}24.7\%$) co-occur with $81\%$--$90\%$ uncapped raw-output token overlap and templated replies, while tail-prompt re-anchoring trades recall for precision.
 \textbf{(2)}~Frozen-RMSNorm attribution (\textbf{Track-Every-Token, TET v2.0}) shows steeper system-attention dilution on \texttt{Llama-3.1-8B} co-occurs with zero boilerplate and late cosine recovery, whereas collapsing checkpoints exhibit growing opposing MLP logit shifts.
-\textbf{(3)}~Decoding-only 1D MLP steering provides an effective, non-unique format handle with heterogeneous effects---lifting F1 (e.g., \texttt{7B} $+13.43$pt, \texttt{Qwen3-8B} $+9.20$pt) or cutting boilerplate across four checkpoints (persisting under sampling and deduplicated splits) and inducing reverse cliffs on two---while forward F1 effects are undetected on \texttt{Llama-3.1-8B}, late-MLP \texttt{Gemma-3-12B}, and locked \texttt{Qwen2.5-14B} mid-MLP. Auxiliary scaling-ansatz, post-hoc sparse-attention, and counterfactual lexical probes appear in the Appendix.
-
-\vspace{0.25em}
-\noindent\textbf{Code \& Data:} Anonymized code and 28,088 per-item JSONL archive provided in supplementary material.
-\end{minipage}
-\end{center}
-\vspace{0.4em}
-\end{@twocolumnfalse}
-]
+\textbf{(3)}~Decoding-only 1D MLP steering provides an effective, non-unique format handle with heterogeneous effects---lifting F1 (e.g., \texttt{7B} $+13.43$pt, \texttt{Qwen3-8B} $+9.20$pt) or cutting boilerplate across four greedy checkpoints (persisting under sampling and deduplicated splits on \texttt{Qwen2.5-7B}, \texttt{Qwen3-8B}, and \texttt{Gemma-2-9B} boilerplate) and inducing reverse cliffs on two---while forward F1 effects are undetected on \texttt{Llama-3.1-8B}, late-MLP \texttt{Gemma-3-12B}, and locked \texttt{Qwen2.5-14B} mid-MLP. Auxiliary scaling-ansatz, post-hoc sparse-attention, and counterfactual lexical probes appear in the Appendix.
+\end{abstract}
 
 % ==============================================================================
 \section{Introduction}
@@ -86,20 +40,18 @@ Across \textbf{33,642 controlled BF16 runs} spanning ten checkpoints across four
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig0_framework_emnlp.pdf}
+\includegraphics[width=0.96\textwidth]{figures/fig0_framework_emnlp.pdf}
 \caption{\textbf{Overview of the Controlled Stress-Test, Conditional Attribution, and Decode-Time Steering Pipeline (33,642 Runs across 10 Checkpoints, 4 Families, 2024--2025).} \textbf{(1)~Behavior (\S\ref{sec:act1}):} Locking verified evidence $E_q$ separates high \texttt{cap256} raw-output token overlap ($90.1\%$ \texttt{Full Recall}) from verbosity-driven Token-F1 collapse ($24.7\%$). \textbf{(2)~Attribution (\S\ref{sec:act2}):} Under Softmax dilution, checkpoints split into anchored (\texttt{3B}/\texttt{Gemma-3}), U-shaped cosine recovery (\texttt{Llama-3.1-8B}), and growing opposing MLP logit shifts (\texttt{Qwen2.5-7B/14B}, \texttt{Qwen3-8B}, \texttt{GLM-4-9B}, \texttt{Gemma-2-9B}). \textbf{(3)~Steering (\S\ref{sec:act4}):} Depth-matched 1D MLP steering provides an effective (non-unique) decode-time format handle with heterogeneous cross-checkpoint effects and explicit nulls on \texttt{Llama-3.1-8B}, \texttt{Gemma-3-12B}, and locked \texttt{14B}. Auxiliary scaling ansatz, sparse probes, and exploratory \texttt{D4} probe appear in Appendices~\ref{app:act3_ext}, \ref{app:sparse}, and \ref{app:d4}.}
 \label{fig:framework}
 \end{figure*}
 
-Open-weight LLMs advertise 32k--128k context windows \citep{su2024roformer,peng2024yarn,qwen2024qwen25,dubey2024llama3}, yet extractive QA performance often drops abruptly well inside trained lengths \citep{liu2024lost,bai2024longbench,hsieh2024ruler,modarressi2025nolima}. Current analyses face two gaps. At the \textbf{evaluation level}, RAG sweeps \citep{lewis2020rag} entangle retrieval coverage $R(B)$ with reading decay, while Token-F1 \citep{bai2024longbench} conflates missing gold tokens with \emph{output verbosity drift}---a shift from terse phrases to multi-sentence boilerplate preambles. On an evidence-locked subset of \texttt{MultiFieldQA-zh} (\texttt{D2}), 30k Token-F1 ranks \texttt{Qwen2.5-7B} ($24.7\%$) and \texttt{14B} ($39.0\%$) far below \texttt{Qwen2.5-3B} ($52.3\%$) and \texttt{Meta-Llama-3.1-8B} ($60.5\%$), inverting raw-output gold-token overlap (\texttt{Full Recall}: $90.1\%/81.3\%$ vs.\ $55.5\%/75.7\%$).
-
-At the \textbf{mechanistic and intervention levels}, prior studies isolate retrieval heads \citep{wu2025retrieval}, hard-distractor Softmax dilution where temperature scaling fails \citep{gao2026firstdrop}, and short-context ($\le 2\text{k}$) conflict subspaces \citep{minder2025knob,tighidet2025entropy}. However, attention dilution alone cannot explain why \texttt{Meta-Llama-3.1-8B} retains barely half as much system attention as \texttt{Qwen2.5-7B} at 16k--30k while maintaining \textbf{zero} boilerplate drift. We investigate three focused questions: \textbf{RQ1} (how much of the 30k Token-F1 cliff reflects verbosity drift vs.\ raw overlap loss), \textbf{RQ2} (how conditional Attention and MLP logit contributions diverge across collapsing vs.\ resilient checkpoints), and \textbf{RQ3} (to what extent decoding-only 1D MLP steering controls output format across families, generations, and stochastic sampling---and where it fails).
+Open-weight LLMs advertise 32k--128k windows \citep{su2024roformer,peng2024yarn,qwen2024qwen25,dubey2024llama3}, yet extractive QA scores often plunge well inside trained lengths \citep{liu2024lost,bai2024longbench,hsieh2024ruler,modarressi2025nolima}. Existing analyses leave two gaps. At the \textbf{evaluation level}, RAG sweeps \citep{lewis2020rag} entangle retrieval coverage with reading decay, while Token-F1 conflates missing gold tokens with \emph{output verbosity drift} (terse phrases expanding into templated preambles): on evidence-locked \texttt{MultiFieldQA-zh} (\texttt{D2}), 30k Token-F1 ranks \texttt{Qwen2.5-7B} ($24.7\%$) and \texttt{14B} ($39.0\%$) below \texttt{3B} ($52.3\%$) and \texttt{Llama-3.1-8B} ($60.5\%$), inverting raw-output token overlap (\texttt{Full Recall}: $90.1\%/81.3\%$ vs.\ $55.5\%/75.7\%$). At the \textbf{mechanistic level}, retrieval-head ablations \citep{wu2025retrieval}, Softmax dilution \citep{gao2026firstdrop}, and short-context ($\le 2\text{k}$) conflict steering \citep{minder2025knob,tighidet2025entropy} do not explain why \texttt{Llama-3.1-8B} dilutes system attention further than \texttt{7B} yet keeps \textbf{0\%} boilerplate. We ask: \textbf{RQ1} how much of the 30k F1 cliff is format drift vs.\ raw overlap loss; \textbf{RQ2} how conditional Attention and MLP logit shifts diverge across families; and \textbf{RQ3} when decoding-only 1D MLP steering controls format---and where it fails.
 
 \textbf{Primary Contributions.} Across \textbf{33,642 controlled BF16 runs} (Figure~\ref{fig:framework}; 28,088 per-item JSONLs archived; Appendix~\ref{app:audit}) spanning \textbf{ten checkpoints across four families} (2024--2025):
 \begin{enumerate}
     \item \textbf{Evidence-Locked Format Decoupling (\S\ref{sec:act1}):} Across 10,568 runs, we separate verbosity-driven Token-F1 ranking inversions from uncapped raw-output token overlap ($81\%$--$90\%$) and quantify the precision--recall trade-off of tail-prompt re-anchoring (\texttt{tail\_schema}).
     \item \textbf{30k Multi-Family Conditional Attribution (\S\ref{sec:act2}):} Using hybrid frozen-RMSNorm Direct Logit Attribution (\textbf{TET v2.0}, $0.022$--$0.071$ mean closure across seven audited checkpoints), we show steeper system-attention dilution on \texttt{Llama-3.1-8B} co-occurs with U-shaped cosine recovery and $0\%$ boilerplate, whereas collapsing checkpoints exhibit growing opposing MLP logit shifts.
-    \item \textbf{Heterogeneous Decode-Time Steering \& Explicit Nulls (\S\ref{sec:act4}):} Across 15,120 greedy and 4,320 3-seed sampling runs, we show decoding-only 1D MLP steering acts as an effective (non-unique) format handle in four Pattern-III checkpoints (robust to clean+dedup $N{=}49$ splits), reverses cliffs in two, shifts layer locus in deeper 40L--48L models, and yields undetected forward F1 effects on \texttt{Llama-3.1-8B}, late-MLP \texttt{Gemma-3-12B}, and locked \texttt{Qwen2.5-14B} mid-MLP.
+    \item \textbf{Heterogeneous Decode-Time Steering \& Explicit Nulls (\S\ref{sec:act4}):} Across 15,120 greedy and 4,320 3-seed sampling runs, we show decoding-only 1D MLP steering acts as an effective (non-unique) format handle in four Pattern-III checkpoints (robust to clean+dedup $N{=}49$ splits), reverses cliffs in two, observes earlier/non-late intervention loci in deeper 40L--48L models, and yields undetected forward F1 effects on \texttt{Llama-3.1-8B}, late-MLP \texttt{Gemma-3-12B}, and locked \texttt{Qwen2.5-14B} mid-MLP.
 \end{enumerate}
 \noindent\emph{Auxiliary \& Exploratory Analyses:} To keep the main narrative focused, our white-box-calibrated scaling ansatz and out-of-sample LOO-CV audit (Appendix~\ref{app:act3_ext}), post-hoc sparse-attention probes (Appendix~\ref{app:sparse}), and exploratory \texttt{D4\_conflict} lexical probe (Appendix~\ref{app:d4}) are summarized briefly in context and presented in full in the Appendix.
 
@@ -111,19 +63,19 @@ At the \textbf{mechanistic and intervention levels}, prior studies isolate retri
 \label{sec:eval_proto}
 Standard RAG sweeps satisfy $\mathbb{E}[\text{Score}(B)] \approx R(B)\cdot\text{RCR}(B)$, entangling coverage with reading decay (preliminary $N{=}269$ audit in Appendix~\ref{app:prelim}). To isolate \textbf{post-retrieval length effects}, we condition on items containing a single verifiable gold-bearing paragraph $E_q$ within $B{=}512$ tokens (up to $750$ for two-paragraph \texttt{D1} items), pack Okapi BM25 distractors ($k_1{=}1.5, b{=}0.75$) up to $\ge 0.96B$ sorted by ascending offset (\texttt{offset\_asc}) across budgets $B \in [512, 30000]$.
 \begin{itemize}
-    \item \textbf{Core Suites (seed 42):} (1) \texttt{D1\_novel} ($N{=}16$, Chinese anti-prior original novel; zero-context $1/16$) as a drift-free control; (2) \texttt{D2\_multifieldqa\_zh} ($N{=}100$, Chinese LongBench + 30 untouched \texttt{D2[100:130]} for \texttt{14B}; 99/100 unique questions, one duplicate pair \texttt{[56,95]}); (3) \texttt{D3\_narrativeqa} \citep{kocisky2018narrativeqa} ($N{=}80$, English; 76/80 unique questions, four duplicate pairs; deduplicated checks in Appendix~\ref{app:nextgen}). Exploratory \texttt{D4\_conflict} (68/70 four-model prior-consensus lexical probe) is detailed in Appendix~\ref{app:d4}.
-    \item \textbf{Checkpoints, Metrics, \& Statistics:} Native \texttt{bfloat16} across \textbf{ten checkpoints from four families (2024--2025)}: \texttt{Qwen2.5-\{0.5B,1.5B,3B,7B,14B\}-Instruct}, \texttt{Qwen3-8B} \citep{qwen3_2025} (non-thinking), \texttt{Meta-Llama-3.1-8B-Instruct}, \texttt{GLM-4-9B-0414} \citep{glm4_2024}, \texttt{Gemma-2-9B-it} \citep{gemma2024} (8k window, soft-capping $50/30$, 1:1 $W{=}4{,}096$ SW), and \texttt{Gemma-3-12B-it} \citep{gemma3_2025} (5:1 local:global $W{=}1{,}024$). Primary sweeps use greedy decoding (\texttt{cap=36} plus \texttt{cap256} controls), supplemented by \textbf{4,320 3-seed sampling runs} ($T{=}0.7, \text{top\_}p{=}0.9$, seeds $\{101,202,303\}$; ``$\pm$'' denotes descriptive population SD [\texttt{ddof=0}]). We co-report \textbf{Token-F1} (first-line), \textbf{\texttt{Full Recall}} (raw multi-line lexical token-bag overlap---\emph{not} semantic correctness), \textbf{\texttt{SubHit}} (first-line contiguous match), generated tokens, and \textbf{\texttt{Boil\%}} (prefix heuristic; Appendix~\ref{app:audit}). Paired question \texttt{sid} is the statistical unit via two-sided paired bootstrap ($B{=}2{,}000$, floor $p{=}5{\times}10^{-4}$) with Holm--Bonferroni correction ($m{=}7$ in unified suite; $m{=}2$ on locked \texttt{14B}). Post-selection \texttt{7B} \texttt{D2[20:100]} effects are verified on clean+dedup \texttt{D2[50:100]}$\setminus\{\texttt{95}\} (N{=}49)$.
+    \item \textbf{Suites (seed 42):} \texttt{D1\_novel} ($N{=}16$, original Chinese anti-prior novel; zero-context $1/16$); \texttt{D2\_multifieldqa\_zh} ($N{=}100$ + 30 untouched \texttt{[100:130]} for \texttt{14B}; 99/100 unique, dup \texttt{[56,95]}); \texttt{D3\_narrativeqa} \citep{kocisky2018narrativeqa} ($N{=}80$, English; 76/80 unique; dedup in Appendix~\ref{app:nextgen}); exploratory \texttt{D4\_conflict} (68/70 prior-consensus) in Appendix~\ref{app:d4}.
+    \item \textbf{Models, Metrics, \& Stats:} Native \texttt{bfloat16} across \textbf{ten checkpoints / four families (2024--2025)}: \texttt{Qwen2.5} (\texttt{0.5B}--\texttt{14B}-Instruct), \texttt{Qwen3-8B} \citep{qwen3_2025} (non-thinking), \texttt{Llama-3.1-8B-Instruct}, \texttt{GLM-4-9B-0414} \citep{glm4_2024}, \texttt{Gemma-2-9B-it} \citep{gemma2024} (8k, soft-cap $50/30$, 1:1 $W{=}4{,}096$), and \texttt{Gemma-3-12B-it} \citep{gemma3_2025} (5:1 $W{=}1{,}024$). Sweeps use greedy decoding (\texttt{cap=36}/\texttt{256}) plus \textbf{4,320 3-seed sampling runs} ($T{=}0.7, p{=}0.9$, seeds $\{101,202,303\}$; ``$\pm$'' = population SD, \texttt{ddof=0}). We report \textbf{Token-F1} (first-line), \textbf{\texttt{Full Recall}} (raw multi-line lexical overlap---\emph{not} semantic truth), \textbf{\texttt{SubHit}} (first-line substring), tokens, and \textbf{\texttt{Boil\%}} (prefix heuristic; Appendix~\ref{app:audit}). Paired bootstrap ($B{=}2{,}000$, question \texttt{sid}) uses Holm--Bonferroni ($m{=}7$; $m{=}2$ on locked \texttt{14B}), with clean+dedup \texttt{D2[50:100]}$\setminus\{\texttt{95}\} (N{=}49)$ checks.
 \end{itemize}
 
 \subsection{Track-Every-Token (TET v2.0) \& Decode-Time Steering}
 \label{sec:tet}
 \label{sec:theory_formulation}
-To trace attention and per-sublayer logits up to 30k tokens without $O(T^2)$ prefill OOM across heterogeneous norms (Gemma scaled embeddings/post-norms/$(1{+}w)$ RMSNorm, GLM-4 \texttt{post\_mlp\_layernorm}), \textbf{TET v2.0} prefills tokens $0\dots T{-}2$ in chunked \texttt{sdpa} ($2{,}048$) and switches to \texttt{eager} mode at Step 0/decoding (3,634 traces). Freezing the final RMSNorm scalar $s_t$ yields conditional additive accounting (approximate accounting, not causal mediation):
+To trace attention and per-sublayer logits up to 30k tokens without $O(T^2)$ prefill OOM across heterogeneous norms (Gemma scaled embeddings/post-norms/$(1{+}w)$ RMSNorm, GLM-4 \texttt{post\_mlp\_layernorm}), \textbf{TET v2.0} prefills tokens $0\dots T{-}2$ in chunked \texttt{sdpa} ($2{,}048$) and switches to \texttt{eager} mode at Step 0/decoding (3,634 runs/traces). Freezing the final RMSNorm scalar $s_t$ yields conditional additive accounting (approximate accounting, not causal mediation):
 \begin{equation}
-\text{logit}(v) = \Delta_{\text{emb}}(v) + \sum_{\ell=1}^{L_{\text{net}}} \Delta_{\text{attn},\ell}(v) + \sum_{\ell=1}^{L_{\text{net}}} \Delta_{\text{mlp},\ell}(v).
+\small \text{logit}(v) = \Delta_{\text{emb}}(v) + \!\sum_{\ell=1}^{L_{\text{net}}}\!\Delta_{\text{attn},\ell}(v) + \!\sum_{\ell=1}^{L_{\text{net}}}\!\Delta_{\text{mlp},\ell}(v).
 \label{eq:dla_raw}
 \end{equation}
-Audited across \textbf{seven checkpoints from four families}, mean/max closure residual against model logits is $0.022/0.064$ (\texttt{GLM-4}), $0.037$--$0.053/0.207$ (\texttt{Qwen2.5-7B}), $0.039/0.100$ (\texttt{Llama-3.1-8B}), $0.039/0.112$ (\texttt{Gemma-3-12B}), $0.044$--$0.045/0.118$ (\texttt{Gemma-2-9B}; \texttt{D4} provisional fixed-10, \texttt{D2} 60-run raw JSONL), $0.051/0.133$ (\texttt{Qwen3-8B}), and $0.071/0.202$ (\texttt{Qwen2.5-3B}; \texttt{14B} unlogged). At Step 0 we contrast \texttt{gold\_tok0} ($y_{\mathrm{ctx}}$) against top boilerplate opener \texttt{boiler\_top} ($y_{\mathrm{prior}}$), defining $z_{\mathrm{exact}}{\equiv}\ln[P(y_{\mathrm{ctx}})/P(y_{\mathrm{prior}})]$, total Attention $A_{\mathrm{net}}$, opposing MLP $M_{\mathrm{net}}$, and \texttt{s0\_MLP\_Tk}${\equiv}(M_{\mathrm{net}}{-}A_{\mathrm{net}})/(|M_{\mathrm{net}}|{+}|A_{\mathrm{net}}|)$, while resampling \texttt{24L}--\texttt{48L} onto 10 depth bins and tagging prefix sinks (\texttt{bos\_sink}, \texttt{system}, \texttt{evidence}, \texttt{distractor}, \texttt{question}, \texttt{tail\_instr}).
+Across \textbf{seven audited checkpoints} (Table~\ref{tab:evidence_tier}), mean/max closure residual is $0.022$--$0.071$ / $\le 0.207$ logits (\texttt{Gemma-2} \texttt{D4} provisional fixed-10, \texttt{D2} raw JSONL $0.045/0.117$; \texttt{14B} unlogged). At Step 0 we contrast \texttt{gold\_tok0} ($y_{\mathrm{ctx}}$) vs.\ top boilerplate opener \texttt{boiler\_top} ($y_{\mathrm{prior}}$), defining $z_{\mathrm{exact}}{\equiv}\ln[P(y_{\mathrm{ctx}})/P(y_{\mathrm{prior}})]$, Attention $A_{\mathrm{net}}$, opposing MLP $M_{\mathrm{net}}$, and \texttt{s0\_MLP\_Tk}${\equiv}(M_{\mathrm{net}}{-}A_{\mathrm{net}})/(|M_{\mathrm{net}}|{+}|A_{\mathrm{net}}|)$ across 10 depth bins and six prompt zones (\texttt{bos\_sink}, \texttt{system}, \texttt{evidence}, \texttt{distractor}, \texttt{question}, \texttt{tail\_instr}).
 
 \textbf{Decode-Time 1D MLP Steering.} We fit mean Step-0 MLP drift vectors strictly on \texttt{D2[0:20]} baseline ($\Delta m_\ell^{\text{len}}{\equiv}\mathbb{E}[m_\ell^{(L_{\text{long}})}-m_\ell^{(512)}]$, plus fixed-length $\Delta m_\ell^{\text{arm}}$ on \texttt{D3@30k}) and intervene \emph{only} during decoding on held-out items without prompt or KV-cache edits, paired with off-locus MLP, same-layer Attention, norm-matched random controls, negative-control checkpoints, locked \texttt{14B} testing, and 3-seed sampling (paradigm scope comparison in Table~\ref{tab:method_compare}, Appendix~\ref{app:prelim}).
 
@@ -133,14 +85,14 @@ Audited across \textbf{seven checkpoints from four families}, mean/max closure r
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.72\textwidth]{figures/fig1_act1_overview.pdf}
+\includegraphics[width=0.86\textwidth]{figures/fig1_act1_overview.pdf}
 \caption{\textbf{Controlled Behavioral Decomposition (\S\ref{sec:act1}).} (a) Four-scale \texttt{D2\_multifieldqa\_zh} decomposition ($N{=}100$): \texttt{Qwen2.5-7B} raw Token-Recall ($68.2\%$ @30k) and first-line \texttt{SubHit} ($44.0\%$) stay high past 7.5k while Official Token-F1 plunges below \texttt{3B}. (b) Fixed-$\text{RCR}_0$ Log-Logistic curves fit F1 retention better than log-linear decay on both \texttt{3B} ($R^2{=}0.957$) and \texttt{7B} ($0.973$). (c) Cross-scale and cross-family 30k Token-F1 ranking inversion on \texttt{D2} ($N{=}100$): naive F1 ranks \texttt{7B} last ($24.7\%$) even while its raw-output overlap (\texttt{Full Recall}) is highest ($90.1\%$); \texttt{tail\_schema} lifts F1 ($64.4\%$) while lowering \texttt{Full Recall} to $63.9\%$. ($^*$\texttt{3B} shows \texttt{cap=36} Recall; no drift.)}
 \label{fig:act1_overview}
 \end{figure*}
 
 Across $7{,}448$ four-scale controlled-evidence inferences (Figure~\ref{fig:act1_overview}a--b; complete tables and Figure~\ref{fig:act1_contrast} in Appendix~\ref{app:sweep}), retention $\rho(B)$ on \texttt{D2} exhibits flat short-window plateaus followed by sharp decay that Log-Logistic ($\hat{\rho}_{\text{LL}}(B){=}[1+(B/L_{50})^\gamma]^{-1}$) fits far better than log-linear decay (\texttt{3B}: $R^2{=}0.957$ vs.\ $0.648$; \texttt{7B}: $R^2{=}0.973, L_{50}{=}18{,}621$ vs.\ $0.748$). On drift-free anti-prior \texttt{D1\_novel} (output length flat at $2.9$--$5.6$ chars through 30k), scaling behaves monotonically: \texttt{7B} beats \texttt{3B} across $5\text{k}$--$30\text{k}$ by $+16.7$pt ($p{=}0.025$; $+21.7$pt on matched \texttt{Common@512} $N{=}10$, $p{=}0.019$). Yet on open-ended \texttt{D2} and \texttt{D3}, \texttt{7B} plunges below \texttt{3B} past $7.5\text{k}$ while its raw Token-Recall remains numerically stable ($68.2\%$ @30k vs.\ \texttt{3B}'s $55.5\%$; lexical overlap, not semantic recall) and output length expands $2.4\times$--$2.7\times$.
 
-Executing $3{,}120$ A100 follow-up inferences across \texttt{Qwen2.5-7B}, \texttt{14B}, and \texttt{Meta-Llama-3.1-8B} (Tables~\ref{tab:causal_7b}--\ref{tab:cross_family}) disentangles four behavioral facts:
+Executing $3{,}120$ A100 follow-up inferences across \texttt{Qwen2.5-7B}, \texttt{14B}, and \texttt{Meta-Llama-3.1-8B} (Table~\ref{tab:causal_7b}; cross-scale/family Table~\ref{tab:cross_family} in Appendix~\ref{app:sweep}) disentangles four behavioral facts:
 \begin{enumerate}
     \item \textbf{Truncation ruled out, overlap vs.\ first-line accuracy separated:} Lifting the decode cap to \texttt{cap256} raises \texttt{7B D2@30k} raw-output token overlap (\texttt{Full Recall}) to \textbf{90.1\%} (first-line \texttt{SubHit} \textbf{52.0\%}), yet Token-F1 drops further ($24.7\%{\to}23.9\%$ on \texttt{D2}; $16.1\%{\to}14.2\%$ on \texttt{D3}, $p{<}0.001$) as outputs expand to $80.1$ tokens ($77\%{\ge}36$t). Because \texttt{Full Recall} scores token overlap over multi-line raw text, high overlap co-occurs with verbose continuations and does not equate to semantic answer correctness.
     \item \textbf{Independent prompt levers:} Both adding an explicit single-line system schema (\texttt{sys\_schema}: $+28.4$pt on \texttt{D2@30k}) and repeating the prose conciseness rule at the user tail (\texttt{tail\_repeat}: $+31.7$pt) raise F1 ($p{<}0.001$); combining them (\texttt{tail\_schema}) lifts F1 on \texttt{D2} ($64.4\%$) and \texttt{D3} ($36.1\%$) and cuts \texttt{14B@16k} runtime $24\%$ ($433.6\text{s}{\to}329.9\text{s}$).
@@ -148,60 +100,32 @@ Executing $3{,}120$ A100 follow-up inferences across \texttt{Qwen2.5-7B}, \textt
     \item \textbf{Explicit precision--recall trade-off under \texttt{tail\_schema}:} Prompt re-anchoring is \emph{not} a lossless fix: \texttt{tail\_schema} lowers \texttt{Full Recall} relative to \texttt{cap256} (\texttt{7B}: $90.1\%{\to}63.9\%$; \texttt{14B}: $81.3\%{\to}66.4\%$) and trims \texttt{7B} \texttt{SubHit} ($52.0\%{\to}44.0\%$; flat $44.0\%$ on \texttt{14B}), trading coverage for precision.
 \end{enumerate}
 
+
+
+
 \begin{table*}[t]
 \centering
-\caption{Truncation decoupling (\texttt{cap256}) and four-arm prompt ablation (\texttt{cap=36}) on \texttt{Qwen2.5-7B-Instruct}. Main-sweep baselines ran on L4; follow-up arms on A100 (40 GB).}
+\caption{30k truncation decoupling (\texttt{cap256}) and prompt re-anchoring (\texttt{tail\_schema}, \texttt{cap=36}) on \texttt{Qwen2.5-7B-Instruct} (full 15-row \texttt{D2@16k}/\texttt{30k}/\texttt{D3@30k} four-arm ablation in Table~\ref{tab:causal_7b_full}, Appendix~\ref{app:sweep}).}
 \label{tab:causal_7b}
 \resizebox{\textwidth}{!}{
 \begin{tabular}{@{}llcccccccc@{}}
 \toprule
 Dataset / Budget & Arm & F1 (\%) & $\Delta$F1 [95\% CI] & $p$ & Rec.$^\dagger$ & SubHit$^\dagger$ & Len (c) & Gen Tok & $\ge 36$t (\%) \\
 \midrule
-\multirow{5}{*}{\texttt{D2\_zh} @ 16k ($N{=}100$)}
- & Main Baseline & 34.24 & --- & --- & 74.4$^\dagger$ & 47.0$^\dagger$ & 34.5 & --- & --- \\
- & \texttt{cap256} & 31.53 & $-2.71$ [$-5.5,-0.5$] & 0.018 & \textbf{86.1} & \textbf{51.0} & 52.4 & 60.5 & 56.0 \\
- & \texttt{sys\_schema} & 66.07 & $+31.83$ [$+22.7,+41.0$] & $<$0.001 & 68.8 & 45.0 & 15.3 & 14.9 & 16.0 \\
- & \texttt{tail\_repeat} & 60.55 & $+26.31$ [$+19.1,+33.6$] & $<$0.001 & 74.4 & 48.0 & 19.9 & 16.0 & 17.0 \\
- & \texttt{tail\_schema} & \textbf{68.23} & \textbf{$+33.99$} [$+24.8,+43.0$] & $<$0.001 & 67.2 & 46.0 & \textbf{13.9} & \textbf{12.7} & \textbf{7.0} \\
-\midrule
-\multirow{5}{*}{\texttt{D2\_zh} @ 30k ($N{=}100$)}
+\multirow{3}{*}{\texttt{D2\_zh} @ 30k ($N{=}100$)}
  & Main Baseline & 24.71 & --- & --- & 68.2$^\dagger$ & 44.0$^\dagger$ & 39.9 & --- & --- \\
  & \texttt{cap256} & 23.92 & $-0.79$ [$-2.2,+0.7$] & 0.278 & \textbf{90.1} & \textbf{52.0} & 55.1 & 80.1 & 77.0 \\
- & \texttt{sys\_schema} & 53.08 & $+28.37$ [$+20.8,+36.1$] & $<$0.001 & 69.5 & 45.0 & 22.5 & 20.8 & 33.0 \\
- & \texttt{tail\_repeat} & 56.38 & $+31.67$ [$+24.6,+38.9$] & $<$0.001 & 72.4 & 47.0 & 20.6 & 16.1 & 16.0 \\
  & \texttt{tail\_schema} & \textbf{64.38} & \textbf{$+39.67$} [$+31.2,+48.1$] & $<$0.001 & 63.9 & 44.0 & \textbf{14.1} & \textbf{12.4} & \textbf{8.0} \\
 \midrule
-\multirow{5}{*}{\texttt{D3\_en} @ 30k ($N{=}80$)}
+\multirow{3}{*}{\texttt{D3\_en} @ 30k ($N{=}80$)}
  & Main Baseline & 16.13 & --- & --- & 49.4$^\dagger$ & 27.5$^\dagger$ & 128.3 & --- & --- \\
  & \texttt{cap256} & 14.19 & $-1.94$ [$-3.0,-1.1$] & $<$0.001 & \textbf{52.4} & 27.5 & 240.1 & 62.5 & 63.8 \\
- & \texttt{sys\_schema} & 21.89 & $+5.75$ [$+2.6,+9.4$] & 0.001 & 50.1 & \textbf{28.8} & 104.2 & 24.2 & 37.5 \\
- & \texttt{tail\_repeat} & 26.94 & $+10.80$ [$+6.5,+15.7$] & $<$0.001 & 47.4 & 27.5 & 67.2 & 15.8 & 11.2 \\
  & \texttt{tail\_schema} & \textbf{36.14} & \textbf{$+20.00$} [$+13.1,+27.5$] & $<$0.001 & 40.6 & 27.5 & \textbf{25.6} & \textbf{9.3} & \textbf{0.0} \\
 \bottomrule
 \end{tabular}
 }
 \parbox{\textwidth}{\scriptsize $^\dagger$Main-sweep baselines report first-line Recall/\texttt{SubHit}; follow-up rows report full-text values (identical to first-line under \texttt{tail\_schema}).}
 \end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Cross-scale (\texttt{Qwen2.5-14B}) and cross-family (\texttt{Meta-Llama-3.1-8B}) audit on \texttt{D2\_multifieldqa\_zh} ($N{=}100$, $\pm 0.1$pt rounding on $\Delta$F1).}
-\label{tab:cross_family}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-Model & 1.7k Base F1 & 30k Base F1 & 30k \texttt{cap256} F1 & 30k Full Rec. & 30k \texttt{cap256} Len/Tok & 30k \texttt{tail\_schema} F1 & $\Delta$F1 ($p$) \\
-\midrule
-\texttt{Qwen2.5-3B} & 63.5 & 52.3 & --- & 55.5$^*$ & 12.2 chars$^*$ & --- & --- \\
-\texttt{Qwen2.5-7B} & 68.6 & \textbf{24.7} & 23.9 & \textbf{90.1} & 80.1 tok (77\% $\ge$36t) & \textbf{64.4} & $+39.7$ ($<$0.001) \\
-\texttt{Qwen2.5-14B} & 65.9 & \textbf{39.0} & 37.9 & \textbf{81.3} & 47.7 tok (33\% $\ge$36t) & \textbf{62.8} & $+23.9$ ($<$0.001) \\
-\texttt{Llama-3.1-8B} & 67.1 & \textbf{60.5} & 61.4 & 75.7 & 25.4 tok (18\% $\ge$36t) & \textbf{62.5} & $+2.0$ (0.578) \\
-\bottomrule
-\end{tabular}
-}
-\parbox{\textwidth}{\scriptsize $^*$\texttt{3B} has no verbosity drift under \texttt{cap=36} (no \texttt{cap256} run). Under \texttt{tail\_schema} at 30k, Recall/\texttt{SubHit} are $63.9/44.0\%$ (\texttt{7B}), $66.4/44.0\%$ (\texttt{14B}), $59.2/35.0\%$ (\texttt{Llama}).}
-\end{table*}
-
 
 % ==============================================================================
 \section{Conditional Attribution Across Families}
@@ -210,36 +134,17 @@ Model & 1.7k Base F1 & 30k Base F1 & 30k \texttt{cap256} F1 & 30k Full Rec. & 30
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{figures/fig3_act2_anatomy.pdf}
+\includegraphics[width=0.86\textwidth]{figures/fig3_act2_anatomy.pdf}
 \caption{\textbf{Conditional Residual Dynamics ($512{\to}16\text{k}$, $N{=}20$, Table~\ref{tab:act2_paired}).} (a) \texttt{Llama-3.1-8B} retains \emph{less} system attention at 16k ($32\%$ of 512) than \texttt{Qwen2.5-7B} ($42\%$) yet produces $0\%$ boilerplate and flat late opposing MLP DLA ($\Delta{=}+0.35$), showing dilution alone does not predict verbosity drift. (b) Step-0 cosine trajectories contrast \texttt{Llama}'s U-shaped late cosine recovery (\texttt{resid\_cos} $0.783{\to}0.924$, \texttt{mlp\_cos} $0.650{\to}0.936$) against \texttt{7B}'s 70\%--90\% divergence (\texttt{mlp\_cos} $0.493$, raised to $0.837$ by \texttt{tail\_schema}). (c) \texttt{Late MLP$\to$Boiler} rises $+7.83$ logits on \texttt{7B} and drops $-10.27$ under \texttt{tail\_schema}.}
 \label{fig:act2_anatomy}
 \end{figure*}
 
-\begin{table*}[t]
-\centering
-\caption{Paired white-box residual dynamics on \texttt{D2\_multifieldqa\_zh} ($N{=}20$, $512{\to}16{,}000$ tokens, \texttt{takeover\_d2\_v2} at \texttt{cap=48}; Step-0 internals are invariant to decode cap). \texttt{20--30\%} is \texttt{bin 2}; \texttt{70--90\%} is \texttt{bin 7--8} (\texttt{Llama} \texttt{bin 9} reaches \texttt{0.924}/\texttt{0.936}). Deltas here are paired endpoint shifts ($512{\to}16\text{k}$), distinct from the $\ln L$ regression slopes in Table~\ref{tab:theory5}.}
-\label{tab:act2_paired}
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{@{}llccccccccccc@{}}
-\toprule
-Model & Cond. & Tok & F1 / Rec & Boil\% & \shortstack{\texttt{Sys\%}\\(Ret.)} & \texttt{BOS\%} & \shortstack{\texttt{s0\_MLP}\\\texttt{\_Tk}} & \shortstack{\texttt{LateAttn}\\\texttt{->Gold}} & \shortstack{\textbf{\texttt{LateMLP}}\\\textbf{\texttt{->Boil}}} & \shortstack{\texttt{20-30\%}\\\texttt{r\_cos}} & \shortstack{\textbf{\texttt{70-90\%}}\\\textbf{\texttt{r\_cos}}} & \shortstack{\textbf{\texttt{70-90\%}}\\\textbf{\texttt{mlp\_cos}}} \\
-\midrule
-\texttt{Qwen2.5-3B} & \texttt{512->16k} & \texttt{9.7->11.3} & \texttt{58.7->64.2 / 61.0} & \texttt{0->0\%} & \texttt{5.06->3.21} (63\%) & \texttt{33.4->30.3} & \texttt{-0.088->-0.141} & \texttt{+14.4->+14.7} & \texttt{+13.1->+12.7} (\textbf{$-0.41$}) & \texttt{0.920} & \texttt{0.906--0.921} & \texttt{0.810--0.821} \\
-\texttt{Llama-3.1-8B} & \texttt{512->16k} & \texttt{15.4->18.7} & \texttt{66.9->65.9 / 70.7} & \texttt{0->0\%} & \texttt{3.36->1.08} (\textbf{32\%}) & \texttt{51.5->49.4} & \texttt{+0.169->+0.078} & \texttt{+7.75->+7.69} & \texttt{+12.2->+12.6} (\textbf{$+0.35$}) & \textbf{\texttt{0.783}} & \texttt{0.913--0.916} & \texttt{0.891--0.905} \\
-\texttt{Qwen2.5-7B} & \texttt{512->16k} & \texttt{13.4->31.8} & \texttt{62.0->39.2 / 84.6} & \textbf{\texttt{5->40\%}} & \texttt{4.92->2.07} (42\%) & \texttt{32.8->31.7} & \texttt{+0.081->+0.183} & \texttt{+11.0->+7.08} ($-3.90$) & \texttt{+12.0->+19.8} (\textbf{$+7.83$}) & \texttt{0.884} & \textbf{\texttt{0.742--0.747}} & \textbf{\texttt{0.512->0.493}} \\
-\texttt{Qwen2.5-7B} & \texttt{16k tail} & \texttt{11.9} & \textbf{\texttt{66.2}} / \texttt{62.8} & \textbf{\texttt{0\%}} & \texttt{tail:16.1} & \texttt{27.1} & \textbf{\texttt{-0.327}} & \texttt{+7.64} & \textbf{\texttt{+9.53} ($-10.27$)} & \texttt{0.891} & \texttt{0.908--0.924} & \texttt{0.844--0.837} \\
-\bottomrule
-\end{tabular}
-}
-\parbox{\textwidth}{\scriptsize $^\dagger$Run at \texttt{cap=48} (\texttt{takeover\_d2\_v2}, summary archived in \texttt{docs/CROSS\_MODEL\_TAKEOVER\_FINDINGS.md}; per-item JSONL not archived). Accordingly, \texttt{7B@16k} \texttt{Full Rec} increases monotonically with decode cap: $77.8\%$ (\texttt{cap=36}, Table~\ref{tab:traj_7_14}) $<$ $84.6\%$ (\texttt{cap=48}, here) $<$ $86.1\%$ (\texttt{cap=256}, Table~\ref{tab:causal_7b}).}
-\end{table*}
 
-Tracing paired \texttt{D2[0:20]} items with TET v2.0 across \texttt{Qwen2.5-3B} (36L), \texttt{Qwen2.5-7B} (28L), and \texttt{Meta-Llama-3.1-8B} (32L) (360 paired traces across 3 budgets $\times$ 2 arms in Table~\ref{tab:act2_paired}; \texttt{Qwen2.5-14B} is traced separately across eight budgets in Tables~\ref{tab:theory5} and \ref{tab:traj_7_14}, and 24 full-tensor \texttt{0.5B} traces appear in Appendix~\ref{app:micro}) shows that system-attention dilution alone does not predict verbosity drift: \texttt{Meta-Llama-3.1-8B} retains only $32\%$ of its system attention at 16k ($3.36\%{\to}1.08\%$, falling to $0.61\%$ at 30k) versus \texttt{Qwen2.5-7B}'s $42\%$ ($4.92\%{\to}2.07\%$) and shows sharper early cosine drop at 20\%--30\% depth (\texttt{resid\_cos=0.783}, \texttt{mlp\_cos=0.650}), yet exhibits \textbf{0.0\% boilerplate} and flat F1 ($66.9\%{\to}65.9\%$). While attention remains causally active upstream (Appendix~\ref{app:sparse}), conditional component attribution and cosine profiles separate our traced checkpoints into three descriptive patterns (Figure~\ref{fig:act2_anatomy}; labels below summarize empirical trajectories rather than proven necessary circuits):
+Paired \texttt{D2[0:20]} tracing across \texttt{Qwen2.5-3B}, \texttt{7B}, and \texttt{Llama-3.1-8B} (360 traces in Table~\ref{tab:act2_paired}, Appendix~\ref{app:act3_ext}; \texttt{14B} in Table~\ref{tab:theory5}; \texttt{0.5B} in Appendix~\ref{app:micro}) shows dilution alone does not predict drift: \texttt{Llama-3.1-8B} retains less system attention at 16k ($32\%$, $3.36\%{\to}1.08\%$, $0.61\%$ @30k) than \texttt{7B} ($42\%$, $4.92\%{\to}2.07\%$) and drops further at 20--30\% depth (\texttt{resid\_cos=0.783}), yet keeps \textbf{0.0\% boilerplate} and flat F1 ($66.9\%{\to}65.9\%$). Conditional attribution separates three empirical patterns (Figure~\ref{fig:act2_anatomy}; descriptive trajectories, not proven necessary circuits):
 \begin{enumerate}
-    \item \textbf{Pattern I --- Attention-Anchored (\texttt{Qwen2.5-3B}):} A mid-layer (\texttt{50\%--70\%}) system-attention band stays nearly undiluted (\texttt{13.1\%->12.4\%} in Bin 5), keeping \texttt{s0\_MLP\_Tk} negative (\texttt{-0.088 -> -0.141}) and \texttt{resid\_cos >= 0.906}.
-    \item \textbf{Pattern II --- Diluted-Attention with U-Shaped Cosine Recovery (\texttt{Meta-Llama-3.1-8B}):} After sharp early divergence (\texttt{bin 2}: \texttt{0.783}/\texttt{0.650}), \texttt{Llama} shows monotonic late cosine convergence (\texttt{0.783 -> 0.837 -> 0.875 -> 0.892 -> 0.913 -> 0.924}; \texttt{mlp\_cos -> 0.936}), flat late opposing MLP DLA ($\Delta{=}+0.35$), and increasingly negative \texttt{Attn*MLP} cosine (\texttt{-0.106 -> -0.141}, \texttt{-0.234} final). Because cosine similarity is scale-invariant, this trajectory is an empirical correlate of conciseness rather than a causally isolated circuit.
-    \item \textbf{Pattern III --- Growing Opposing Late/Mid MLP Shifts (\texttt{Qwen2.5-7B}, \texttt{14B}, \texttt{0.5B}, \texttt{Gemma-2-9B}):} Stable early (\texttt{0.884}), \texttt{7B} diverges sharply at \textbf{70\%--90\% depth (\texttt{L19--L25})}: \texttt{Late MLP->Boiler} rises $+7.83$ logits ($4.6\times$ in Bin 7, $3.1\times$ in Bin 8), \texttt{Late Attn->Gold} drops $-3.90$, and \texttt{mlp\_cos} falls to $0.493$. Applying \texttt{tail\_schema} reverses \texttt{s0\_MLP\_Tk} (\texttt{+0.183->-0.327}), lowers \texttt{Late MLP->Boiler} by $-10.27$, and raises \texttt{mlp\_cos} to $0.837$ ($0.911$ final). On English \texttt{D3@30k} ($N{=}20$, 80 traces), \texttt{7B} shows a similar attribution shift (\texttt{Late MLP->Boiler +5.94}, \texttt{mlp\_cos=0.551} at 70\%--80\%, raised to \texttt{0.815--0.925}).
+    \item \textbf{Pattern I (Anchored, \texttt{Qwen2.5-3B}):} Mid-layer system attention stays nearly flat (\texttt{13.1\%->12.4\%}), keeping \texttt{s0\_MLP\_Tk} negative and \texttt{resid\_cos>=0.906}.
+    \item \textbf{Pattern II (U-Cosine Recovery, \texttt{Llama-3.1-8B}):} After early divergence (\texttt{0.783}/\texttt{0.650}), cosine recovers monotonically (\texttt{resid\_cos->0.924}, \texttt{mlp\_cos->0.936}) with flat late opposing MLP DLA ($\Delta{=}+0.35$)---an empirical correlate of conciseness.
+    \item \textbf{Pattern III (Opposing MLP Shifts, \texttt{Qwen2.5-7B/14B/0.5B}, \texttt{Gemma-2-9B}):} \texttt{7B} diverges sharply at \textbf{70\%--90\% depth (\texttt{L19--L25})}: \texttt{Late MLP->Boiler} jumps $+7.83$ logits, \texttt{Late Attn->Gold} drops $-3.90$, and \texttt{mlp\_cos} falls to $0.493$ (reversed by \texttt{tail\_schema}: $-10.27$ logits, \texttt{mlp\_cos} $0.837$; similar on English \texttt{D3@30k}, $+5.94$ logits).
 \end{enumerate}
 
 % ==============================================================================
@@ -271,12 +176,6 @@ Across five primary \texttt{D2}-traced checkpoints from three families (Table~\r
 \section{Heterogeneous Decode-Time Steering}
 \label{sec:act4}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.80\textwidth]{figures/fig6_act4_steering.pdf}
-\caption{\textbf{Decode-Time Steering, Negative Control, \& \texttt{14B} Untouched-Split Test (\S\ref{sec:act4}).} (a) Forward steering on \texttt{D2[20:100]@16k} ($N{=}80$): \texttt{7B} \texttt{L19--L25 MLP} subtraction raises F1 by $+13.43$pt (\texttt{cap256}) and $+12.54$pt (\texttt{cap36}) while cutting boilerplate ($44\%{\to}1\%$), whereas random directions degrade F1 and \texttt{Llama-3.1-8B} shows no detectable shift (n.s.). (b) Reverse \texttt{+v} injection at $512$ tokens induces an $81\%$--$83\%$ boilerplate cliff on \texttt{7B} (\texttt{D2}/\texttt{D3}) while \texttt{Llama-3.1-8B} remains at $0.0\%$ boilerplate through $\alpha{=}-2.0$. (c) Exploratory single-layer scan across \texttt{L19--L25} (\texttt{7B}, $N{=}30$) and \texttt{14B} untouched-split test ($N{=}80$: length \texttt{-2.69t}, $p{=}0.003$; F1 \texttt{+1.17pt}, $p{=}0.695$ n.s.).}
-\label{fig:act4_steering}
-\end{figure*}
 
 \subsection{Zero-Prompt Forward Steering, Non-Uniqueness, and Selection-Overlap Audit}
 Executing our decode-only steering protocol (\S\ref{sec:theory_formulation}) on \texttt{D2[20:100]@16k} ($N{=}80$, Table~\ref{tab:steer_fwd}), subtracting \texttt{L19--L25 MLP} drift under uncapped \texttt{cap256} shortens outputs by $-20.43$t ($-31.3\%, p{<}0.001$), reduces boilerplate $35\times$ ($43.8\%{\to}1.2\%$), and raises F1 by \textbf{$+13.43$pt ($p{<}0.001$)} while preserving raw \texttt{Full Recall} ($85.2\%{\to}86.1\%$) and first-line \texttt{SubHit} ($51.2\%$; under \texttt{cap=36}, $+12.54$pt, \texttt{SubHit} $47.5\%{\to}50.0\%$).
@@ -317,35 +216,15 @@ Held-Out Split & Condition (Zero Prompt Edit) & F1 (\%) & $\Delta$F1 ($p$) & Ful
 \end{table*}
 
 \subsection{Bidirectional Control, Cascade, Scale Boundary, and Pattern-II Null}
-Table~\ref{tab:steer_summary} synthesizes our five remaining causal tests (complete condition tables and qualitative examples in Appendix~\ref{app:act4_ext}):
+Table~\ref{tab:steer_summary} (Appendix~\ref{app:act4_ext}) synthesizes five primary and two exploratory steering tests:
 \begin{enumerate}
     \item \textbf{Bidirectional control at $512$ tokens:} Injecting \texttt{+v} into \texttt{7B L19--L25 MLP} at $L{=}512$ manufactures a full 16k/30k cliff in Chinese (\texttt{Boil 2.5\%->81.2\%}, F1 \texttt{-46.8pt}) and English (\texttt{Boil 5.0\%->82.5\%}, F1 \texttt{-18.1pt}; $p{<}0.001$), with boilerplate log-odds linear in $\alpha$ ($R^2{=}0.928/0.900$). Early MLP and random controls stay flat.
     \item \textbf{Exploratory cross-lingual asymmetry ($N{=}40$, 480 runs, \texttt{7B} only):} Zero-shot transferring Chinese \texttt{D2[0:20]} vectors onto English \texttt{D3[0:40]@16k} shows an asymmetric sublayer pattern: \textbf{late Attention} shortens output across languages ($-4.50$t, $p{<}0.001$; dedup $N{=}39$: $-4.21$t; reverse $+5.28$t with $0\%$ boilerplate rise), whereas \textbf{late MLP} boilerplate effects do not transfer across languages ($+0.41$pt n.s.\ zero-shot).
     \item \textbf{Exploratory 4-layer scan on \texttt{7B} ($N{=}30$):} Single-layer scans across \texttt{L19..L25} isolate \texttt{L19} (length compression \texttt{-2.60t}, $p{=}0.002$), \texttt{L20} (\texttt{SubHit +10.0}pt), and \texttt{L22} (cuts boilerplate $61\%$ alone, $43.3\%{\to}16.7\%$, F1 $+3.12$pt, $p{=}0.023$, uncorr.).
-    \item \textbf{Operational out-of-sample test on \texttt{14B} ($N{=}80$):} Unlike \texttt{7B}, 48-layer \texttt{Qwen2.5-14B@30k} drifts primarily via question-specific full-sentence rephrasing (e.g., \emph{``11.3\%''} $\to$ \emph{``Tax revenue in 2018 grew by 11.3\%.''}) peaking in mid layers \texttt{L18--L28}. After an exploratory $N{=}30$ sweep yielded a nominal $+9.70$pt F1 peak at $\alpha{=}1.25$ ($p{=}0.025$ uncorr.), we tested two locked doses ($\alpha{\in}\{1.0, 1.25\}$, Bonferroni-adjusted) on \textbf{\texttt{D2[50:130]@30k} (untouched by \texttt{14B} dose selection, $N{=}80$, 240 runs)}: our fixed rank-1 intervention did \textbf{not detect an F1 effect} (\texttt{+1.17pt}, $p{=}0.695$ at $\alpha{=}1.0$; \texttt{-1.81pt}, $p{=}0.539$ at $\alpha{=}1.25$), while length shortened (\texttt{-2.69t}, $p{=}0.003$, $p_{\text{adj}}{=}0.006$) and boilerplate fell ($7.5\%{\to}1.2\%$, \texttt{SubHit} unchanged). In exploratory reverse tests at $L{=}512$ ($N{=}80$, Table~\ref{tab:steer_14b}), length-fitted mid-MLP vectors stay null ($+0.12$ to $+0.83$pt, all n.s.), whereas arm-fitted mid-MLP vectors yield nominal F1 drops ($-2.68$pt, $p{=}0.033$ at $\alpha{=}-0.5$; $-9.89$pt, $p{=}0.011$ at $\alpha{=}-2.0$) and late-MLP $\alpha{=}-2.0$ yields $-6.29$pt ($p{=}0.007$). This forward null does not prove no linear subspace exists on \texttt{14B}, but shows that our single mean-drift vector does not generalize F1 gains to question-coupled prose rephrasing.
+    \item \textbf{Locked out-of-sample test on \texttt{14B} ($N{=}80$):} 48-layer \texttt{Qwen2.5-14B@30k} drifts via question-specific full-sentence rephrasing peaking in mid layers \texttt{L18--L28}. Testing two locked doses ($\alpha{\in}\{1.0,1.25\}$, selected on exploratory \texttt{D2[20:50]}) on untouched \texttt{D2[50:130]@30k} (240 runs) yields \textbf{no detectable forward F1 effect} ($+1.17$pt, $p{=}0.695$; $-1.81$pt, $p{=}0.539$), though length drops ($-2.69$t, $p_{\text{adj}}{=}0.006$) and boilerplate falls ($7.5\%{\to}1.2\%$). In exploratory reverse @512 tests (Table~\ref{tab:steer_14b}), \texttt{len}-fitted mid-MLP is null ($+0.12$--$+0.83$pt), whereas \texttt{arm}-fitted mid-MLP yields nominal drops ($-2.68/-9.89$pt, $p{=}.033/.011$) and late-MLP $-2v$ gives $-6.29$pt ($p{=}.007$). Thus our single mean vector does not generalize forward F1 gains to question-coupled prose rephrasing.
     \item \textbf{Pattern-II negative control (\texttt{Llama-3.1-8B}, $N{=}80$, 1,520 runs):} Running the 19-condition suite across \texttt{D2[20:100]} (\texttt{L22--L29}) yields \textbf{no detectable bidirectional effect}: all forward (\texttt{16k}) and reverse (\texttt{512}, up to $\alpha{=}-2.0$) late-MLP conditions stay non-significant ($|\Delta\text{F1}|{\le}1.14$pt, all $p{>}0.38$; $|\Delta\text{Tok}|{\le}0.59$t; reverse \texttt{Boil=0.0\%} at every dose).
 \end{enumerate}
 
-\begin{table*}[t]
-\centering
-\caption{Synthesis of \texttt{Qwen2.5-7B}, \texttt{14B}, and \texttt{Llama-3.1-8B} steering tests (complete condition tables in Appendix~\ref{app:act4_ext}; cross-generation and sampling tests in Table~\ref{tab:evidence_tier}).}
-\label{tab:steer_summary}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{@{}llll@{}}
-\toprule
-Steering Test (Checkpoint / Split) & Runs & Key Quantitative Result & Scoped Takeaway \\
-\midrule
-Reverse \texttt{+1.5v} @512 (\texttt{7B}, \texttt{D2} $N{=}80$ / \texttt{D3} $N{=}40$) & 960 & F1 \texttt{-46.8} / \texttt{-18.1}pt ($p{<}.001$); Boil \texttt{2.5->81.2\%} / \texttt{5.0->82.5\%} & \textbf{Reverse cliff induction} (\texttt{D2[50:100]}: \texttt{-44.5pt}) \\
-Cross-lingual ZH$\to$EN 0-shot (\texttt{7B}, \texttt{D3@16k} $N{=}40$) & 480 & Late Attn \texttt{-4.50t} ($p{<}.001$, dedup \texttt{-4.21t}); Late MLP \texttt{+0.41pt} & \textbf{Sublayer dissociation}: Attn length vs.\ MLP boilerplate \\
-Exploratory single-layer scan (\texttt{7B}, \texttt{D2@16k} $N{=}30$) & 270 & \texttt{L19} \texttt{-2.60t} (.002); \texttt{L20} \texttt{SubHit +10}; \texttt{L22} Boil \texttt{-61\%} & \textbf{Exploratory scan} (overlaps \texttt{D2[20:100]}) \\
-\textbf{Locked Out-of-Sample} (\texttt{14B}, \texttt{D2[50:130]@30k} $N{=}80$) & 240 & $\alpha{=}1.0$: $\Delta$Tok \textbf{\texttt{-2.69t}} ($p_{\text{adj}}{=}.006$), Boil \texttt{7.5->1.2\%}; F1 \texttt{+1.17} (.695) & \textbf{Undetected F1 effect} (fixed rank-1 vector cuts length) \\
-\textbf{Negative Control} (\texttt{Llama-8B}, \texttt{D2[20:100]} $N{=}80$) & 1,520 & Fwd $|\Delta\text{F1}|{\le}1.14$pt ($p{>}.38$); Rev \texttt{+2.0v}: \texttt{-0.31pt}, \textbf{Boil 0.0\%} & \textbf{No detectable effect (n.s.)} across 19 conditions \\
-\textbf{Exploratory \texttt{D4\_conflict}} (\texttt{7B}, \texttt{D4[15:55]} $N{=}40$) & 680 & Fwd@30k: \textbf{+22.5pt} (\texttt{72.5->95.0\%}, $p_{\mathrm{adj}}{=}.009$); Rev@512: \textbf{-77.5pt} & Lexical entity-adoption control (\texttt{Llama} 280 runs: 100\%) \\
-\textbf{Exploratory 1-Dir.\ Transfer} (\texttt{7B}, \texttt{v\_fact}$\to$\texttt{D2} $N{=}30$) & 150 & \texttt{-v\_fact}: \textbf{+10.4pt F1} (.002), Boil \texttt{43->3\%}; \texttt{+v\_fact}: \textbf{Boil 100\%} & \textbf{Single-model, 1-direction} (\texttt{v\_rule}$\to$\texttt{D4} null \texttt{-5.0pt}) \\
-\bottomrule
-\end{tabular}
-}
-\end{table*}
 
 
 \subsection{Cross-Generation Suite and 3-Seed Sampling (11,020 Runs)}
@@ -363,23 +242,23 @@ Checkpoint (Year / Arch.) & Pattern & \shortstack{DLA Err.\\(mean)} & \shortstac
 \midrule
 \texttt{Qwen2.5-7B} (24 / 28L) & III & 0.037--0.053 & Late (68--93\%) & \textbf{$+13.43$pt} / $-42.5$pt ($<.001$) & Samp \textbf{$+10.55$}$^\parallel$ / Rev \textbf{$-45.02$} (.0005) & \textbf{$-46.8$pt} / \textbf{81.2\%} & \textbf{$+12.02$pt} (Boil $-47.5$) \\
 \texttt{Qwen3-8B} (25 / 36L) & III & 0.051 & Late (67--89\%) & \textbf{$+9.20$pt} / $-6.2$pt (.007) & Fwd \textbf{$+10.73$} (.001) / Samp \textbf{$+10.89$}$^\parallel$ & $+0.02$pt / 2.5\%$^\dagger$ & \textbf{$+10.04$pt} (Boil $0\%$) \\
-\texttt{GLM-4-9B-0414} (25 / 40L) & III & 0.022 & Early/Mid (10--64\%) & Mid \textbf{$+9.88$} ($-70$B) / Early \textbf{$+9.59$} & Early \textbf{$+12.25$} (.001) / Mid $+7.40$ (.15) & $-2.85$pt (nom.)$^\ddagger$ / 5.0\% & Late n.s. ($+1.54$pt, $p{=}.229$) \\
+\texttt{GLM-4-9B-0414} (25 / 40L) & III & 0.022 & Early/Mid (10--64\%) & Mid \textbf{$+9.88$} (Boil $-70$, .042) / Early \textbf{$+9.59$} (.004) & Early \textbf{$+12.25$} (.001) / Mid $+7.40$ (.15) & $-2.85$pt (nom.)$^\ddagger$ / 5.0\% & Late n.s. ($+1.54$pt, $p{=}.229$) \\
 \texttt{Gemma-2-9B} (24 / 42L SW) & III & 0.044$^*$--0.045 & Late/Mid (38--90\%) & $-0.34$pt (n.s.) / \textbf{$-58.8$pt} ($<.001$) & Fwd Boil \textbf{$-57.1$} / Rev \textbf{$-24.48$} (.0005) & \textbf{$-24.32$pt} / \textbf{38.8\%} & F1 n.s.; Boil \textbf{$-55.0$pt} \\
 \texttt{Qwen2.5-14B} (24 / 48L) & III & unlogged$^\S$ & Mid (38--60\%) & $+1.17$pt (.695); \textbf{$-2.69$t} (.006) & (Untouched \texttt{[50:130]} $N{=}80$) & $-9.89$pt (mid-arm)$^\S$ / 1.2\% & --- \\
 \texttt{Llama-3.1-8B} (24 / 32L) & II & 0.039 & Late (69--91\%) & $+0.15$pt (n.s.) / $1.2\%$ & --- (1,800 greedy n.s.) & $-0.31$pt / \textbf{0.0\%} & --- \\
-\texttt{Gemma-3-12B} (25 / 48L 5:1) & I/II & 0.039 & Late (67--90\%) & Late $+0.82$ (.376); Early $+1.45$ (.049)$^\sharp$ & --- ($0\%$ Boil) & $-0.54$pt / \textbf{1.2\%} & $+1.21$pt (.096; Boil $0.8\%$) \\
+\texttt{Gemma-3-12B} (25 / 48L 5:1) & I/II & 0.039 & Late (67--90\%) & Late $+0.82$ ($p_H{=}1.0$); Early $+1.45$ ($p_H{=}.049$)$^\sharp$ & --- ($0\%$ Boil) & $-0.54$pt / \textbf{1.2\%} & $+1.21$pt (.096; Boil $0.8\%$) \\
 \texttt{Qwen2.5-3B} (24 / 36L) & I & 0.071 & Mid-Anchored & --- (no cliff, 0\% Boil) & --- & --- & --- \\
 \bottomrule
 \end{tabular}
 }
-\parbox{\textwidth}{\scriptsize $^*$Provisional \texttt{D4} fixed-10 summary ($0.044$); \texttt{D2} raw JSONL confirms $0.045$ over 60 runs. $^\parallel$3-seed sampling F1 on $N{=}49$ (\texttt{7B} \texttt{D2[20:100]} is post-selection due to \texttt{D2[20:50]} overlap; \texttt{SubHit} stays flat at $51.2\%$ on \texttt{7B} cap256 and $46.2\%$ on \texttt{Qwen3}). $^\dagger$\texttt{Qwen3-8B} has $z_{512}{=}+23.73$; reverse $+1.5v$ is n.s. $^\ddagger$\texttt{GLM-4-9B} primary 30k-fit reverse vector gives $-2.85$pt (nominal $p{=}0.029$, unadjusted; Boil $5.0\%$, vs.\ random $-1.72$pt, $p{=}0.245$); earlier 16k-fit reverse vector is n.s.\ ($-1.27$pt, $p{=}0.373$, Boil $2.5\%$); greedy mid-MLP cuts \texttt{SubHit} $37.5{\to}28.8\%$. $^\sharp$\texttt{Gemma-3-12B} full $m{=}7$ arms: late-MLP n.s.\ ($+0.05/+0.82/+0.66$pt), early-MLP $+1.45$pt ($p_{\mathrm{Holm}}{=}0.049$), mid-MLP $-7.34$pt (raw $p{=}0.013, p_{\mathrm{Holm}}{=}0.078$). $^\S$\texttt{14B} shares the audited \texttt{Qwen2ForCausalLM} hook without separately logged closure; reverse @512 length-fitted mid-MLP is n.s.\ ($+0.12$--$+0.83$pt), arm-fitted mid-MLP gives $-2.68/-9.89$pt ($p{=}.033/.011$, Boil $1.2\%$), and late-MLP $-2v$ gives $-6.29$pt ($p{=}.007$, Boil $3.8\%$). ``n.s.'' = failure to reject at $\alpha{=}0.05$.}
+\parbox{\textwidth}{\scriptsize Eight primary checkpoints shown; \texttt{Qwen2.5-0.5B/1.5B} are evaluated in \S\ref{sec:act1} sweeps and Appendix~\ref{app:micro} micro-circuit tracing (10 checkpoints total). $^*$Provisional \texttt{D4} fixed-10 summary ($0.044$); \texttt{D2} raw JSONL confirms $0.045$ over 60 runs. $^\parallel$3-seed sampling F1 on $N{=}49$ (\texttt{7B} \texttt{D2[20:100]} is post-selection due to \texttt{D2[20:50]} overlap; \texttt{SubHit} stays flat at $51.2\%$ on \texttt{7B} cap256 and $46.2\%$ on \texttt{Qwen3}). $^\dagger$\texttt{Qwen3-8B} has $z_{512}{=}+23.73$; reverse $+1.5v$ is n.s. $^\ddagger$\texttt{GLM-4-9B} primary 30k-fit reverse vector gives $-2.85$pt (nominal $p{=}0.029$, unadjusted; Boil $5.0\%$, vs.\ random $-1.72$pt, $p{=}0.245$); earlier 16k-fit reverse vector is n.s.\ ($-1.27$pt, $p{=}0.373$, Boil $2.5\%$); greedy mid-MLP cuts \texttt{SubHit} $37.5{\to}28.8\%$. $^\sharp$\texttt{Gemma-3-12B} full $m{=}7$ arms: late-MLP n.s.\ ($+0.05/+0.82/+0.66$pt, raw $p{\ge}.376$, $p_H{=}1.0$), early-MLP $+1.45$pt ($p_H{=}0.049$), mid-MLP $-7.34$pt (raw $p{=}0.013, p_H{=}0.078$). $^\S$\texttt{14B} shares the audited \texttt{Qwen2ForCausalLM} hook without separately logged closure; reverse @512 length-fitted mid-MLP is n.s.\ ($+0.12$--$+0.83$pt), arm-fitted mid-MLP gives $-2.68/-9.89$pt ($p{=}.033/.011$, Boil $1.2\%$), and late-MLP $-2v$ gives $-6.29$pt ($p{=}.007$, Boil $3.8\%$). ``n.s.'' = failure to reject at $\alpha{=}0.05$.}
 \end{table*}
 
 To test generalization beyond 2024 checkpoints and greedy decoding, we execute a \textbf{unified 11,020-run suite} (identical prompt, packing, \texttt{Boil\%} heuristic, \texttt{D2[0:20]} fit vs.\ \texttt{D2[20:100]} $N{=}80$ test, Holm--Bonferroni $m{=}7$, plus 3-seed $T{=}0.7, \text{top\_}p{=}0.9$, seeds $\{101, 202, 303\}$) across five checkpoints (Table~\ref{tab:evidence_tier}; full tables, next-generation dilution slopes, and clean \texttt{D2[50:100]} / dedup sensitivity checks in Appendix~\ref{app:nextgen}). Rather than a uniform single-layer mechanism, the results reveal \textbf{substantial cross-checkpoint heterogeneity}:
 \begin{enumerate}
-    \item \textbf{Heterogeneous forward effects across four Pattern-III checkpoints (three families); reverse F1 cliffs in two:} On \textbf{\texttt{Qwen3-8B}} (2025, 36L, non-thinking), subtracting late-MLP drift at 30k lifts F1 by \textbf{$+9.20$pt} ($49.99\%{\to}59.18\%$, $p{=}0.001, p_{\mathrm{Holm}}{=}0.007$; clean \texttt{D2[50:100]} $+10.52$pt, $p{=}0.001$; \texttt{cap256} $+9.19$pt, $p{<}0.001$) while \texttt{Boil\%} drops $6.2\%{\to}0.0\%$ and \texttt{SubHit} stays flat ($46.2\%$, showing pure conciseness/precision gain, whereas \texttt{tail\_schema} cuts \texttt{Full Rec} $-14.0$pt); early-MLP ($-10.84$pt), late-Attn ($-1.77$pt), and random ($-2.78$pt) controls fail, and reverse $+1.5v$ at 512 is n.s.\ ($+0.02$pt). On fourth-family \textbf{\texttt{GLM-4-9B-0414}} (2025, 40L), white-box traces stay flat through 16k before dropping at 30k ($w_{\mathrm{sys}}$ $7.74\%{\to}2.45\%$, $M_{\mathrm{net}}$ $+0.11{\to}+4.34$, \texttt{Boil} $5\%{\to}90\%$, \texttt{cap256 Full Rec} $84.6\%$); matching its early/mid-depth \texttt{mlp\_cos} dip ($0.638$--$0.657$ at $30\%$--$50\%$ depth), late-MLP is null ($-0.21$pt), whereas mid-MLP ($36\%$--$64\%$) lifts F1 $+9.88$pt ($p_{\mathrm{Holm}}{=}0.042$, \texttt{Boil} $88.8\%{\to}18.8\%$, though \texttt{SubHit} drops $37.5\%{\to}28.8\%$ and \texttt{D2[50:100]} is $+7.54$pt, $p{=}0.137$) and early-MLP ($10\%$--$32\%$) lifts F1 $+9.59$pt ($p_{\mathrm{Holm}}{=}0.0035$, \texttt{Boil} $88.8\%{\to}65.0\%$, \texttt{SubHit} $40.0\%$, \texttt{D2[50:100]} $+11.96$pt, $p{=}0.005$); at $L{=}512$, the primary 30k-fit late-MLP reverse vector produces a nominal $-2.85$pt F1 shift ($p{=}0.029$ unadjusted, \texttt{Boil} $5.0\%$, vs.\ random $-1.72$pt, $p{=}0.245$), whereas the earlier 16k-fit reverse vector is null ($-1.27$pt, $p{=}0.373$). On \textbf{\texttt{Gemma-2-9B-it}} (42L), forward late-MLP steering at \texttt{7.5k} leaves F1 unchanged ($-0.34$pt n.s., Markdown wrappers persist) while slashing boilerplate \textbf{$-58.8$pt} ($63.8\%{\to}5.0\%$, $p{<}0.001$; clean \texttt{D2[50:100]} $-56.0$pt; early/random $65.0\%$), and reverse $+1.5v$ at \texttt{512} cuts F1 \textbf{$-24.32$pt} ($72.14\%{\to}47.82\%$, clean \texttt{D2[50:100]} $-24.79$pt) and injects $38.8\%$ boilerplate ($p{<}0.001$; random $1.2\%$).
-    \item \textbf{Depth-locus variation \& \texttt{Gemma-3-12B-it} observational resilience:} Intervention-detected MLP loci shift earlier in deeper 40L--48L checkpoints (\texttt{GLM-4}, \texttt{14B}) than in 28L--42L checkpoints (\texttt{7B}, \texttt{Qwen3}, \texttt{Gemma-2}). Meanwhile, \textbf{\texttt{Gemma-3-12B-it}} (2025, 5:1 local:global $W{=}1{,}024$, 128k) shows flat $w_{\mathrm{sys}}$ past 1k ($2.16\%{\to}1.58\%$ through 30k), $0.0\%$ boilerplate, $z{=}+8.88$ @30k, and \textbf{no detectable late-MLP steering shift} (\texttt{Fwd@30k} $+0.05/+0.82/+0.66$pt, $p{\ge}0.376$; \texttt{Rev@512} $-0.54$pt; \texttt{tail\_schema} $-1.10$pt n.s.), though across the full $m{=}7$ arm family early-MLP gives a small $+1.45$pt shift ($p_{\mathrm{Holm}}{=}0.049$) and mid-MLP degrades F1 ($-7.34$pt, raw $p{=}0.013, p_{\mathrm{Holm}}{=}0.078$). Because \texttt{Gemma-3} also differs from \texttt{Gemma-2} in scale and training data, its 5:1 global layers are an \emph{architectural correlate} of resilience in our sample, not a causally ablated proof of immunity.
-    \item \textbf{3-seed stochastic sampling (4,320 runs; descriptive \texttt{ddof=0} 3-seed SD):} Under nucleus sampling ($T{=}0.7, \text{top\_}p{=}0.9$, seeds $\{101, 202, 303\}$), effects match the same heterogeneous pattern as greedy decoding: late-MLP steering lifts F1 on \texttt{Qwen2.5-7B@16k} ($+12.02$pt, $32.29{\pm}0.64\%{\to}44.31{\pm}0.66\%$, \texttt{Boil} $48.3\%{\to}0.8\%$, $p{<}0.001$) and \texttt{Qwen3-8B@30k} ($+10.04$pt, $49.97{\pm}0.48\%{\to}60.02{\pm}0.17\%$, \texttt{Boil} $6.2\%{\to}0.0\%$, $p{<}0.001$), cuts only boilerplate on \texttt{Gemma-2-9B@7.5k} ($60.4\%{\to}5.4\%$, $p{<}0.001$; F1 $-0.55$pt, $p{=}0.631$), and is non-significant on late-MLP \texttt{GLM-4-9B@30k} ($+1.54$pt, $p{=}0.229$) and \texttt{Gemma-3-12B@30k} ($+1.21$pt, $p{=}0.096$, \texttt{Boil} $0.0\%{\to}0.8\%$).
+    \item \textbf{Heterogeneous forward effects (four Pattern-III checkpoints, three families); reverse cliffs in two:} On \textbf{\texttt{Qwen3-8B}} (36L), late-MLP steering at 30k lifts F1 $+9.20$pt ($49.99\%{\to}59.18\%$, $p_{\mathrm{Holm}}{=}0.007$; \texttt{cap256} $+9.19$pt, clean+dedup $+10.73$pt) with $0\%$ boilerplate and flat \texttt{SubHit} ($46.2\%$, whereas \texttt{tail\_schema} cuts \texttt{Full Rec} $-14.0$pt); controls fail and Rev@512 is n.s.\ ($+0.02$pt). On \textbf{\texttt{GLM-4-9B-0414}} (40L), 30k collapses ($M_{\mathrm{net}}$ $+0.11{\to}+4.34$, \texttt{Boil} $90\%$, \texttt{cap256 Full Rec} $84.6\%$); matching its 30\%--50\% \texttt{mlp\_cos} dip, late-MLP is null ($-0.21$pt), whereas mid-MLP lifts F1 $+9.88$pt ($p_{\mathrm{Holm}}{=}0.042$, \texttt{Boil} $18.8\%$, \texttt{SubHit} $37.5{\to}28.8\%$, $N{=}49$ $+7.40$pt n.s.) and early-MLP lifts $+9.59$pt ($p_{\mathrm{Holm}}{=}0.0035$, $N{=}49$ $+12.25$pt); Rev@512 gives $-2.85$pt (nominal $p{=}0.029$, 30k-fit vs.\ random $-1.72$pt; 16k-fit $-1.27$pt n.s.). On \textbf{\texttt{Gemma-2-9B-it}} (42L), forward late-MLP leaves F1 null ($-0.34$pt, Markdown persists) while cutting boilerplate $-58.8$pt ($63.8\%{\to}5.0\%$, $p{<}0.001$), and Rev@512 cuts F1 $-24.32$pt ($38.8\%$ boilerplate, $p{<}0.001$; random $1.2\%$).
+    \item \textbf{Depth-locus variation \& \texttt{Gemma-3-12B-it}:} Detected loci occur earlier in 40L--48L models (\texttt{GLM-4}, \texttt{14B}) than in 28L--42L models. \textbf{\texttt{Gemma-3-12B-it}} (5:1 local:global) keeps flat $w_{\mathrm{sys}}$ ($2.16\%{\to}1.58\%$), $0\%$ boilerplate, and no detectable late-MLP shift ($+0.05/+0.82/+0.66$pt, $p_H{=}1.0$; Rev $-0.54$pt), while early-MLP yields $+1.45$pt ($p_H{=}0.049$) and mid-MLP $-7.34$pt ($p_H{=}0.078$). Its 5:1 global layers are an \emph{architectural correlate} of resilience, not a causally ablated proof.
+    \item \textbf{3-seed sampling (4,320 runs; \texttt{ddof=0} SD):} Nucleus sampling ($T{=}0.7, p{=}0.9$) mirrors greedy heterogeneity: late-MLP lifts F1 on \texttt{7B} ($+12.02$pt, \texttt{Boil} $48.3{\to}0.8\%$) and \texttt{Qwen3-8B} ($+10.04$pt, $0\%$ Boil, $p{<}0.001$), cuts only boilerplate on \texttt{Gemma-2} ($60.4{\to}5.4\%$, F1 $-0.55$pt n.s.), and is n.s.\ on late-MLP \texttt{GLM-4} ($+1.54$pt) and \texttt{Gemma-3} ($+1.21$pt, Boil $0.0{\to}0.8\%$).
 \end{enumerate}
 
 % ==============================================================================
@@ -390,11 +269,7 @@ To test generalization beyond 2024 checkpoints and greedy decoding, we execute a
 \section{Related Work}
 \label{sec:related}
 
-\textbf{Long-context benchmarks, distractor nonlinearity, and evaluation confounds.} Prior studies documented U-shaped positional bias \citep{liu2024lost} and effective-length gaps across LongBench \citep{bai2024longbench}, $\infty$Bench \citep{zhang2024infinitebench}, RULER \citep{hsieh2024ruler}, BABILong \citep{kuratov2024babilong}, NoLiMa \citep{modarressi2025nolima}, and long-context instruction-following stability (LIFBench; \citealp{wu2025lifbench}, where tail-local formatting stays resilient while recognition decays), alongside instruction-hierarchy erosion \citep{wallace2024hierarchy}, format compliance \citep{zhou2023ifeval}, length bias \citep{dubois2024length}, and annotation artifacts in LLM-elicited data \citep{proebsting2025biases}. Most recently, \citet{gao2026firstdrop} identified the ``First Drop of Ink'' effect---convex Softmax attention dilution under small hard-distractor proportions where inference-time temperature scaling fails. Our evidence-locked protocol tightens evidence coverage within our controlled stress tests, screens \texttt{D4\_conflict} as an exploratory lexical probe alongside open-ended QA, offers a conditional attribution account consistent with why tail formatting survives, and supplies effective (non-unique) decode-time format handles on selected checkpoints where Softmax rescaling fails.
-
-\textbf{RAG chunking, KV pruning, and sparse architectures.} Prompt pruning \citep{jiang2023llmlingua}, soft-token/KV compression \citep{ge2024icae,zhang2024beacon,cheng2024xrag,li2025500xcompressor}, multi-vector retrieval \citep{khattab2020colbert,santhanam2022colbertv2,clavie2024pooling,weller2025limit}, heavy-hitter KV eviction (H2O; \citealp{zhang2023h2o}), and Multi-Head Latent Attention (MLA; \citealp{deepseek2024v2}) optimize long-context memory. Our $N{=}269$ audit observes large drops in tested coarse 1,200-char chunk arms (\texttt{D2} RCR n.s., $p{=}0.416$), while Appendix~\ref{app:sparse} documents that post-hoc heavy-hitter/block-QSA pruning on dense \texttt{7B} preserves Softmax $Z(L)$ and requires explicit \texttt{bos\_sink+system} pinning.
-
-\textbf{Mechanistic interpretability, knowledge conflicts, and steering.} Residual-stream circuits \citep{elhage2021circuits}, Logit Lens/DLA \citep{nostalgebraist2020logitlens,geva2022vocab}, FFN memories \citep{geva2021ffn}, attention sinks \citep{xiao2024sink}, causal ablation of sparse \emph{retrieval heads} \citep{wu2025retrieval}, and activation steering \citep{turner2023actadd,li2023iti,zou2023repe,arditi2024refusal} underpin our methodology; freezing $s_t$ yields conditional additive accounting (mean $0.022$--$0.071$, max $\le 0.207$ logits across seven audited checkpoints). Under short-context knowledge conflicts ($\le 2\text{k}$), prior work causally localized conflicting attention heads \citep{jin2024cutting}, context-aware MLP neurons \citep{shi2024ircan}, final-layer \emph{entropy neurons} inhibiting context copying \citep{tighidet2025entropy}, and a rank-1 \emph{controllable context sensitivity} subspace \citep{minder2025knob} (whose short-context \texttt{Llama-3.1} ablation found minor last-token MLP effects). Complementing those short-context conflict and retrieval-head findings, our incremental contribution targets \emph{natural long-context verbosity drift} up to 30k tokens under evidence-locked stress tests: documenting high raw-output token overlap alongside Token-F1 collapse, comparing conditional DLA trajectories across four families, auditing a white-box-calibrated scaling ansatz out-of-sample, and testing distributed MLP drift directions as effective (non-unique) decode-time format handles across greedy and stochastic decoding.
+\textbf{Long-context evaluation \& dilution.} Prior work documented positional bias \citep{liu2024lost}, effective-length gaps \citep{bai2024longbench,zhang2024infinitebench,hsieh2024ruler,kuratov2024babilong,modarressi2025nolima}, instruction-following stability (LIFBench; \citealp{wu2025lifbench}), hierarchy/format/length confounds \citep{wallace2024hierarchy,zhou2023ifeval,dubois2024length,proebsting2025biases}, and convex Softmax dilution where temperature scaling fails \citep{gao2026firstdrop}. \textbf{Compression \& sparse attention.} Prompt/KV compression \citep{jiang2023llmlingua,ge2024icae,zhang2024beacon,cheng2024xrag,li2025500xcompressor}, multi-vector retrieval \citep{khattab2020colbert,santhanam2022colbertv2,clavie2024pooling,weller2025limit}, H2O \citep{zhang2023h2o}, and MLA \citep{deepseek2024v2} optimize memory; Appendix~\ref{app:sparse} shows post-hoc KV pruning on dense \texttt{7B} preserves Softmax $Z(L)$ and requires \texttt{bos\_sink+system} pinning. \textbf{Mechanistic interpretability \& steering.} Residual circuits \citep{elhage2021circuits}, DLA/FFN memories \citep{nostalgebraist2020logitlens,geva2022vocab,geva2021ffn}, attention sinks \citep{xiao2024sink}, retrieval heads \citep{wu2025retrieval}, and steering \citep{turner2023actadd,li2023iti,zou2023repe,arditi2024refusal} underpin our protocol. Under short-context conflicts ($\le 2\text{k}$), prior work localized conflicting heads \citep{jin2024cutting}, context-aware MLP neurons \citep{shi2024ircan}, entropy neurons \citep{tighidet2025entropy}, and a rank-1 context-sensitivity subspace \citep{minder2025knob}. We extend these paradigms to \emph{natural long-context verbosity drift} up to 30k across four families and greedy/sampled decoding.
 
 % ==============================================================================
 
@@ -405,12 +280,11 @@ To test generalization beyond 2024 checkpoints and greedy decoding, we execute a
 Across \textbf{33,642 controlled BF16 runs} spanning ten checkpoints from four families (2024--2025; 28,088 per-item JSONLs archived) under greedy and 3-seed sampling, we show: \textbf{(1)}~under evidence-locked stress tests, severe 30k Token-F1 drops co-occur with $81\%$--$90\%$ uncapped raw-output token overlap and $2\times$--$4\times$ longer templated outputs, creating Token-F1 leaderboard inversions while \texttt{tail\_schema} trades recall for precision; \textbf{(2)}~conditional frozen-RMSNorm DLA shows system-attention dilution alone does not predict verbosity drift (\texttt{Llama-3.1-8B} dilutes further than \texttt{7B} yet maintains $0\%$ boilerplate), whereas collapsing checkpoints exhibit growing opposing MLP logit shifts; and \textbf{(3)}~decoding-only 1D MLP steering serves as an effective (non-unique) format handle with heterogeneous cross-checkpoint effects (gains across four Pattern-III checkpoints from three families, reverse F1 cliffs in \texttt{7B} and \texttt{Gemma-2}, and undetected forward F1 effects on \texttt{Llama-3.1-8B}, late-MLP \texttt{Gemma-3-12B}, and locked \texttt{Qwen2.5-14B} mid-MLP).
 
 \textbf{Practical Takeaways.}
-(1)~Extractive long-context QA evaluations using Token-F1 should co-report first-line \texttt{SubHit}, raw-output overlap (\texttt{Full Recall}), generated length, and---where feasible---semantic judges so format drift is not misread as retrieval failure.
-(2)~Upstream \texttt{tail\_schema} prompts lift Token-F1 ($+13$--$40$pt) while lowering raw Recall ($-14$ to $-26$pt); decoding-only 1D MLP steering avoids prompt edits and Recall loss on \texttt{Qwen2.5-7B} and \texttt{Qwen3-8B}, but exhibits checkpoint-dependent layer loci (\texttt{GLM-4}) and undetected F1 effects on \texttt{Gemma-2} and \texttt{14B}.
-(3)~Post-hoc KV pruning on dense \texttt{7B} preserves dense cliffs unless \texttt{bos\_sink+system} keys are evicted, and \texttt{Gemma-3-12B}'s 5:1 local:global architecture is an observational correlate of $0\%$ boilerplate through 30k awaiting matched-training ablations.
+(1)~Long-context QA suites using Token-F1 should co-report \texttt{SubHit}, raw overlap (\texttt{Full Recall}), length, and semantic judges where feasible.
+(2)~\texttt{tail\_schema} lifts F1 ($+13$--$40$pt) at a Recall cost ($-14$ to $-26$pt), whereas decoding-only 1D MLP steering preserves Recall on \texttt{7B}/\texttt{Qwen3-8B} but exhibits locus shifts (\texttt{GLM-4}) and undetected F1 effects (\texttt{Gemma-2}/\texttt{14B}).
+(3)~Post-hoc KV pruning on dense \texttt{7B} requires explicit \texttt{bos\_sink+system} pinning, while \texttt{Gemma-3-12B}'s 5:1 global layers remain an observational correlate awaiting matched-training ablations.
 
 % ==============================================================================
-\clearpage
 \section*{Limitations}
 \label{sec:limitations}
 {\sloppy
@@ -423,10 +297,11 @@ Our findings are strictly scoped to ten checkpoints across four families (2024--
 (6)~\textbf{AI Assistance Disclosure:} Experimental design, hypotheses, analysis, and conclusions were led by the authors; auxiliary scripts and English polishing were assisted by AI tools, with all experiments and statistical audits independently executed and verified by the authors.\par
 }
 
-{\small
-\bibliographystyle{plainnat}
+\section*{Ethics Statement}
+This study evaluates open-weight language models solely on publicly released QA datasets (\texttt{MultiFieldQA-zh} from LongBench and \texttt{NarrativeQA}), an original author-created fictional Chinese novel (\texttt{D1\_novel}), and synthetic counterfactual entity pairs (\texttt{D4\_conflict}). No human subjects, personal identifiable information, or crowdsourced annotators were involved. Decode-time activation steering is evaluated strictly on benign extractive formatting; like any steering primitive, it could potentially be misused if adapted to override safety system instructions, underscoring the importance of understanding instruction-following degradation under long contexts.
+
+\bibliographystyle{acl_natbib}
 \bibliography{../references}
-}
 
 % ==============================================================================
 \clearpage
@@ -465,7 +340,7 @@ Dataset / Model & \texttt{G1\_Sent} & \texttt{G2\_160} & \texttt{G3\_480} & \tex
 \end{itemize}
 Because \texttt{Boil\%} (and the 13-phrase \texttt{D3} refusal list) is a lexical prefix heuristic without cross-annotator $\kappa$ validation---and English \texttt{"from the"} can occasionally match terse non-boilerplate openings---we never rely on \texttt{Boil\%} alone: all main claims are co-verified by Token-F1, uncapped Recall, \texttt{SubHit}, and generated token length, and models that drift via non-boilerplate prose (\texttt{Qwen2.5-14B}) or Markdown wrappers (\texttt{Gemma-2-9B}) are tracked directly via those primary metrics.
 
-\textbf{Protocol Scope, Archive Coverage, \& Analysis-Plan Transparency.} Operationally, ``locked out-of-sample'' on \texttt{Qwen2.5-14B} (\S\ref{sec:act4}) means the untouched \texttt{D2[50:130]} ($N{=}80$) split was evaluated once on the two doses ($\alpha{\in}\{1.0, 1.25\}$) selected from exploratory \texttt{D2[20:50]} ($N{=}30$), without claiming formal third-party pre-registration. For version transparency, an earlier draft also reported an informal 11-target behavioral calibration exercise on \texttt{D1}--\texttt{D3} (3/11 in-band, 3/11 above, 5/11 below---where the three below-band F1 points on \texttt{Qwen2.5-7B@16k}--\texttt{30k} directly motivated our verbosity-drift disentanglement); we omit it from main-text claims because those informal intervals were not externally pre-registered. Regarding repository coverage, of the \textbf{33,642} controlled runs/traces in Table~\ref{tab:accounting}, \textbf{28,088} are publicly archived as per-item JSONL files (excluding 2,277 preliminary granularity runs). Of the remaining \textbf{5,554} runs, 5,074 are archived as aggregate JSON summaries or compressed archives (including the 780 five-checkpoint white-box traces, 960 sparse probes, 1,520 \texttt{Llama} \texttt{D2} steering runs, 240 \texttt{14B} untouched-split runs, and 24 compressed \texttt{0.5B} full-tensor traces), while 480 early exploratory traces (360 \texttt{takeover\_d2\_v2}, 80 \texttt{D3@30k}, and 40 \texttt{14B} prompt probes) are documented in markdown synthesis tables (\texttt{docs/CROSS\_MODEL\_TAKEOVER\_FINDINGS.md}) without archived per-item JSON files. Note also that the 6,000 next-gen steering subtotal includes both 320-row \texttt{GLM-4} reverse suites (each testing a distinct vector---16k-fit vs.\ 30k-fit---while sharing 80 identical \texttt{r00\_baseline\_512} records; deduplicating those 80 shared baseline rows gives 5,920 unique Stage-2 runs and 33,562 unique controlled runs overall).
+{\sloppy \textbf{Protocol Scope, Archive Coverage, \& Analysis-Plan Transparency.} Operationally, ``locked out-of-sample'' on \texttt{Qwen2.5-14B} (\S\ref{sec:act4}) means the untouched \texttt{D2[50:130]} ($N{=}80$) split was evaluated once on the two doses ($\alpha{\in}\{1.0, 1.25\}$) selected from exploratory \texttt{D2[20:50]} ($N{=}30$), without claiming formal third-party pre-registration. For version transparency, an earlier draft also reported an informal 11-target behavioral calibration exercise on \texttt{D1}--\texttt{D3} (3/11 in-band, 3/11 above, 5/11 below---where the three below-band F1 points on \texttt{Qwen2.5-7B@16k}--\texttt{30k} directly motivated our verbosity-drift disentanglement); we omit it from main-text claims because those informal intervals were not externally pre-registered. Regarding repository coverage, of the \textbf{33,642} controlled runs/traces in Table~\ref{tab:accounting}, \textbf{28,088} are publicly archived as per-item JSONL files (excluding 2,277 preliminary granularity runs). Of the remaining \textbf{5,554} runs, 5,074 are archived as aggregate JSON summaries or compressed archives (including the 780 five-checkpoint white-box traces, 960 sparse probes, 1,520 \texttt{Llama} \texttt{D2} steering runs, 240 \texttt{14B} untouched-split runs, and 24 compressed \texttt{0.5B} full-tensor traces), while 480 early exploratory traces (360 \texttt{takeover\_d2\_v2}, 80 \texttt{D3@30k}, and 40 \texttt{14B} prompt probes) are documented in markdown synthesis tables (\texttt{docs/\allowbreak CROSS\_\allowbreak MODEL\_\allowbreak TAKEOVER\_\allowbreak FINDINGS.md}) without archived per-item JSON files. Note also that the 6,000 next-gen steering subtotal includes both 320-row \texttt{GLM-4} reverse suites (each testing a distinct vector---16k-fit vs.\ 30k-fit---while sharing 80 identical \texttt{r00\_baseline\_512} records; deduplicating those 80 shared baseline rows gives 5,920 unique Stage-2 runs and 33,562 unique controlled runs overall).\par}
 
 \begin{table}[H]
 \centering
@@ -506,6 +381,62 @@ Stage & Suite / Experiment Block & Runs \\
 
 \section{Complete Behavioral Sweep, Fits, and Contrast Figure (\S\ref{sec:act1})}
 \label{app:sweep}
+
+\begin{table*}[t]
+\centering
+\caption{Truncation decoupling (\texttt{cap256}) and four-arm prompt ablation (\texttt{cap=36}) on \texttt{Qwen2.5-7B-Instruct}. Main-sweep baselines ran on L4; follow-up arms on A100 (40 GB).}
+\label{tab:causal_7b_full}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Dataset / Budget & Arm & F1 (\%) & $\Delta$F1 [95\% CI] & $p$ & Rec.$^\dagger$ & SubHit$^\dagger$ & Len (c) & Gen Tok & $\ge 36$t (\%) \\
+\midrule
+\multirow{5}{*}{\texttt{D2\_zh} @ 16k ($N{=}100$)}
+ & Main Baseline & 34.24 & --- & --- & 74.4$^\dagger$ & 47.0$^\dagger$ & 34.5 & --- & --- \\
+ & \texttt{cap256} & 31.53 & $-2.71$ [$-5.5,-0.5$] & 0.018 & \textbf{86.1} & \textbf{51.0} & 52.4 & 60.5 & 56.0 \\
+ & \texttt{sys\_schema} & 66.07 & $+31.83$ [$+22.7,+41.0$] & $<$0.001 & 68.8 & 45.0 & 15.3 & 14.9 & 16.0 \\
+ & \texttt{tail\_repeat} & 60.55 & $+26.31$ [$+19.1,+33.6$] & $<$0.001 & 74.4 & 48.0 & 19.9 & 16.0 & 17.0 \\
+ & \texttt{tail\_schema} & \textbf{68.23} & \textbf{$+33.99$} [$+24.8,+43.0$] & $<$0.001 & 67.2 & 46.0 & \textbf{13.9} & \textbf{12.7} & \textbf{7.0} \\
+\midrule
+\multirow{5}{*}{\texttt{D2\_zh} @ 30k ($N{=}100$)}
+ & Main Baseline & 24.71 & --- & --- & 68.2$^\dagger$ & 44.0$^\dagger$ & 39.9 & --- & --- \\
+ & \texttt{cap256} & 23.92 & $-0.79$ [$-2.2,+0.7$] & 0.278 & \textbf{90.1} & \textbf{52.0} & 55.1 & 80.1 & 77.0 \\
+ & \texttt{sys\_schema} & 53.08 & $+28.37$ [$+20.8,+36.1$] & $<$0.001 & 69.5 & 45.0 & 22.5 & 20.8 & 33.0 \\
+ & \texttt{tail\_repeat} & 56.38 & $+31.67$ [$+24.6,+38.9$] & $<$0.001 & 72.4 & 47.0 & 20.6 & 16.1 & 16.0 \\
+ & \texttt{tail\_schema} & \textbf{64.38} & \textbf{$+39.67$} [$+31.2,+48.1$] & $<$0.001 & 63.9 & 44.0 & \textbf{14.1} & \textbf{12.4} & \textbf{8.0} \\
+\midrule
+\multirow{5}{*}{\texttt{D3\_en} @ 30k ($N{=}80$)}
+ & Main Baseline & 16.13 & --- & --- & 49.4$^\dagger$ & 27.5$^\dagger$ & 128.3 & --- & --- \\
+ & \texttt{cap256} & 14.19 & $-1.94$ [$-3.0,-1.1$] & $<$0.001 & \textbf{52.4} & 27.5 & 240.1 & 62.5 & 63.8 \\
+ & \texttt{sys\_schema} & 21.89 & $+5.75$ [$+2.6,+9.4$] & 0.001 & 50.1 & \textbf{28.8} & 104.2 & 24.2 & 37.5 \\
+ & \texttt{tail\_repeat} & 26.94 & $+10.80$ [$+6.5,+15.7$] & $<$0.001 & 47.4 & 27.5 & 67.2 & 15.8 & 11.2 \\
+ & \texttt{tail\_schema} & \textbf{36.14} & \textbf{$+20.00$} [$+13.1,+27.5$] & $<$0.001 & 40.6 & 27.5 & \textbf{25.6} & \textbf{9.3} & \textbf{0.0} \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize $^\dagger$Main-sweep baselines report first-line Recall/\texttt{SubHit}; follow-up rows report full-text values (identical to first-line under \texttt{tail\_schema}).}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\caption{Cross-scale (\texttt{Qwen2.5-14B}) and cross-family (\texttt{Meta-Llama-3.1-8B}) audit on \texttt{D2\_multifieldqa\_zh} ($N{=}100$, $\pm 0.1$pt rounding on $\Delta$F1).}
+\label{tab:cross_family}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model & 1.7k Base F1 & 30k Base F1 & 30k \texttt{cap256} F1 & 30k Full Rec. & 30k \texttt{cap256} Len/Tok & 30k \texttt{tail\_schema} F1 & $\Delta$F1 ($p$) \\
+\midrule
+\texttt{Qwen2.5-3B} & 63.5 & 52.3 & --- & 55.5$^*$ & 12.2 chars$^*$ & --- & --- \\
+\texttt{Qwen2.5-7B} & 68.6 & \textbf{24.7} & 23.9 & \textbf{90.1} & 80.1 tok (77\% $\ge$36t) & \textbf{64.4} & $+39.7$ ($<$0.001) \\
+\texttt{Qwen2.5-14B} & 65.9 & \textbf{39.0} & 37.9 & \textbf{81.3} & 47.7 tok (33\% $\ge$36t) & \textbf{62.8} & $+23.9$ ($<$0.001) \\
+\texttt{Llama-3.1-8B} & 67.1 & \textbf{60.5} & 61.4 & 75.7 & 25.4 tok (18\% $\ge$36t) & \textbf{62.5} & $+2.0$ (0.578) \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize $^*$\texttt{3B} has no verbosity drift under \texttt{cap=36} (no \texttt{cap256} run). Under \texttt{tail\_schema} at 30k, Recall/\texttt{SubHit} are $63.9/44.0\%$ (\texttt{7B}), $66.4/44.0\%$ (\texttt{14B}), $59.2/35.0\%$ (\texttt{Llama}).}
+\end{table*}
+
 Tables~\ref{tab:sweep4}, \ref{tab:fits}, and \ref{tab:full11} and Figure~\ref{fig:act1_contrast} provide the complete 11-budget four-scale behavioral sweep ($512$--$30{,}000$), parametric Log-Logistic vs.\ Weibull fits, and anti-prior \texttt{D1\_novel} scaling contrast. On \texttt{D3}, our 13-phrase lexical refusal audit identifies $15/80$ ($18.8\%$) refusals at $512$ tokens.
 
 \begin{figure*}[t]
@@ -644,30 +575,51 @@ Research Paradigm (Representative Works) & \shortstack{Evaluation\\Setting} & \s
 \section{Auxiliary White-Box Scaling Ansatz \& Out-of-Sample Model Selection}
 \label{app:act3_ext}
 \label{sec:theory_verify}
+
+\begin{table*}[t]
+\centering
+\caption{Paired white-box residual dynamics on \texttt{D2\_multifieldqa\_zh} ($N{=}20$, $512{\to}16{,}000$ tokens, \texttt{takeover\_d2\_v2} at \texttt{cap=48}; Step-0 internals are invariant to decode cap). \texttt{20--30\%} is \texttt{bin 2}; \texttt{70--90\%} is \texttt{bin 7--8} (\texttt{Llama} \texttt{bin 9} reaches \texttt{0.924}/\texttt{0.936}). Deltas here are paired endpoint shifts ($512{\to}16\text{k}$), distinct from the $\ln L$ regression slopes in Table~\ref{tab:theory5}.}
+\label{tab:act2_paired}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llccccccccccc@{}}
+\toprule
+Model & Cond. & Tok & F1 / Rec & Boil\% & \shortstack{\texttt{Sys\%}\\(Ret.)} & \texttt{BOS\%} & \shortstack{\texttt{s0\_MLP}\\\texttt{\_Tk}} & \shortstack{\texttt{LateAttn}\\\texttt{->Gold}} & \shortstack{\textbf{\texttt{LateMLP}}\\\textbf{\texttt{->Boil}}} & \shortstack{\texttt{20-30\%}\\\texttt{r\_cos}} & \shortstack{\textbf{\texttt{70-90\%}}\\\textbf{\texttt{r\_cos}}} & \shortstack{\textbf{\texttt{70-90\%}}\\\textbf{\texttt{mlp\_cos}}} \\
+\midrule
+\texttt{Qwen2.5-3B} & \texttt{512->16k} & \texttt{9.7->11.3} & \texttt{58.7->64.2 / 61.0} & \texttt{0->0\%} & \texttt{5.06->3.21} (63\%) & \texttt{33.4->30.3} & \texttt{-0.088->-0.141} & \texttt{+14.4->+14.7} & \texttt{+13.1->+12.7} (\textbf{$-0.41$}) & \texttt{0.920} & \texttt{0.906--0.921} & \texttt{0.810--0.821} \\
+\texttt{Llama-3.1-8B} & \texttt{512->16k} & \texttt{15.4->18.7} & \texttt{66.9->65.9 / 70.7} & \texttt{0->0\%} & \texttt{3.36->1.08} (\textbf{32\%}) & \texttt{51.5->49.4} & \texttt{+0.169->+0.078} & \texttt{+7.75->+7.69} & \texttt{+12.2->+12.6} (\textbf{$+0.35$}) & \textbf{\texttt{0.783}} & \texttt{0.913--0.916} & \texttt{0.891--0.905} \\
+\texttt{Qwen2.5-7B} & \texttt{512->16k} & \texttt{13.4->31.8} & \texttt{62.0->39.2 / 84.6} & \textbf{\texttt{5->40\%}} & \texttt{4.92->2.07} (42\%) & \texttt{32.8->31.7} & \texttt{+0.081->+0.183} & \texttt{+11.0->+7.08} ($-3.90$) & \texttt{+12.0->+19.8} (\textbf{$+7.83$}) & \texttt{0.884} & \textbf{\texttt{0.742--0.747}} & \textbf{\texttt{0.512->0.493}} \\
+\texttt{Qwen2.5-7B} & \texttt{16k tail} & \texttt{11.9} & \textbf{\texttt{66.2}} / \texttt{62.8} & \textbf{\texttt{0\%}} & \texttt{tail:16.1} & \texttt{27.1} & \textbf{\texttt{-0.327}} & \texttt{+7.64} & \textbf{\texttt{+9.53} ($-10.27$)} & \texttt{0.891} & \texttt{0.908--0.924} & \texttt{0.844--0.837} \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize $^\dagger$Run at \texttt{cap=48} (\texttt{takeover\_d2\_v2}, summary archived in \texttt{docs/CROSS\_MODEL\_TAKEOVER\_FINDINGS.md}; per-item JSONL not archived). Accordingly, \texttt{7B@16k} \texttt{Full Rec} increases monotonically with decode cap: $77.8\%$ (\texttt{cap=36}, Table~\ref{tab:traj_7_14}) $<$ $84.6\%$ (\texttt{cap=48}, here) $<$ $86.1\%$ (\texttt{cap=256}, Table~\ref{tab:causal_7b}).}
+\end{table*}
+
 \textbf{Conditionally Specified Scaling Ansatz for Next-Token Odds $\Lambda(L)$.}
 Under frozen $s_t$ in Eq.~(\ref{eq:dla_raw}), Step-0 log-odds $z_q(L){\equiv}\ln[P(y_{\mathrm{ctx}})/P(y_{\mathrm{prior}})]$ decompose into Attention minus opposing MLP contributions:
 \begin{equation}
-z_q(L) = \Delta_{\text{emb},q} + \underbrace{\sum_{\ell=1}^{L_{\text{net}}} \Delta_{\text{attn},\ell,q}(L)}_{A_q(L)} - \underbrace{\sum_{\ell=1}^{L_{\text{net}}} \Delta_{\text{mlp},\ell,q}^{\text{prior}-\text{ctx}}(L)}_{M_q(L)}.
+\small z_q(L) = \Delta_{\text{emb},q} + \underbrace{\sum_{\ell}\Delta_{\text{attn},\ell,q}(L)}_{A_q(L)} - \underbrace{\sum_{\ell}\Delta_{\text{mlp},\ell,q}^{\text{prior}-\text{ctx}}(L)}_{M_q(L)}.
 \label{eq:dla}
 \end{equation}
 Let fixed instruction/evidence tokens carry Softmax mass $Z_s$ alongside prefix sinks $Z_{\text{sink}}$ ($Z_0{\equiv}Z_s{+}Z_{\text{sink}}$), and assume effective distractor mass grows approximately as $c\,L^\gamma$. Retaining $Z_0$ in the denominator yields a \textbf{finite-$Z_0$ Log-SNR dilution ansatz}:
 \begin{equation}
-\ln w_s(L) = \ln Z_s - \ln(Z_0 + c\,L^\gamma) = \text{const} - \ln\!\big(1 + (L/L_c)^\gamma\big),
+\footnotesize \ln w_s(L) = \ln Z_s - \ln(Z_0 + c\,L^\gamma) = \text{const} - \ln(1 + (L/L_c)^\gamma),
 \label{eq:lse}
 \end{equation}
 with crossover knee $L_c{\equiv}(Z_0/c)^{1/\gamma}$, motivating $A_q(L){\approx}\Delta_{0,q}{-}a_{\text{attn}}\ln(1{+}(L/L_c)^\gamma)$. Summarizing co-variation between opposing MLP and Attention shifts by the \textbf{empirical log-slope ratio} $\kappa_{\text{mlp}}{\equiv}a_{\mathrm{mlp}}/a_{\mathrm{attn}}$ yields a conditionally specified scaling ansatz:
 \begin{equation}
-z_q(L) = (\Delta_0 - b_0) + \varepsilon_q - \underbrace{(1 + \kappa_{\text{mlp}})a_{\text{attn}}}_{\beta_{\text{eff}}}\ln\!\big(1 + (L/L_c)^\gamma\big).
+\footnotesize z_q(L) = (\Delta_0{-}b_0) + \varepsilon_q - \underbrace{(1{+}\kappa_{\text{mlp}})a_{\text{attn}}}_{\beta_{\text{eff}}}\ln(1{+}(L/L_c)^\gamma).
 \label{eq:unified_z}
 \end{equation}
 Exponentiating Eq.~(\ref{eq:unified_z}) defines a \textbf{pre-selected next-token odds proxy}:
 \begin{equation}
-\Lambda_q(L) \equiv \frac{P(y_{\mathrm{ctx}}|h)}{P(y_{\mathrm{prior}}|h)} = \Lambda_{0,q}\!\left(1{+}(L/L_c)^\gamma\right)^{-\beta_{\mathrm{eff}}} \gtrless 1,
+\small \Lambda_q(L) \equiv \frac{P(y_{\mathrm{ctx}}|h)}{P(y_{\mathrm{prior}}|h)} = \Lambda_{0,q}\!\left(1{+}(L/L_c)^\gamma\right)^{-\beta_{\mathrm{eff}}} \gtrless 1,
 \label{eq:lambda}
 \end{equation}
 capturing whether the pre-selected context token outranks the opposing boilerplate/prior token at Step 0 (a two-token odds proxy, not a model-independent context weight or multi-token accuracy law). Modeling cross-item spread $\varepsilon_q{\sim}\text{Logistic}(0,\tau)$ with scale set from short-window ($L{=}512$) spread $\hat{\tau}{=}\frac{\sqrt{3}}{\pi}\text{SD}(z_{512})$ (\textbf{white-box-calibrated; black-box outcomes withheld from fitting}) gives $R(L){=}\sigma(\bar{z}(L)/\hat{\tau})$, which asymptotically approaches a Log-Logistic curve for $L{\gg}L_c$:
 \begin{equation}
-R(L) = \frac{1}{1 + (L / L_{50})^{\beta}}, \qquad \beta = \frac{\gamma(1+\kappa_{\text{mlp}})a_{\text{attn}}}{\hat{\tau}},
+\small R(L) = \frac{1}{1 + (L / L_{50})^{\beta}}, \quad \beta = \frac{\gamma(1{+}\kappa_{\text{mlp}})a_{\text{attn}}}{\hat{\tau}},
 \label{eq:survival}
 \end{equation}
 with $L_{50}{=}L_c[\exp((\Delta_0{-}b_0)/\beta_{\text{eff}}){-}1]^{1/\gamma}$. Crucially, \texttt{fit\_takeover\_theory.py} evaluates Eq.~(\ref{eq:survival}) along \textbf{two matched channels}: (a) $\bar{z}_{\mathrm{exact}}(L)/\hat{\tau}_{\mathrm{exact}}$ calibrates \texttt{z\_pos\_rate} $P(z_{\mathrm{exact}}{>}0)$, and (b) the operational non-boilerplate margin $\bar{z}_{\mathrm{concise}}(L)/\hat{\tau}_c$ (where $z_{\mathrm{concise}}{>}0$ iff Step 0 is non-boilerplate, $\hat{\tau}_c{=}\frac{\sqrt{3}}{\pi}\text{SD}(z_{\mathrm{concise},512})$) calibrates \texttt{concise\_rate} ($1{-}\text{Boil\%}$). Substituting $z_{\mathrm{exact}}$ directly for \texttt{concise\_rate} substantially underpredicts conciseness (Appendix~\ref{app:act3_ext}) because concise answers often begin with a valid non-boilerplate token other than \texttt{gold\_tok0}. Table~\ref{tab:assumptions} separates the conditional frozen-norm decomposition from modeling assumptions and white-box fitted quantities; Appendix~\ref{app:act3_ext} evaluates Eq.~(\ref{eq:unified_z}) out-of-sample against competing curves (AICc, LOO-CV, and forward extrapolation).
@@ -741,7 +693,7 @@ Model (Pattern) & \texttt{LSE\_g2} & \texttt{LSE\_g1} & \texttt{LogLin} & \textt
 \label{fig:act3_sparse}
 \end{figure*}
 
-Does inference-time KV pruning on a dense-trained checkpoint shrink $Z(L)$ enough to prevent verbosity drift? We probe six suffix-and-decode attention modes on \texttt{Qwen2.5-7B}---\texttt{dense}, \texttt{topk\_naive}, \texttt{topk\_pin\_sys} (pinning \texttt{bos\_sink+system+question+recent\_32}), \texttt{topk\_evict\_sys} (masking \emph{only} \texttt{system}), and 4-token mean-pooled compressed-index \texttt{block\_qsa\_naive} vs.\ \texttt{block\_qsa\_pin\_sys}---over \textbf{960 runs} ($K{=}512$ across 5 budgets on \texttt{D2[0:20]}, 600 runs; $K{=}2048$ on \texttt{D2[20:50]}, 360 runs; Figure~\ref{fig:act3_sparse}, Table~\ref{tab:sparse}; note these post-hoc probes do not test natively sparse-trained models):
+{\sloppy Does inference-time KV pruning on a dense-trained checkpoint shrink $Z(L)$ enough to prevent verbosity drift? We probe six suffix-and-decode attention modes on \texttt{Qwen2.5-7B}---\texttt{dense}, \texttt{topk\_naive}, \texttt{topk\_pin\_sys} (pinning \texttt{bos\_sink+\allowbreak system+\allowbreak question+\allowbreak recent\_32}), \texttt{topk\_evict\_sys} (masking \emph{only} \texttt{system}), and 4-token mean-pooled compressed-index \texttt{block\_qsa\_naive} vs.\ \texttt{block\_qsa\_pin\_sys}---over \textbf{960 runs} ($K{=}512$ across 5 budgets on \texttt{D2[0:20]}, 600 runs; $K{=}2048$ on \texttt{D2[20:50]}, 360 runs; Figure~\ref{fig:act3_sparse}, Table~\ref{tab:sparse}; note these post-hoc probes do not test natively sparse-trained models):\par}
 \begin{enumerate}
     \item \textbf{Heavy-hitter partition stability:} Pruning \textbf{98.2\%} of keys at 30k (\texttt{28,657->528}) shrinks $\ln Z$ by only $0.085$--$0.216$ (\texttt{0.037}--\texttt{0.105} at $K{=}2048$), so \texttt{block\_qsa\_pin\_sys} tracks the dense cliff closely ($z_{\text{exact}}$ \texttt{+10.90->-10.61}, \texttt{Boil 75\%}, LSE $R^2{=}0.9992$, \texttt{D2[20:50]@30k} F1 $18.17\%$ vs.\ dense $18.44\%$, $p{=}0.825$). Because Softmax mass is concentrated in upper-tail heavy-hitter keys \citep{zhang2023h2o}, discarding low-score keys barely perturbs $\ln Z$ at fixed $L$ while the maximum over $L$ distractors still grows with $L$.
     \item \textbf{System-token eviction co-triggers opposing MLP shifts:} Masking \emph{only} \texttt{system} (\texttt{topk\_evict\_sys}) at \texttt{1.7k} increases $M_{\mathrm{net}}$ by \textbf{$+8.27$ logits} ($p{<}0.001$), drops $z_{\text{exact}}$ by $-13.61$, raises \texttt{Boil\%} $0\%{\to}40\%$, and cuts F1 $-28.34$pt ($p{=}0.009$) while raw \texttt{Full Rec} rises ($70.5\%{\to}75.9\%$), pushing \texttt{D2[20:50]@30k} \texttt{Boil\%} to $93.3\%$ ($\Delta M{=}+3.07, p{=}0.002$). This is consistent with co-varying upstream attention routing and downstream opposing MLP shifts.
@@ -830,6 +782,36 @@ Budget $L$ & Mean Tok & \texttt{sys\_attn\%} & \texttt{A\_net} (pre) & \texttt{M
 
 \section{Complete Steering Tables and Qualitative Examples (\S\ref{sec:act4})}
 \label{app:act4_ext}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig6_act4_steering.pdf}
+\caption{\textbf{Decode-Time Steering, Negative Control, \& \texttt{14B} Untouched-Split Test (\S\ref{sec:act4}).} (a) Forward steering on \texttt{D2[20:100]@16k} ($N{=}80$): \texttt{7B} \texttt{L19--L25 MLP} subtraction raises F1 by $+13.43$pt (\texttt{cap256}) and $+12.54$pt (\texttt{cap36}) while cutting boilerplate ($44\%{\to}1\%$), whereas random directions degrade F1 and \texttt{Llama-3.1-8B} shows no detectable shift (n.s.). (b) Reverse \texttt{+v} injection at $512$ tokens induces an $81\%$--$83\%$ boilerplate cliff on \texttt{7B} (\texttt{D2}/\texttt{D3}) while \texttt{Llama-3.1-8B} remains at $0.0\%$ boilerplate through $\alpha{=}-2.0$. (c) Exploratory single-layer scan across \texttt{L19--L25} (\texttt{7B}, $N{=}30$) and \texttt{14B} untouched-split test ($N{=}80$: length \texttt{-2.69t}, $p{=}0.003$; F1 \texttt{+1.17pt}, $p{=}0.695$ n.s.).}
+\label{fig:act4_steering}
+\end{figure*}
+
+
+\begin{table*}[t]
+\centering
+\caption{Synthesis of \texttt{Qwen2.5-7B}, \texttt{14B}, and \texttt{Llama-3.1-8B} steering tests (complete condition tables in Appendix~\ref{app:act4_ext}; cross-generation and sampling tests in Table~\ref{tab:evidence_tier}).}
+\label{tab:steer_summary}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}llll@{}}
+\toprule
+Steering Test (Checkpoint / Split) & Runs & Key Quantitative Result & Scoped Takeaway \\
+\midrule
+Reverse \texttt{+1.5v} @512 (\texttt{7B}, \texttt{D2} $N{=}80$ / \texttt{D3} $N{=}40$) & 960 & F1 \texttt{-46.8} / \texttt{-18.1}pt ($p{<}.001$); Boil \texttt{2.5->81.2\%} / \texttt{5.0->82.5\%} & \textbf{Reverse cliff induction} (\texttt{D2[50:100]}: \texttt{-44.5pt}) \\
+Cross-lingual ZH$\to$EN 0-shot (\texttt{7B}, \texttt{D3@16k} $N{=}40$) & 480 & Late Attn \texttt{-4.50t} ($p{<}.001$, dedup \texttt{-4.21t}); Late MLP \texttt{+0.41pt} & \textbf{Sublayer dissociation}: Attn length vs.\ MLP boilerplate \\
+Exploratory single-layer scan (\texttt{7B}, \texttt{D2@16k} $N{=}30$) & 270 & \texttt{L19} \texttt{-2.60t} (.002); \texttt{L20} \texttt{SubHit +10}; \texttt{L22} Boil \texttt{-61\%} & \textbf{Exploratory scan} (overlaps \texttt{D2[20:100]}) \\
+\textbf{Locked Out-of-Sample} (\texttt{14B}, \texttt{D2[50:130]@30k} $N{=}80$) & 240 & $\alpha{=}1.0$: $\Delta$Tok \textbf{\texttt{-2.69t}} ($p_{\text{adj}}{=}.006$), Boil \texttt{7.5->1.2\%}; F1 \texttt{+1.17} (.695) & \textbf{Undetected F1 effect} (fixed rank-1 vector cuts length) \\
+\textbf{Negative Control} (\texttt{Llama-8B}, \texttt{D2[20:100]} $N{=}80$) & 1,520 & Fwd $|\Delta\text{F1}|{\le}1.14$pt ($p{>}.38$); Rev \texttt{+2.0v}: \texttt{-0.31pt}, \textbf{Boil 0.0\%} & \textbf{No detectable effect (n.s.)} across 19 conditions \\
+\textbf{Exploratory \texttt{D4\_conflict}} (\texttt{7B}, \texttt{D4[15:55]} $N{=}40$) & 680 & Fwd@30k: \textbf{+22.5pt} (\texttt{72.5->95.0\%}, $p_{\mathrm{adj}}{=}.009$); Rev@512: \textbf{-77.5pt} & Lexical entity-adoption control (\texttt{Llama} 280 runs: 100\%) \\
+\textbf{Exploratory 1-Dir.\ Transfer} (\texttt{7B}, \texttt{v\_fact}$\to$\texttt{D2} $N{=}30$) & 150 & \texttt{-v\_fact}: \textbf{+10.4pt F1} (.002), Boil \texttt{43->3\%}; \texttt{+v\_fact}: \textbf{Boil 100\%} & \textbf{Single-model, 1-direction} (\texttt{v\_rule}$\to$\texttt{D4} null \texttt{-5.0pt}) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
 Tables~\ref{tab:singlelayer}--\ref{tab:llama_ctrl} detail the exploratory single-layer scan, reverse injection, exploratory cross-lingual asymmetry, \texttt{14B} exploratory sweep + operational untouched-split test, and \texttt{Llama-3.1-8B} negative controls. Qualitative \texttt{Qwen2.5-7B} examples (\texttt{D2[20:50]@16k}, $N{=}30$, where steering flips \texttt{SubHit} $0{\to}1$ on $5/30$ items vs.\ $1{\to}0$ on $1/30$; on $N{=}80$ \texttt{cap256}, \texttt{SubHit} remains flat at $51.2\%$):
 \begin{itemize}
     \item \textbf{Item 35 (Qualitative Prior-Override Case):} Baseline \texttt{00}: \emph{``The total area of Zhanjiang is 13,200 sq km.''} (wrong pretraining prior, \texttt{SubHit=0}) $\to$ Steered \texttt{02} (\texttt{L19--L25 MLP -1.0v}): \textbf{``12,471 sq km''} (\texttt{F1=1.00}, \texttt{SubHit=1.0}, 7 tok).
@@ -1048,8 +1030,8 @@ Rev @512: Base / \texttt{+1.5} / \texttt{+2.0} & \multicolumn{4}{c}{\textbf{100.
 \label{app:nextgen}
 Table~\ref{tab:nextgen_detail} reports full Stage-2 item-level held-out greedy steering ($N{=}80$, Holm--Bonferroni $m{=}7$ arms; \texttt{7B} \texttt{D2[20:100]} is post-selection relative to \texttt{D2[20:50]}) and Stage-3 3-seed stochastic sampling ($T{=}0.7, \text{top\_}p{=}0.9$, actual seeds $\{101, 202, 303\}$; ``$\pm$'' is descriptive SD across the three seed means, not a 95\% CI) across the unified 11,020-run next-generation suite (\texttt{run\_paper1\_nextgen\_suite.py}). In Stage-1 white-box tracing ($N{=}20$, 8 budgets $512$--$30\text{k}$), frozen-RMSNorm DLA closure holds to mean/max $0.051/0.133$ (\texttt{Qwen3-8B}), $0.022/0.064$ (\texttt{GLM-4-9B-0414}), and $0.039/0.112$ (\texttt{Gemma-3-12B-it}) logits, while system-attention dilution follows three distinct trajectories: log-linear on \texttt{Qwen3-8B} ($w_{\mathrm{sys}}$ $7.32\%{\to}2.42\%$, slope $-0.261$, $R^2{=}0.964$), flat-then-cliff on \texttt{GLM-4-9B-0414} ($7.74\%{\to}6.16\%$ at 16k $\to 2.45\%$ at 30k, linear-in-$\ln L$ $R^2{=}0.408$), and $W{=}1{,}024$ step-drop then global-layer plateau on \texttt{Gemma-3-12B-it} ($5.06\%{\to}2.16\%$ at 1k $\to 1.58\%$ at 30k, $R^2{=}0.597$).
 
-\textbf{Post-Hoc Sensitivity Checks (Non-Overlapping \texttt{D2[50:100]}, Deduplicated \texttt{N=79}/\texttt{N=39}, and Joint Intersection \texttt{N=49}).}
-All main behavioral/attribution tables retain the original item splits (deduplication is a steering-subset sensitivity check, and the conflicting gold on \texttt{D3} pair \texttt{[18,38]} is not adjudicated). To verify that steering effects are driven neither solely by exploratory overlap with \texttt{D2[20:50]} nor by question duplicates (\texttt{D2} \texttt{[56,95]}; \texttt{D3} \texttt{[18,38]}), we archive the standalone executable script \texttt{scripts/tet/run\_sensitivity\_audit.py} (paired item-level bootstrap $B{=}2{,}000$, seed 42; for 3-seed sampling, the 3 seeds are averaged per \texttt{item\_idx} first before item-level resampling). All $p$-values below are \emph{post-hoc, nominal (unadjusted)} exploratory $p$-values outside the original correction families (legacy raw arm mapping: \texttt{7B Rev +1.5v} $\leftrightarrow$ \texttt{03\_inject\_mlp\_late\_a-1.5}; \texttt{D3} Late Attn $\leftrightarrow$ \texttt{10\_ctrl\_attn\_late\_a1.0}):
+{\sloppy \textbf{Post-Hoc Sensitivity Checks (Non-Overlapping \texttt{D2[50:100]}, Deduplicated \texttt{N=79}/\texttt{N=39}, and Joint Intersection \texttt{N=49}).}
+All main behavioral/attribution tables retain the original item splits (deduplication is a steering-subset sensitivity check, and the conflicting gold on \texttt{D3} pair \texttt{[18,38]} is not adjudicated). To verify that steering effects are driven neither solely by exploratory overlap with \texttt{D2[20:50]} nor by question duplicates (\texttt{D2} \texttt{[56,95]}; \texttt{D3} \texttt{[18,38]}), we archive the standalone executable script \texttt{scripts/\allowbreak tet/\allowbreak run\_\allowbreak sensitivity\_\allowbreak audit.py} (paired item-level bootstrap $B{=}2{,}000$, seed 42; for 3-seed sampling, the 3 seeds are averaged per \texttt{item\_idx} first before item-level resampling). All $p$-values below are \emph{post-hoc, nominal (unadjusted)} exploratory $p$-values outside the original correction families (legacy raw arm mapping: \texttt{7B Rev +1.5v} $\leftrightarrow$ \texttt{03\_inject\_mlp\_late\_a-1.5}; \texttt{D3} Late Attn $\leftrightarrow$ \texttt{10\_ctrl\_attn\_late\_a1.0}):\par}
 \begin{itemize}
     \item \textbf{Non-overlapping \texttt{D2[50:100]} ($N{=}50$, relative to \texttt{D2[20:50]}; still contains \texttt{[56,95]}):} \texttt{Qwen2.5-7B@16k} 3-seed F1 $+11.05$pt ($p{=}0.0005$); \texttt{7B@512} Rev $+1.5v$ F1 $-44.46$pt ($p{=}0.0005$); \texttt{Qwen3-8B@30k} greedy Late $-1.0v$ F1 $+10.52$pt ($p{=}0.001$) and 3-seed F1 $+10.71$pt ($p{=}0.001$); \texttt{GLM-4-9B@30k} Early $-1.0v$ F1 $+11.96$pt ($p{=}0.005$), while Mid $-1.0v$ attenuates to $+7.54$pt ($p{=}0.137$ n.s.); \texttt{Gemma-2-9B@7.5k} Fwd \texttt{Boil} $-56.00$pt ($p{=}0.0005$) and Rev@512 $+1.5v$ F1 $-24.79$pt ($p{=}0.0005$).
     \item \textbf{Deduplicated splits (\texttt{D2} dropping \texttt{idx=95}, $N{=}79$; \texttt{D3} dropping \texttt{idx=38}, $N{=}39$):} \texttt{7B} 3-seed $+11.72$pt ($p{=}0.0005$) and Rev $-47.14$pt ($p{=}0.0005$); \texttt{Qwen3} greedy $+9.31$pt ($p{=}0.0005$) and 3-seed $+10.14$pt ($p{=}0.0005$); \texttt{GLM-4} Mid $+9.83$pt ($p{=}0.012$) and Early $+9.74$pt ($p{=}0.0005$); \texttt{Gemma-2} Fwd \texttt{Boil} $-59.49$pt ($p{=}0.0005$) and Rev $-24.13$pt ($p{=}0.0005$); \texttt{D3} cross-lingual Late Attn length $-4.21$t ($p{=}0.0005$).
@@ -1099,5 +1081,16 @@ Model / Budget & Condition & F1 (\%) & $\Delta$F1 ($p$ / $p_{\mathrm{Holm}}$) & 
 \end{tabular}
 }
 \end{table*}
+
+\section{Responsible NLP Research Checklist (ARR)}
+\label{app:checklist}
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+    \item \textbf{A1. Limitations \& Risks:} Yes. Dedicated uncounted \emph{Limitations} and \emph{Ethics Statement} sections follow \S\ref{sec:conclusion}, detailing construct, selection, attribution, archive, and dual-use risks.
+    \item \textbf{A2. Scientific Artifacts (Datasets \& Models):} Yes. All ten open-weight checkpoints (\texttt{Qwen2.5/3} Apache-2.0, \texttt{Llama-3.1} Community License, \texttt{Gemma-2/3} Gemma Terms of Use, \texttt{GLM-4-0414} MIT) and public datasets (\texttt{LongBench MultiFieldQA-zh} MIT, \texttt{NarrativeQA} Apache-2.0) are cited and used strictly for academic research consistent with their intended use. Newly created artifacts (\texttt{D1\_novel}, \texttt{D4\_conflict}, and scripts) are included in the anonymized supplementary archive under MIT license and contain no PII or offensive content.
+    \item \textbf{A3. Computational Experiments:} Yes. Precision (\texttt{bfloat16}, no quantization), model sizes (0.5B--14B), GPU hardware (NVIDIA L4 24\,GB, A100 40\,GB, CMP 170HX 64\,GB), decoding hyperparameters (greedy; 3-seed nucleus sampling $T{=}0.7, \text{top\_}p{=}0.9$, seeds $\{101,202,303\}$), steering doses/layer bands, and paired bootstrap significance tests ($B{=}2{,}000$, Holm--Bonferroni/Bonferroni correction) are reported in \S\ref{sec:protocol} and Appendices~\ref{app:audit}--\ref{app:nextgen}.
+    \item \textbf{A4. Archive Coverage \& Reproducibility:} Partial (transparently disclosed). Of 33,642 controlled runs (33,562 unique), 28,088 per-item JSONL records and all analysis/audit scripts (\texttt{run\_sensitivity\_audit.py}, \texttt{run\_local\_e4\_audit.py}) are bundled in the anonymized supplementary zip; 5,074 runs are provided as aggregate JSON/compressed summaries and 480 early exploratory traces appear in markdown synthesis tables (Appendix~\ref{app:audit}).
+    \item \textbf{A5. Human Subjects / Crowdsourcing / Annotation $\kappa$:} N/A (no human subjects or crowdsourced annotators). Automatic prefix heuristics (\texttt{Boil\%}, \texttt{D3} refusal) have no human inter-annotator $\kappa$, explicitly disclosed in \emph{Limitations} and Appendix~\ref{app:audit}.
+    \item \textbf{A6. Use of AI Assistants:} Yes. Disclosed in \emph{Limitations}: auxiliary coding scripts and English prose polishing were assisted by AI tools; experimental design, execution, statistical verification, and conclusions were led and independently verified by the authors.
+\end{itemize}
 
 \end{document}
