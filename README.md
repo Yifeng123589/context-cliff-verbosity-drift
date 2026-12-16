@@ -1,4 +1,4 @@
-# After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Sufficient Decode-Time Control in Long-Context QA
+# After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Decode-Time Steering in Long-Context QA
 
 **Authors:** Xicheng Wu (`2630110125@stmail.ntu.edu.cn`), Lei Ma* (*Corresponding author: `malei@ntu.edu.cn`; Nantong University)
 
@@ -65,7 +65,7 @@ We are grateful to Ashish Vaswani et al. (2017) for *Attention Is All You Need*;
 
 ```bibtex
 @misc{wu2026afterattention,
-  title  = {After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Sufficient Decode-Time Control in Long-Context QA},
+  title  = {After Attention Dilutes: Verbosity Drift, MLP Output Shifts, and Decode-Time Steering in Long-Context QA},
   author = {Xicheng Wu and Lei Ma},
   year   = {2026},
   note   = {Preprint, Nantong University},
