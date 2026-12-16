@@ -206,7 +206,7 @@ def make_fig0_framework() -> None:
                   C_GRN, lw=3.0, z=4, head=True)
     _bezier_arrow(ax, [(ox, oy), (ox + 6.5, oy - 0.1), (ox + 10.5, oy - 2.2), (ox + 15.6, oy - 6.0)],
                   C_7B, lw=3.2, z=5, head=True)
-    ax.text(ox + 9.2, oy + 1.55, "Retrieval Intact", ha="center", va="center",
+    ax.text(ox + 9.2, oy + 1.55, "High Raw Overlap", ha="center", va="center",
             fontsize=7.8, fontweight="bold", color=C_GRN, zorder=6)
     ax.text(ox + 7.4, oy - 4.7, "Format\nCliff", ha="center", va="center",
             fontsize=7.9, fontweight="bold", color=C_7B, zorder=6)

@@ -518,12 +518,12 @@ To probe whether our decode-time steering handle extends beyond open-ended \text
 \resizebox{\textwidth}{!}{
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Checkpoint (Year / Arch.) & Pattern & \shortstack{DLA Err.\\(mean)} & \shortstack{Tested MLP\\Locus} & \shortstack{Fwd Greedy $N{=}80$\\($\Delta$F1 / $\Delta$Boil, $p_{\mathrm{adj}}$)} & \shortstack{Clean+Dedup $N{=}49$\\(Fwd / Rev, nom.\ $p$)} & \shortstack{Rev @512 $N{=}80$\\($\Delta$F1 / Boil)} & \shortstack{3-Seed Sampling\\($T{=}0.7, p{=}0.9$)} \\
+Checkpoint (Year / Arch.) & Pattern & \shortstack{DLA Err.\\(mean)} & \shortstack{Tested MLP\\Locus} & \shortstack{Fwd Greedy $N{=}80$\\($\Delta$F1 / $\Delta$Boil, $p_{\mathrm{adj}}$)} & \shortstack{Clean+Dedup $N{=}49$\\(Key Contrasts, nom.\ $p$)} & \shortstack{Rev @512 $N{=}80$\\($\Delta$F1 / Boil)} & \shortstack{3-Seed Sampling\\($T{=}0.7, p{=}0.9$)} \\
 \midrule
-\texttt{Qwen2.5-7B} (24 / 28L) & III & 0.037--0.053 & Late (68--93\%) & \textbf{$+13.43$pt} / $-42.5$pt ($<.001$) & \textbf{$+10.55$}$^\parallel$ / \textbf{$-45.02$} (.0005) & \textbf{$-46.8$pt} / \textbf{81.2\%} & \textbf{$+12.02$pt} (Boil $-47.5$) \\
-\texttt{Qwen3-8B} (25 / 36L) & III & 0.051 & Late (67--89\%) & \textbf{$+9.20$pt} / $-6.2$pt (.007) & \textbf{$+10.73$} (.001) / $+10.89^\parallel$ & $+0.02$pt / 2.5\%$^\dagger$ & \textbf{$+10.04$pt} (Boil $0\%$) \\
+\texttt{Qwen2.5-7B} (24 / 28L) & III & 0.037--0.053 & Late (68--93\%) & \textbf{$+13.43$pt} / $-42.5$pt ($<.001$) & Samp \textbf{$+10.55$}$^\parallel$ / Rev \textbf{$-45.02$} (.0005) & \textbf{$-46.8$pt} / \textbf{81.2\%} & \textbf{$+12.02$pt} (Boil $-47.5$) \\
+\texttt{Qwen3-8B} (25 / 36L) & III & 0.051 & Late (67--89\%) & \textbf{$+9.20$pt} / $-6.2$pt (.007) & Fwd \textbf{$+10.73$} (.001) / Samp \textbf{$+10.89$}$^\parallel$ & $+0.02$pt / 2.5\%$^\dagger$ & \textbf{$+10.04$pt} (Boil $0\%$) \\
 \texttt{GLM-4-9B-0414} (25 / 40L) & III & 0.022 & Early/Mid (10--64\%) & Mid \textbf{$+9.88$} ($-70$B) / Early \textbf{$+9.59$} & Early \textbf{$+12.25$} (.001) / Mid $+7.40$ (.15) & $-2.85$pt (nom.)$^\ddagger$ / 5.0\% & Late n.s. ($+1.54$pt, $p{=}.229$) \\
-\texttt{Gemma-2-9B} (24 / 42L SW) & III & 0.044$^*$--0.045 & Late/Mid (38--90\%) & $-0.34$pt (n.s.) / \textbf{$-58.8$pt} ($<.001$) & Boil \textbf{$-57.1$} / Rev \textbf{$-24.48$} (.0005) & \textbf{$-24.32$pt} / \textbf{38.8\%} & F1 n.s.; Boil \textbf{$-55.0$pt} \\
+\texttt{Gemma-2-9B} (24 / 42L SW) & III & 0.044$^*$--0.045 & Late/Mid (38--90\%) & $-0.34$pt (n.s.) / \textbf{$-58.8$pt} ($<.001$) & Fwd Boil \textbf{$-57.1$} / Rev \textbf{$-24.48$} (.0005) & \textbf{$-24.32$pt} / \textbf{38.8\%} & F1 n.s.; Boil \textbf{$-55.0$pt} \\
 \texttt{Qwen2.5-14B} (24 / 48L) & III & unlogged$^\S$ & Mid (38--60\%) & $+1.17$pt (.695); \textbf{$-2.69$t} (.006) & (Untouched \texttt{[50:130]} $N{=}80$) & $-9.89$pt (mid-arm)$^\S$ / 1.2\% & --- \\
 \texttt{Llama-3.1-8B} (24 / 32L) & II & 0.039 & Late (69--91\%) & $+0.15$pt (n.s.) / $1.2\%$ & --- (1,800 greedy n.s.) & $-0.31$pt / \textbf{0.0\%} & --- \\
 \texttt{Gemma-3-12B} (25 / 48L 5:1) & I/II & 0.039 & Late (67--90\%) & Late $+0.82$ (.376); Early $+1.45$ (.049)$^\sharp$ & --- ($0\%$ Boil) & $-0.54$pt / \textbf{1.2\%} & $+1.21$pt (.096; Boil $0.8\%$) \\

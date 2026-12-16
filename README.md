@@ -35,7 +35,7 @@ This repository contains the two-column LaTeX preprint (`paper/Wu_2026_After_Att
 
 ## Repository Layout
 
-- `paper/` — Two-column LaTeX source (`main.tex`, `references.bib`, `main.bbl`), arXiv source package (`arxiv_v1_latex_source.zip`), figure generator (`generate_unified_figures.py`), figures (`figures/fig0_framework` + `fig1..fig7.{pdf,png}`), compiled preprint (`Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `main.pdf`), and `verified_numbers.json`.
+- `paper/` — Full preprint / TMLR edition (`main.tex`, `references.bib`, `main.bbl`, `Wu_2026_After_Attention_Dilutes_Preprint.pdf`, `arxiv_v1_latex_source.zip`), figure generator (`generate_unified_figures.py`), figures (`figures/fig0_framework` + `fig1..fig7.{pdf,png}`), `verified_numbers.json`, and `paper/emnlp/` (8-page double-blind EMNLP/ARR submission edition: `main_emnlp.tex`, `EMNLP_2026_Anonymous_Submission.pdf`, `emnlp_2026_anonymous_source.zip`).
 - `docs/` — Draft and TET synthesis notes (`UNIFIED_PAPER_DRAFT.md`, `TET_RESEARCH_SYNTHESIS.md`, `CROSS_MODEL_TAKEOVER_FINDINGS.md`, `TET_05B_FINDINGS.md`).
 - `scripts/` — Granularity audit (`p3_run_*.py`), controlled-evidence sweeps (`e1_*.py`, `e2_*.py`, `e4_*.py`), expanded benchmark builder (`build_d2_expanded_bench.py`), and `scripts/tet/` (`tet_core.py`, `run_paper1_nextgen_suite.py`, `download_nextgen_models.py`, `run_local_e4_audit.py`, `run_sensitivity_audit.py`, `causal_mlp_steering.py`, `sparse_attn_partition_probe.py`, `run_d4_conflict_pipeline.py`).
 - `requirements.txt` — Core dependency specification (`run_sensitivity_audit.py` and `run_local_e4_audit.py` require Python standard library only).
