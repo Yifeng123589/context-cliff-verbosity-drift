@@ -1,5 +1,5 @@
 # Core runtime dependencies for analysis, figure generation, and white-box tracing
-# Standard-library only for scripts/tet/run_sensitivity_audit.py and run_local_e4_audit.py
+# Standard-library only for scripts/tet/run_sensitivity_audit.py, rebuild_nextgen_summary.py, and run_local_e4_audit.py
 torch>=2.4.0
 transformers>=4.46.0
 accelerate>=0.34.0
@@ -7,3 +7,5 @@ numpy>=1.26.0
 scipy>=1.11.0
 jieba>=0.42.1
 matplotlib>=3.8.0
+# Optional tokenizer dependency required by some open-weight checkpoints (e.g., GLM-4)
+tiktoken>=0.7.0

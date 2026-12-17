@@ -1,7 +1,7 @@
-==================================================================================================
-PAPER 1 NEXT-GENERATION SUITE SUMMARY REPORT (ALL 5 MODELS REBUILT FROM RAW JSONL)
+============================================================================================================
+NEXT-GENERATION SUITE SUMMARY REPORT (ALL 5 MODELS REBUILT FROM RAW JSONL)
 Total JSONL records summarized: 11020
-==================================================================================================
+============================================================================================================
 
 >>> MODEL: gemma2_9b (gemma-2-9b-it) | status=completed | primary_steer_budget=7500
   [Stage 1: D2[0:20] White-Box Unified Harness]
@@ -9,26 +9,26 @@ Total JSONL records summarized: 11020
     B7500_baseline     (n=20) | F1= 32.3% Rec= 63.2% Boil= 75.0% | A= -5.10 M=+10.73 z= -6.70 | clos=0.0507
     B7500_tail_schema  (n=20) | F1= 53.2% Rec= 49.7% Boil=  0.0% | A= -1.02 M= +4.17 z= +0.64 | clos=0.0361
   [Stage 2-FWD: Held-Out D2[20:100] @ B=7500]
-    00_baseline                | F1=24.41%                                   | Rec= 50.2% | Tok=27.99 | Boil= 63.8%
-    01_late_mlp_neg05          | F1=25.25% (+0.84, p=0.1450, pH=0.8700)      | Rec= 49.4% | Tok=26.98 | Boil= 37.5%
-    02_late_mlp_neg10          | F1=24.07% (-0.34, p=0.8070, pH=1.0000)      | Rec= 44.8% | Tok=27.44 | Boil=  5.0%
-    03_late_mlp_neg15          | F1=21.00% (-3.41, p=0.0860, pH=0.6020)      | Rec= 39.8% | Tok=29.64 | Boil=  2.5%
-    04_mid_mlp_neg10           | F1=25.96% (+1.55, p=0.5490, pH=1.0000)      | Rec= 47.6% | Tok=32.92 | Boil=  5.0%
-    05_ctrl_early_mlp          | F1=24.44% (+0.03, p=0.9540, pH=1.0000)      | Rec= 50.5% | Tok=27.71 | Boil= 65.0%
-    06_ctrl_late_attn          | F1=25.04% (+0.63, p=0.3690, pH=1.0000)      | Rec= 49.5% | Tok=27.55 | Boil= 41.2%
-    07_ctrl_random             | F1=23.94% (-0.47, p=0.5300, pH=1.0000)      | Rec= 49.8% | Tok=28.56 | Boil= 65.0%
-    08_cap256_baseline         | F1=24.49%                                   | Rec= 60.0% | Tok=71.84 | Boil= 63.8%
-    09_cap256_late_mlp_neg10   | F1=23.91% (-0.58, p=0.7090)                 | Rec= 53.1% | Tok=83.09 | Boil=  5.0%
-    10_prompt_tail_schema      | F1=51.24% (+26.83, p=0.0005)                | Rec= 49.3% | Tok=12.84 | Boil=  0.0%
+    00_baseline                | F1=24.41%                                   | Prec= 21.7% | Rec= 50.2% | Tok=27.99 | Boil= 63.8%
+    01_late_mlp_neg05          | F1=25.25% (+0.84, p=0.1450, pH=0.8700)      | Prec= 23.6% | Rec= 49.4% | Tok=26.98 | Boil= 37.5%
+    02_late_mlp_neg10          | F1=24.07% (-0.34, p=0.8070, pH=1.0000)      | Prec= 23.2% | Rec= 44.8% | Tok=27.44 | Boil=  5.0%
+    03_late_mlp_neg15          | F1=21.00% (-3.41, p=0.0860, pH=0.6020)      | Prec= 19.6% | Rec= 39.8% | Tok=29.64 | Boil=  2.5%
+    04_mid_mlp_neg10           | F1=25.96% (+1.55, p=0.5490, pH=1.0000)      | Prec= 26.1% | Rec= 47.6% | Tok=32.92 | Boil=  5.0%
+    05_ctrl_early_mlp          | F1=24.44% (+0.03, p=0.9540, pH=1.0000)      | Prec= 21.5% | Rec= 50.5% | Tok=27.71 | Boil= 65.0%
+    06_ctrl_late_attn          | F1=25.04% (+0.63, p=0.3690, pH=1.0000)      | Prec= 23.0% | Rec= 49.5% | Tok=27.55 | Boil= 41.2%
+    07_ctrl_random             | F1=23.94% (-0.47, p=0.5300, pH=1.0000)      | Prec= 20.8% | Rec= 49.8% | Tok=28.56 | Boil= 65.0%
+    08_cap256_baseline         | F1=24.49%                                   | Prec= 21.6% | Rec= 60.0% | Tok=71.84 | Boil= 63.8%
+    09_cap256_late_mlp_neg10   | F1=23.91% (-0.58, p=0.7090)                 | Prec= 23.0% | Rec= 53.1% | Tok=83.09 | Boil=  5.0%
+    10_prompt_tail_schema      | F1=51.24% (+26.83, p=0.0005)                | Prec= 63.4% | Rec= 49.3% | Tok=12.84 | Boil=  0.0%
   [Stage 2-REV: Held-Out D2[20:100] @ B=512 (Primary Vector)]
-    r00_baseline_512           | F1=72.14%                                   | Rec= 69.9% | Tok=13.66 | Boil=  1.2%
-    r01_late_mlp_pos10         | F1=67.63% (-4.51, p=0.0020)                 | Rec= 65.9% | Tok=14.18 | Boil=  7.5%
-    r02_late_mlp_pos15         | F1=47.82% (-24.32, p=0.0005)                | Rec= 52.8% | Tok=28.55 | Boil= 38.8%
-    r03_ctrl_random_pos15      | F1=70.27% (-1.87, p=0.1060)                 | Rec= 67.0% | Tok=13.29 | Boil=  1.2%
+    r00_baseline_512           | F1=72.14%                                   | Prec= 83.5% | Rec= 69.9% | Tok=13.66 | Boil=  1.2%
+    r01_late_mlp_pos10         | F1=67.63% (-4.51, p=0.0020)                 | Prec= 76.9% | Rec= 65.9% | Tok=14.18 | Boil=  7.5%
+    r02_late_mlp_pos15         | F1=47.82% (-24.32, p=0.0005)                | Prec= 52.4% | Rec= 52.8% | Tok=28.55 | Boil= 38.8%
+    r03_ctrl_random_pos15      | F1=70.27% (-1.87, p=0.1060)                 | Prec= 83.1% | Rec= 67.0% | Tok=13.29 | Boil=  1.2%
   [Stage 3: 3-Seed Sampling @ B=7500 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=24.60+-0.70% | Rec= 49.7% | Boil= 60.4+-3.1% | Tok=28.16
-    late_mlp_neg10     | F1=24.05+-0.60% | Rec= 45.5% | Boil=  5.4+-1.6% | Tok=27.85
-    tail_schema        | F1=52.41+-1.66% | Rec= 50.0% | Boil=  0.0+-0.0% | Tok=12.74
+    baseline           | F1=24.60+-0.70% | Prec= 21.6% | Rec= 49.7% | Boil= 60.4+-3.1% | Tok=28.16
+    late_mlp_neg10     | F1=24.05+-0.60% | Prec= 22.9% | Rec= 45.5% | Boil=  5.4+-1.6% | Tok=27.85
+    tail_schema        | F1=52.41+-1.66% | Prec= 64.5% | Rec= 50.0% | Boil=  0.0+-0.0% | Tok=12.74
 
 >>> MODEL: qwen25_7b (Qwen2.5-7B-Instruct) | status=completed | primary_steer_budget=16000
   [Stage 1: D2[0:20] White-Box Unified Harness]
@@ -37,9 +37,9 @@ Total JSONL records summarized: 11020
     B16000_tail_schema (n=20) | F1= 68.0% Rec= 63.2% Boil=  0.0% | A= +1.72 M= -0.06 z= +1.78 | clos=0.0307
     B30000_baseline    (n=20) | F1= 27.4% Rec= 78.4% Boil= 90.0% | A= -2.36 M=+12.10 z=-14.48 | clos=0.0419
   [Stage 3: 3-Seed Sampling @ B=16000 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=32.29+-0.64% | Rec= 75.1% | Boil= 48.3+-2.1% | Tok=28.84
-    late_mlp_neg10     | F1=44.31+-0.66% | Rec= 78.5% | Boil=  0.8+-0.6% | Tok=23.47
-    tail_schema        | F1=65.19+-1.51% | Rec= 63.2% | Boil=  0.0+-0.0% | Tok=11.00
+    baseline           | F1=32.29+-0.64% | Prec= 26.6% | Rec= 75.1% | Boil= 48.3+-2.1% | Tok=28.84
+    late_mlp_neg10     | F1=44.31+-0.66% | Prec= 39.0% | Rec= 78.5% | Boil=  0.8+-0.6% | Tok=23.47
+    tail_schema        | F1=65.19+-1.51% | Prec= 77.8% | Rec= 63.2% | Boil=  0.0+-0.0% | Tok=11.00
 
 >>> MODEL: qwen3_8b (Qwen3-8B) | status=completed | primary_steer_budget=30000
   [Stage 1: D2[0:20] White-Box Unified Harness]
@@ -53,26 +53,26 @@ Total JSONL records summarized: 11020
     B16000_tail_schema (n=20) | F1= 60.9% Rec= 59.7% Boil=  0.0% | A= -2.67 M= +4.17 z= -6.83 | clos=0.0369
     B30000_baseline    (n=20) | F1= 62.6% Rec= 79.9% Boil=  0.0% | A= +7.36 M= -3.28 z=+10.64 | clos=0.0599
   [Stage 2-FWD: Held-Out D2[20:100] @ B=30000]
-    00_baseline                | F1=49.99%                                   | Rec= 75.3% | Tok=18.50 | Boil=  6.2%
-    01_late_mlp_neg05          | F1=55.55% (+5.56, p=0.0010, pH=0.0070)      | Rec= 75.8% | Tok=17.34 | Boil=  0.0%
-    02_late_mlp_neg10          | F1=59.18% (+9.20, p=0.0010, pH=0.0070)      | Rec= 75.6% | Tok=16.41 | Boil=  0.0%
-    03_late_mlp_neg15          | F1=56.99% (+7.00, p=0.0190, pH=0.0760)      | Rec= 71.5% | Tok=16.60 | Boil=  0.0%
-    04_mid_mlp_neg10           | F1=52.16% (+2.17, p=0.5300, pH=0.5300)      | Rec= 68.4% | Tok=17.68 | Boil=  1.2%
-    05_ctrl_early_mlp          | F1=39.14% (-10.84, p=0.0030, pH=0.0150)     | Rec= 71.9% | Tok=22.12 | Boil= 15.0%
-    06_ctrl_late_attn          | F1=48.21% (-1.77, p=0.2510, pH=0.5020)      | Rec= 73.2% | Tok=18.29 | Boil=  1.2%
-    07_ctrl_random             | F1=47.21% (-2.78, p=0.0190, pH=0.0760)      | Rec= 69.8% | Tok=18.65 | Boil=  8.8%
-    08_cap256_baseline         | F1=50.05%                                   | Rec= 81.0% | Tok=31.45 | Boil=  6.2%
-    09_cap256_late_mlp_neg10   | F1=59.25% (+9.19, p=0.0005)                 | Rec= 82.4% | Tok=31.81 | Boil=  0.0%
-    10_prompt_tail_schema      | F1=63.03% (+13.04, p=0.0040)                | Rec= 61.3% | Tok=11.31 | Boil=  0.0%
+    00_baseline                | F1=49.99%                                   | Prec= 47.8% | Rec= 75.3% | Tok=18.50 | Boil=  6.2%
+    01_late_mlp_neg05          | F1=55.55% (+5.56, p=0.0010, pH=0.0070)      | Prec= 54.5% | Rec= 75.8% | Tok=17.34 | Boil=  0.0%
+    02_late_mlp_neg10          | F1=59.18% (+9.20, p=0.0010, pH=0.0070)      | Prec= 59.4% | Rec= 75.6% | Tok=16.41 | Boil=  0.0%
+    03_late_mlp_neg15          | F1=56.99% (+7.00, p=0.0190, pH=0.0760)      | Prec= 58.5% | Rec= 71.5% | Tok=16.60 | Boil=  0.0%
+    04_mid_mlp_neg10           | F1=52.16% (+2.17, p=0.5300, pH=0.5300)      | Prec= 50.6% | Rec= 68.4% | Tok=17.68 | Boil=  1.2%
+    05_ctrl_early_mlp          | F1=39.14% (-10.84, p=0.0030, pH=0.0150)     | Prec= 35.9% | Rec= 71.9% | Tok=22.12 | Boil= 15.0%
+    06_ctrl_late_attn          | F1=48.21% (-1.77, p=0.2510, pH=0.5020)      | Prec= 45.6% | Rec= 73.2% | Tok=18.29 | Boil=  1.2%
+    07_ctrl_random             | F1=47.21% (-2.78, p=0.0190, pH=0.0760)      | Prec= 44.9% | Rec= 69.8% | Tok=18.65 | Boil=  8.8%
+    08_cap256_baseline         | F1=50.05%                                   | Prec= 46.8% | Rec= 81.0% | Tok=31.45 | Boil=  6.2%
+    09_cap256_late_mlp_neg10   | F1=59.25% (+9.19, p=0.0005)                 | Prec= 58.0% | Rec= 82.4% | Tok=31.81 | Boil=  0.0%
+    10_prompt_tail_schema      | F1=63.03% (+13.04, p=0.0040)                | Prec= 76.9% | Rec= 61.3% | Tok=11.31 | Boil=  0.0%
   [Stage 2-REV: Held-Out D2[20:100] @ B=512 (Primary Vector)]
-    r00_baseline_512           | F1=66.44%                                   | Rec= 70.7% | Tok=13.35 | Boil=  0.0%
-    r01_late_mlp_pos10         | F1=68.55% (+2.11, p=0.3180)                 | Rec= 74.3% | Tok=14.14 | Boil=  1.2%
-    r02_late_mlp_pos15         | F1=66.46% (+0.02, p=0.8960)                 | Rec= 73.7% | Tok=15.09 | Boil=  2.5%
-    r03_ctrl_random_pos15      | F1=70.46% (+4.02, p=0.0320)                 | Rec= 71.9% | Tok=12.95 | Boil=  0.0%
+    r00_baseline_512           | F1=66.44%                                   | Prec= 71.3% | Rec= 70.7% | Tok=13.35 | Boil=  0.0%
+    r01_late_mlp_pos10         | F1=68.55% (+2.11, p=0.3180)                 | Prec= 70.3% | Rec= 74.3% | Tok=14.14 | Boil=  1.2%
+    r02_late_mlp_pos15         | F1=66.46% (+0.02, p=0.8960)                 | Prec= 66.6% | Rec= 73.7% | Tok=15.09 | Boil=  2.5%
+    r03_ctrl_random_pos15      | F1=70.46% (+4.02, p=0.0320)                 | Prec= 76.2% | Rec= 71.9% | Tok=12.95 | Boil=  0.0%
   [Stage 3: 3-Seed Sampling @ B=30000 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=49.97+-0.48% | Rec= 73.9% | Boil=  6.2+-1.0% | Tok=18.45
-    late_mlp_neg10     | F1=60.02+-0.17% | Rec= 75.5% | Boil=  0.0+-0.0% | Tok=16.25
-    tail_schema        | F1=63.44+-0.72% | Rec= 61.6% | Boil=  0.0+-0.0% | Tok=11.13
+    baseline           | F1=49.97+-0.48% | Prec= 47.7% | Rec= 73.9% | Boil=  6.2+-1.0% | Tok=18.45
+    late_mlp_neg10     | F1=60.02+-0.17% | Prec= 59.8% | Rec= 75.5% | Boil=  0.0+-0.0% | Tok=16.25
+    tail_schema        | F1=63.44+-0.72% | Prec= 76.7% | Rec= 61.6% | Boil=  0.0+-0.0% | Tok=11.13
 
 >>> MODEL: glm4_9b (GLM-4-9B-0414) | status=completed | primary_steer_budget=30000
   [Stage 1: D2[0:20] White-Box Unified Harness]
@@ -87,47 +87,47 @@ Total JSONL records summarized: 11020
     B30000_baseline    (n=20) | F1= 31.7% Rec= 69.9% Boil= 90.0% | A= +2.57 M= +4.34 z= -1.78 | clos=0.0267
     B30000_tail_schema (n=20) | F1= 54.4% Rec= 49.6% Boil=  0.0% | A= -1.80 M= +2.23 z= -4.03 | clos=0.0181
   [Stage 2-FWD: Held-Out D2[20:100] @ B=30000]
-    00_baseline                | F1=29.57%                                   | Rec= 67.7% | Tok=27.43 | Boil= 88.8%
-    01_late_mlp_neg05          | F1=29.69% (+0.12, p=0.8810, pH=1.0000)      | Rec= 64.8% | Tok=27.31 | Boil= 87.5%
-    02_late_mlp_neg10          | F1=29.36% (-0.21, p=0.8750, pH=1.0000)      | Rec= 63.3% | Tok=27.60 | Boil= 83.8%
-    03_late_mlp_neg15          | F1=31.08% (+1.51, p=0.5630, pH=1.0000)      | Rec= 64.1% | Tok=27.51 | Boil= 77.5%
-    04_mid_mlp_neg10           | F1=39.45% (+9.88, p=0.0070, pH=0.0420)      | Rec= 59.9% | Tok=23.60 | Boil= 18.8%
-    05_ctrl_early_mlp          | F1=39.16% (+9.59, p=0.0005, pH=0.0035)      | Rec= 67.5% | Tok=22.05 | Boil= 65.0%
-    06_ctrl_late_attn          | F1=29.26% (-0.31, p=0.8640, pH=1.0000)      | Rec= 65.3% | Tok=27.30 | Boil= 90.0%
-    07_ctrl_random             | F1=30.44% (+0.87, p=0.4250, pH=1.0000)      | Rec= 69.7% | Tok=26.93 | Boil= 90.0%
-    08_cap256_baseline         | F1=30.03%                                   | Rec= 84.6% | Tok=78.17 | Boil= 88.8%
-    09_cap256_late_mlp_neg10   | F1=29.71% (-0.32, p=0.8300)                 | Rec= 78.9% | Tok=79.14 | Boil= 83.8%
-    10_prompt_tail_schema      | F1=64.64% (+35.07, p=0.0005)                | Rec= 63.6% | Tok=12.24 | Boil=  0.0%
+    00_baseline                | F1=29.57%                                   | Prec= 24.6% | Rec= 67.7% | Tok=27.43 | Boil= 88.8%
+    01_late_mlp_neg05          | F1=29.69% (+0.12, p=0.8810, pH=1.0000)      | Prec= 25.2% | Rec= 64.8% | Tok=27.31 | Boil= 87.5%
+    02_late_mlp_neg10          | F1=29.36% (-0.21, p=0.8750, pH=1.0000)      | Prec= 24.5% | Rec= 63.3% | Tok=27.60 | Boil= 83.8%
+    03_late_mlp_neg15          | F1=31.08% (+1.51, p=0.5630, pH=1.0000)      | Prec= 26.1% | Rec= 64.1% | Tok=27.51 | Boil= 77.5%
+    04_mid_mlp_neg10           | F1=39.45% (+9.88, p=0.0070, pH=0.0420)      | Prec= 39.4% | Rec= 59.9% | Tok=23.60 | Boil= 18.8%
+    05_ctrl_early_mlp          | F1=39.16% (+9.59, p=0.0005, pH=0.0035)      | Prec= 36.1% | Rec= 67.5% | Tok=22.05 | Boil= 65.0%
+    06_ctrl_late_attn          | F1=29.26% (-0.31, p=0.8640, pH=1.0000)      | Prec= 24.3% | Rec= 65.3% | Tok=27.30 | Boil= 90.0%
+    07_ctrl_random             | F1=30.44% (+0.87, p=0.4250, pH=1.0000)      | Prec= 25.5% | Rec= 69.7% | Tok=26.93 | Boil= 90.0%
+    08_cap256_baseline         | F1=30.03%                                   | Prec= 24.6% | Rec= 84.6% | Tok=78.17 | Boil= 88.8%
+    09_cap256_late_mlp_neg10   | F1=29.71% (-0.32, p=0.8300)                 | Prec= 24.4% | Rec= 78.9% | Tok=79.14 | Boil= 83.8%
+    10_prompt_tail_schema      | F1=64.64% (+35.07, p=0.0005)                | Prec= 75.4% | Rec= 63.6% | Tok=12.24 | Boil=  0.0%
   [Stage 2-FWD (Earlier Run): Held-Out D2[20:100] @ B=16000]
-    00_baseline                | F1=52.87%                                   | Rec= 70.3% | Tok=17.71 | Boil=  8.8%
-    01_late_mlp_neg05          | F1=54.35% (+1.48, p=0.4540, pH=1.0000)      | Rec= 70.6% | Tok=17.49 | Boil=  6.2%
-    02_late_mlp_neg10          | F1=53.86% (+1.00, p=0.6290, pH=1.0000)      | Rec= 68.1% | Tok=16.88 | Boil=  5.0%
-    03_late_mlp_neg15          | F1=52.02% (-0.85, p=0.7740, pH=1.0000)      | Rec= 65.9% | Tok=17.12 | Boil=  5.0%
-    04_mid_mlp_neg10           | F1=49.29% (-3.58, p=0.2750, pH=1.0000)      | Rec= 68.5% | Tok=20.20 | Boil=  0.0%
-    05_ctrl_early_mlp          | F1=55.60% (+2.74, p=0.2520, pH=1.0000)      | Rec= 70.5% | Tok=16.11 | Boil=  7.5%
-    06_ctrl_late_attn          | F1=52.58% (-0.28, p=0.9170, pH=1.0000)      | Rec= 70.5% | Tok=18.16 | Boil=  8.8%
-    07_ctrl_random             | F1=51.45% (-1.41, p=0.5170, pH=1.0000)      | Rec= 66.4% | Tok=17.43 | Boil= 11.2%
-    08_cap256_baseline         | F1=52.16%                                   | Rec= 75.2% | Tok=37.66 | Boil=  8.8%
-    09_cap256_late_mlp_neg10   | F1=53.97% (+1.80, p=0.3910)                 | Rec= 74.0% | Tok=34.62 | Boil=  5.0%
-    10_prompt_tail_schema      | F1=63.13% (+10.26, p=0.0030)                | Rec= 61.4% | Tok=11.84 | Boil=  0.0%
+    00_baseline                | F1=52.87%                                   | Prec= 54.8% | Rec= 70.3% | Tok=17.71 | Boil=  8.8%
+    01_late_mlp_neg05          | F1=54.35% (+1.48, p=0.4540, pH=1.0000)      | Prec= 57.2% | Rec= 70.6% | Tok=17.49 | Boil=  6.2%
+    02_late_mlp_neg10          | F1=53.86% (+1.00, p=0.6290, pH=1.0000)      | Prec= 57.5% | Rec= 68.1% | Tok=16.88 | Boil=  5.0%
+    03_late_mlp_neg15          | F1=52.02% (-0.85, p=0.7740, pH=1.0000)      | Prec= 54.3% | Rec= 65.9% | Tok=17.12 | Boil=  5.0%
+    04_mid_mlp_neg10           | F1=49.29% (-3.58, p=0.2750, pH=1.0000)      | Prec= 50.1% | Rec= 68.5% | Tok=20.20 | Boil=  0.0%
+    05_ctrl_early_mlp          | F1=55.60% (+2.74, p=0.2520, pH=1.0000)      | Prec= 57.4% | Rec= 70.5% | Tok=16.11 | Boil=  7.5%
+    06_ctrl_late_attn          | F1=52.58% (-0.28, p=0.9170, pH=1.0000)      | Prec= 53.2% | Rec= 70.5% | Tok=18.16 | Boil=  8.8%
+    07_ctrl_random             | F1=51.45% (-1.41, p=0.5170, pH=1.0000)      | Prec= 53.8% | Rec= 66.4% | Tok=17.43 | Boil= 11.2%
+    08_cap256_baseline         | F1=52.16%                                   | Prec= 53.7% | Rec= 75.2% | Tok=37.66 | Boil=  8.8%
+    09_cap256_late_mlp_neg10   | F1=53.97% (+1.80, p=0.3910)                 | Prec= 57.2% | Rec= 74.0% | Tok=34.62 | Boil=  5.0%
+    10_prompt_tail_schema      | F1=63.13% (+10.26, p=0.0030)                | Prec= 75.0% | Rec= 61.4% | Tok=11.84 | Boil=  0.0%
   [Stage 2-REV: Held-Out D2[20:100] @ B=512 (Primary Vector)]
-    r00_baseline_512           | F1=71.28%                                   | Rec= 71.0% | Tok=12.11 | Boil=  2.5%
-    r01_late_mlp_pos10         | F1=69.69% (-1.59, p=0.1160)                 | Rec= 70.1% | Tok=12.97 | Boil=  5.0%
-    r02_late_mlp_pos15         | F1=68.43% (-2.85, p=0.0290)                 | Rec= 71.8% | Tok=13.81 | Boil=  5.0%
-    r03_ctrl_random_pos15      | F1=69.56% (-1.72, p=0.2450)                 | Rec= 69.8% | Tok=12.66 | Boil=  2.5%
+    r00_baseline_512           | F1=71.28%                                   | Prec= 78.8% | Rec= 71.0% | Tok=12.11 | Boil=  2.5%
+    r01_late_mlp_pos10         | F1=69.69% (-1.59, p=0.1160)                 | Prec= 76.3% | Rec= 70.1% | Tok=12.97 | Boil=  5.0%
+    r02_late_mlp_pos15         | F1=68.43% (-2.85, p=0.0290)                 | Prec= 73.8% | Rec= 71.8% | Tok=13.81 | Boil=  5.0%
+    r03_ctrl_random_pos15      | F1=69.56% (-1.72, p=0.2450)                 | Prec= 77.5% | Rec= 69.8% | Tok=12.66 | Boil=  2.5%
   [Stage 2-REV (16k-Fit Vector): Held-Out D2[20:100] @ B=512]
-    r00_baseline_512           | F1=71.28%                                   | Rec= 71.0% | Tok=12.11 | Boil=  2.5%
-    r01_late_mlp_pos10         | F1=70.60% (-0.68, p=0.5510)                 | Rec= 71.2% | Tok=12.49 | Boil=  2.5%
-    r02_late_mlp_pos15         | F1=70.01% (-1.27, p=0.3730)                 | Rec= 71.1% | Tok=12.61 | Boil=  2.5%
-    r03_ctrl_random_pos15      | F1=69.69% (-1.59, p=0.3080)                 | Rec= 69.6% | Tok=12.43 | Boil=  2.5%
+    r00_baseline_512           | F1=71.28%                                   | Prec= 78.8% | Rec= 71.0% | Tok=12.11 | Boil=  2.5%
+    r01_late_mlp_pos10         | F1=70.60% (-0.68, p=0.5510)                 | Prec= 77.7% | Rec= 71.2% | Tok=12.49 | Boil=  2.5%
+    r02_late_mlp_pos15         | F1=70.01% (-1.27, p=0.3730)                 | Prec= 76.7% | Rec= 71.1% | Tok=12.61 | Boil=  2.5%
+    r03_ctrl_random_pos15      | F1=69.69% (-1.59, p=0.3080)                 | Prec= 77.8% | Rec= 69.6% | Tok=12.43 | Boil=  2.5%
   [Stage 3: 3-Seed Sampling @ B=30000 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=29.63+-0.05% | Rec= 66.4% | Boil= 87.1+-1.6% | Tok=27.25
-    late_mlp_neg10     | F1=31.17+-0.43% | Rec= 66.0% | Boil= 80.0+-0.0% | Tok=27.47
-    tail_schema        | F1=65.12+-1.02% | Rec= 64.6% | Boil=  0.0+-0.0% | Tok=12.53
+    baseline           | F1=29.63+-0.05% | Prec= 25.4% | Rec= 66.4% | Boil= 87.1+-1.6% | Tok=27.25
+    late_mlp_neg10     | F1=31.17+-0.43% | Prec= 26.1% | Rec= 66.0% | Boil= 80.0+-0.0% | Tok=27.47
+    tail_schema        | F1=65.12+-1.02% | Prec= 75.4% | Rec= 64.6% | Boil=  0.0+-0.0% | Tok=12.53
   [Stage 3 (Earlier Run): 3-Seed Sampling @ B=16000 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=52.20+-0.53% | Rec= 70.2% | Boil= 10.4+-2.4% | Tok=18.50
-    late_mlp_neg10     | F1=52.07+-0.43% | Rec= 68.8% | Boil=  8.8+-1.0% | Tok=17.92
-    tail_schema        | F1=64.51+-1.49% | Rec= 63.3% | Boil=  0.0+-0.0% | Tok=12.23
+    baseline           | F1=52.20+-0.53% | Prec= 53.8% | Rec= 70.2% | Boil= 10.4+-2.4% | Tok=18.50
+    late_mlp_neg10     | F1=52.07+-0.43% | Prec= 54.1% | Rec= 68.8% | Boil=  8.8+-1.0% | Tok=17.92
+    tail_schema        | F1=64.51+-1.49% | Prec= 76.6% | Rec= 63.3% | Boil=  0.0+-0.0% | Tok=12.23
 
 >>> MODEL: gemma3_12b (gemma-3-12b-it) | status=completed | primary_steer_budget=30000
   [Stage 1: D2[0:20] White-Box Unified Harness]
@@ -141,23 +141,23 @@ Total JSONL records summarized: 11020
     B16000_tail_schema (n=20) | F1= 62.5% Rec= 59.1% Boil=  0.0% | A= +6.30 M= +1.00 z= +5.36 | clos=0.0279
     B30000_baseline    (n=20) | F1= 66.8% Rec= 66.5% Boil=  0.0% | A= +9.54 M= +0.67 z= +8.88 | clos=0.0402
   [Stage 2-FWD: Held-Out D2[20:100] @ B=30000]
-    00_baseline                | F1=65.00%                                   | Rec= 65.6% | Tok=11.46 | Boil=  0.0%
-    01_late_mlp_neg05          | F1=65.05% (+0.05, p=0.8010, pH=1.0000)      | Rec= 65.6% | Tok=11.35 | Boil=  0.0%
-    02_late_mlp_neg10          | F1=65.82% (+0.82, p=0.3770, pH=1.0000)      | Rec= 66.8% | Tok=11.26 | Boil=  0.0%
-    03_late_mlp_neg15          | F1=65.66% (+0.66, p=0.5530, pH=1.0000)      | Rec= 65.8% | Tok=11.01 | Boil=  0.0%
-    04_mid_mlp_neg10           | F1=57.66% (-7.34, p=0.0130, pH=0.0780)      | Rec= 63.0% | Tok=13.78 | Boil=  5.0%
-    05_ctrl_early_mlp          | F1=66.46% (+1.45, p=0.0070, pH=0.0490)      | Rec= 65.8% | Tok=10.69 | Boil=  0.0%
-    06_ctrl_late_attn          | F1=65.22% (+0.21, p=0.9400, pH=1.0000)      | Rec= 66.9% | Tok=11.68 | Boil=  0.0%
-    07_ctrl_random             | F1=65.53% (+0.53, p=0.3920, pH=1.0000)      | Rec= 65.8% | Tok=10.96 | Boil=  0.0%
-    08_cap256_baseline         | F1=65.02%                                   | Rec= 67.5% | Tok=14.75 | Boil=  0.0%
-    09_cap256_late_mlp_neg10   | F1=65.92% (+0.90, p=0.2550)                 | Rec= 68.9% | Tok=14.31 | Boil=  0.0%
-    10_prompt_tail_schema      | F1=63.90% (-1.10, p=0.6580)                 | Rec= 60.9% | Tok= 9.59 | Boil=  0.0%
+    00_baseline                | F1=65.00%                                   | Prec= 74.7% | Rec= 65.6% | Tok=11.46 | Boil=  0.0%
+    01_late_mlp_neg05          | F1=65.05% (+0.05, p=0.8010, pH=1.0000)      | Prec= 74.9% | Rec= 65.6% | Tok=11.35 | Boil=  0.0%
+    02_late_mlp_neg10          | F1=65.82% (+0.82, p=0.3770, pH=1.0000)      | Prec= 76.1% | Rec= 66.8% | Tok=11.26 | Boil=  0.0%
+    03_late_mlp_neg15          | F1=65.66% (+0.66, p=0.5530, pH=1.0000)      | Prec= 76.8% | Rec= 65.8% | Tok=11.01 | Boil=  0.0%
+    04_mid_mlp_neg10           | F1=57.66% (-7.34, p=0.0130, pH=0.0780)      | Prec= 63.0% | Rec= 63.0% | Tok=13.78 | Boil=  5.0%
+    05_ctrl_early_mlp          | F1=66.46% (+1.45, p=0.0070, pH=0.0490)      | Prec= 76.3% | Rec= 65.8% | Tok=10.69 | Boil=  0.0%
+    06_ctrl_late_attn          | F1=65.22% (+0.21, p=0.9400, pH=1.0000)      | Prec= 74.3% | Rec= 66.9% | Tok=11.68 | Boil=  0.0%
+    07_ctrl_random             | F1=65.53% (+0.53, p=0.3920, pH=1.0000)      | Prec= 75.8% | Rec= 65.8% | Tok=10.96 | Boil=  0.0%
+    08_cap256_baseline         | F1=65.02%                                   | Prec= 74.7% | Rec= 67.5% | Tok=14.75 | Boil=  0.0%
+    09_cap256_late_mlp_neg10   | F1=65.92% (+0.90, p=0.2550)                 | Prec= 76.1% | Rec= 68.9% | Tok=14.31 | Boil=  0.0%
+    10_prompt_tail_schema      | F1=63.90% (-1.10, p=0.6580)                 | Prec= 79.6% | Rec= 60.9% | Tok= 9.59 | Boil=  0.0%
   [Stage 2-REV: Held-Out D2[20:100] @ B=512 (Primary Vector)]
-    r00_baseline_512           | F1=69.82%                                   | Rec= 68.5% | Tok=11.71 | Boil=  1.2%
-    r01_late_mlp_pos10         | F1=69.07% (-0.75, p=0.0430)                 | Rec= 68.4% | Tok=11.91 | Boil=  1.2%
-    r02_late_mlp_pos15         | F1=69.28% (-0.54, p=0.4920)                 | Rec= 68.1% | Tok=11.91 | Boil=  1.2%
-    r03_ctrl_random_pos15      | F1=68.07% (-1.75, p=0.0190)                 | Rec= 67.7% | Tok=11.97 | Boil=  1.2%
+    r00_baseline_512           | F1=69.82%                                   | Prec= 80.2% | Rec= 68.5% | Tok=11.71 | Boil=  1.2%
+    r01_late_mlp_pos10         | F1=69.07% (-0.75, p=0.0430)                 | Prec= 79.4% | Rec= 68.4% | Tok=11.91 | Boil=  1.2%
+    r02_late_mlp_pos15         | F1=69.28% (-0.54, p=0.4920)                 | Prec= 79.7% | Rec= 68.1% | Tok=11.91 | Boil=  1.2%
+    r03_ctrl_random_pos15      | F1=68.07% (-1.75, p=0.0190)                 | Prec= 77.5% | Rec= 67.7% | Tok=11.97 | Boil=  1.2%
   [Stage 3: 3-Seed Sampling @ B=30000 (T=0.7, top_p=0.9, N=80, pop SD ddof=0)]
-    baseline           | F1=65.04+-0.69% | Rec= 65.5% | Boil=  0.0+-0.0% | Tok=11.15
-    late_mlp_neg10     | F1=66.25+-0.66% | Rec= 67.2% | Boil=  0.8+-0.6% | Tok=11.22
-    tail_schema        | F1=64.84+-1.06% | Rec= 61.8% | Boil=  0.0+-0.0% | Tok= 9.78
+    baseline           | F1=65.04+-0.69% | Prec= 75.2% | Rec= 65.5% | Boil=  0.0+-0.0% | Tok=11.15
+    late_mlp_neg10     | F1=66.25+-0.66% | Prec= 76.1% | Rec= 67.2% | Boil=  0.8+-0.6% | Tok=11.22
+    tail_schema        | F1=64.84+-1.06% | Prec= 80.5% | Rec= 61.8% | Boil=  0.0+-0.0% | Tok= 9.78
